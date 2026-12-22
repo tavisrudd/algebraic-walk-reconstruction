@@ -1,6 +1,8 @@
 # Single-Observation Algebraic Reconstruction of Random Walks and Its Finite-Precision Limits
 
-**Tavis Rudd** · December 2026
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25545952-blue.svg)](https://doi.org/10.5281/zenodo.25545952) · Originally published 2026-12-22 ([10.5281/zenodo.25545953](https://doi.org/10.5281/zenodo.25545953))
+
+**Tavis Rudd** · December 2026 · [Read the paper (PDF)](https://tavisrudd.github.io/algebraic-walk-reconstruction/main.pdf)
 
 ## Overview
 
@@ -46,6 +48,10 @@ proof exploration, literature research, exact computation, verification,
 and manuscript drafting and revision. The author checked the resulting
 arguments, computations, code, and cited sources, reviewed and edited all
 AI-assisted material, and assumes responsibility for all content.
+
+## Citation
+
+Tavis Rudd, *Single-Observation Algebraic Reconstruction of Random Walks and Its Finite-Precision Limits*, December 2026. DOI: [10.5281/zenodo.25545952](https://doi.org/10.5281/zenodo.25545952).
 
 ## License
 
