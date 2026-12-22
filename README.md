@@ -18,16 +18,17 @@ simultaneously identifying all mixture weights, step-length multisets,
 covariance traces, and eigenvalue gaps, as well as independent discrete
 algebraic step-length laws. The exclusion of purely imaginary frequencies is
 sharp, and mixture identifiability exhibits a complete dimensional parity
-dichotomy: in every even dimension $d \ge 2$, one exact evaluation at any
-nonzero algebraic frequency identifies arbitrary finite algebraic mixtures
-(with isotropic Gaussian noise), whereas in every odd dimension $d \ge 3$, even
-the entire radial distribution fails to identify finite rational probability
-mixtures, witnessed by an explicit $d = 3$ collision and a general
+dichotomy: in every even dimension $d \ge 2$, arbitrary finite real mixtures
+(with isotropic Gaussian noise) are globally identifiable from their radial
+distribution, and restricting to algebraic parameters collapses identification
+to one nonzero algebraic frequency; whereas in every odd dimension $d \ge 3$,
+even the entire radial distribution fails to identify finite rational
+probability mixtures, witnessed by an explicit $d = 3$ collision and a general
 dimension-counting proof for all odd $d$. In contrast, finite-precision
 separation, single-frequency empirical characteristic-function sample
 complexity, uniform computable inversion, and computational decoding complexity
 do not collapse: we prove that uniform reconstruction from an
-arbitrary-precision oracle is discontinuous and hence noncomputable over
+arbitrary-precision oracle is nowhere continuous and hence noncomputable over
 unrestricted algebraic (or rational) inputs, and pair effective $E$-function
 algebraic independence bounds with direct pigeonhole upper bounds on
 fixed-length slices, single-frequency variance scaling, fixed-dimension

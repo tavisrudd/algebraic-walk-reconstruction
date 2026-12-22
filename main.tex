@@ -49,20 +49,21 @@ measures over noisy planar walks, simultaneously identifying all mixture
 weights, step-length multisets, covariance traces, and eigenvalue gaps, as well
 as independent discrete algebraic step-length laws. The exclusion of purely imaginary frequencies is sharp, and mixture
 identifiability exhibits a complete dimensional parity dichotomy: in every even
-dimension $d \ge 2$, one exact evaluation at any nonzero algebraic frequency
-identifies arbitrary finite algebraic mixtures (with isotropic Gaussian noise),
-whereas in every odd dimension $d \ge 3$, even the entire radial distribution
-fails to identify finite rational probability mixtures, witnessed by an
-explicit $d=3$ collision and a general dimension-counting proof for all odd
-$d$. In contrast, finite-precision separation, single-frequency empirical
-characteristic-function sample complexity, uniform computable inversion, and
-computational decoding complexity do not collapse: we prove that uniform
-reconstruction from an arbitrary-precision oracle is discontinuous and hence
-noncomputable over unrestricted algebraic (or rational) inputs, and pair
-effective $E$-function algebraic independence bounds with direct pigeonhole
-upper bounds on fixed-length slices, single-frequency variance scaling,
-fixed-dimension integer-programming decoding, and an explicit Subset Sum
-NP-hardness reduction for rational libraries.
+dimension $d \ge 2$, arbitrary finite real mixtures (with isotropic Gaussian
+noise) are globally identifiable from their radial distribution, and
+restricting to algebraic parameters collapses identification to one nonzero
+algebraic frequency; whereas in every odd dimension $d \ge 3$, even the entire
+radial distribution fails to identify finite rational probability mixtures,
+witnessed by an explicit $d=3$ collision and a general dimension-counting proof
+for all odd $d$. In contrast, finite-precision separation, single-frequency
+empirical characteristic-function sample complexity, uniform computable
+inversion, and computational decoding complexity do not collapse: we prove that
+uniform reconstruction from an arbitrary-precision oracle is nowhere continuous
+and hence noncomputable over unrestricted algebraic (or rational) inputs, and
+pair effective $E$-function algebraic independence bounds with direct
+pigeonhole upper bounds on fixed-length slices, single-frequency variance
+scaling, fixed-dimension integer-programming decoding, and an explicit Subset
+Sum NP-hardness reduction for rational libraries.
 \end{abstract}
 
 \section{Introduction and main results}\label{sec:intro}
@@ -600,11 +601,14 @@ Hence $a = b$ as multisets.
 \begin{theorem}[Complete even--odd mixture parity dichotomy]\label{thm:mixture-parity}
 Fix a spatial dimension $d \ge 2$.
 \begin{enumerate}
-\item[(i)] \emph{Even $d = 2\nu+2$ ($\nu\in\Z_{\ge 0}$).} For every nonzero
-algebraic frequency $t\in\Qbar^\times$, the evaluation
-$\sum_s w_s e^{-\sigma_s^2 t^2/2}\Phi_{a^{(s)}}^{(d)}(t)$ is injective on all
-finitely supported $\Qbar$-valued measures over pairs $(a^{(s)}, \sigma_s^2)$
-with $a^{(s)}\subset\Qbar\cap\R_{>0}$ and $\sigma_s^2\in\Qbar\cap\R_{\ge 0}$.
+\item[(i)] \emph{Even $d = 2\nu+2$ ($\nu\in\Z_{\ge 0}$).} Finite mixtures of
+$d$-dimensional walks with unrestricted \emph{real} step lengths
+$a^{(s)}\subset\R_{>0}$, real isotropic noise variances $\sigma_s^2\in\R_{\ge 0}$,
+and complex weights $w_s\in\C^\times$ are globally identifiable from their
+radial distribution (equivalently, from all radial moments $\{M_m\}_{m\ge 0}$).
+When the parameters $(w_s, a^{(s)}, \sigma_s^2)$ are algebraic, a single exact
+evaluation $\sum_s w_s e^{-\sigma_s^2 t^2/2}\Phi_{a^{(s)}}^{(d)}(t)$ at any
+nonzero algebraic frequency $t\in\Qbar^\times$ suffices.
 \item[(ii)] \emph{Odd $d = 2\ell+3$ ($\ell\in\Z_{\ge 0}$).} There exist two
 distinct finite rational probability mixtures of $d$-dimensional walks with
 integer step lengths in $\{1,2,3,4\}$ whose radial characteristic functions
@@ -614,10 +618,32 @@ $\R^d$ are identical).
 \end{theorem}\uses{lem:galois}\ReaderCites{Shidlovskii59, Beukers06, Burchnall51}
 
 \begin{proof}
-Part~(i) is identical to the proof of Theorem~\ref{thm:planar-mixtures}(i),
-applying Lemma~\ref{lem:galois} at order $\nu = (d-2)/2$ with a $\Z$-basis for
-the isotropic exponents $\{-\sigma_s^2 t^2/2\}$ and Bessel scales $a t$
-(whose squares $(a t)^2$ are pairwise distinct for all $t\in\Qbar^\times$).
+For the real-parameter assertion in Part~(i), suppose
+$\sum_{s=1}^S w_s e^{-\sigma_s^2 t^2/2}\Phi_{a^{(s)}}^{(d)}(t) = 0$ for all
+$t\in\C$ with distinct pairs $(a^{(s)}, \sigma_s^2)$ and $w_s\in\C^\times$.
+Let $\sigma_{\min}^2 := \min_s \sigma_s^2$, and multiply by
+$e^{\sigma_{\min}^2 t^2/2}$. The sub-sum
+$F_0(t) := \sum_{\sigma_s^2 = \sigma_{\min}^2} w_s \Phi_{a^{(s)}}^{(d)}(t)$
+satisfies
+\[
+F_0(t) = -\sum_{\sigma_s^2 > \sigma_{\min}^2} w_s e^{-(\sigma_s^2-\sigma_{\min}^2)t^2/2}\Phi_{a^{(s)}}^{(d)}(t).
+\]
+Every term in $F_0$ is a product of $\Jtilde_\nu(a t)$ (an entire function of
+exponential type $O(|t|)$), so $F_0$ is an entire function of exponential type
+at most $A|t|$ for some $A > 0$. On the other hand, on $\R$ the right-hand side
+decays as $O(e^{-\epsilon t^2})$ for $\epsilon > 0$; hence $F_0(t)$ cannot be
+nonzero (its Fourier--Borel transform would have compact support yet its
+Gaussian decay on $\R$ forces $F_0\equiv 0$ by Phragm\'en--Lindel\"of /
+Paley--Wiener, or directly by comparing irregular exponential parts $O(|t|)$
+vs.\ $-\epsilon t^2$ at $\infty$). By Lemma~\ref{lem:galois} (which requires no
+algebraicity of the distinct positive scales $c_k$), the functions
+$\Jtilde_\nu(c_k t)$ are algebraically independent over $\C(t)$, forcing
+$w_s = 0$ for all $\sigma_s^2 = \sigma_{\min}^2$, a contradiction; induction on
+$\sigma_s^2$ completes the real-parameter claim. The algebraic
+single-observation assertion is identical to the proof of
+Theorem~\ref{thm:planar-mixtures}(i), applying Lemma~\ref{lem:galois} at order
+$\nu = (d-2)/2$ with a $\Z$-basis for $\{-\sigma_s^2 t^2/2\}$ and Bessel scales
+$a t$.
 
 For Part~(ii), fix $\ell\in\Z_{\ge 0}$ and consider the four-element integer
 library $\{1,2,3,4\}$. For each integer $D \ge 1$, the slice
@@ -773,37 +799,47 @@ existence of $u\in\{0,1\}^k$ matching $\tilde{\Phi}$ within relative tolerance
 $\varepsilon_{\mathrm{rel}}$ solves Subset Sum in polynomial time.
 \end{proof}
 
-\begin{proposition}[Discontinuity and noncomputability of uniform reconstruction]\label{prop:noncomputable-inversion}
+\begin{proposition}[Nowhere continuity and noncomputability of uniform reconstruction]\label{prop:noncomputable-inversion}
 Fix $d\ge 2$, $n\ge 2$, and a nonzero real algebraic frequency
 $t\in\Qbar\cap\R^\times$. Although the forward map
 $a\mapsto \Phi_a^{(d)}(t)$ is injective on multisets in
 $(\Qbar\cap\R_{>0})^n/S_n$ (Theorem~\ref{thm:single-obs-all-d}), its inverse
-is discontinuous at every regular algebraic tuple $a$ (even when restricted to
-rational tuples $\Q_{>0}^n/S_n$). Consequently, in Type-2 computable analysis,
-no uniform algorithm can recover even approximate step lengths from an
-arbitrary-precision oracle for $\Phi_a^{(d)}(t)$ over unrestricted algebraic
-(or rational) inputs. By contrast, prescribing bounds $(r, H)$ on algebraic
-degree and height restores uniform computability by finite search.
+is \emph{nowhere continuous} on $(\Qbar\cap\R_{>0})^n/S_n$ (and even when
+restricted to rational tuples $\Q_{>0}^n/S_n$). Consequently, in Type-2
+computable analysis, no uniform algorithm can recover even approximate step
+lengths from an arbitrary-precision oracle for $\Phi_a^{(d)}(t)$ over
+unrestricted algebraic (or rational) inputs. By contrast, prescribing bounds
+$(r, H)$ on algebraic degree and height restores uniform computability by
+finite search.
 \end{proposition}\uses{thm:single-obs-all-d}
 
 \begin{proof}
-Fix a regular algebraic tuple $a = (a_1,\dots,a_n)\in(\Qbar\cap\R_{>0})^n$
-where $\nabla\Phi^{(d)}_a(t) \neq 0$ (which holds whenever
-$\Jtilde_\nu'(a_j t)\neq 0$ for some $j$, generic on $\R_{>0}^n$). By the
+For every algebraic tuple $a = (a_1,\dots,a_n)\in(\Qbar\cap\R_{>0})^n$ and
+every coordinate $j$,
+\[
+ \frac{\partial}{\partial a_j}\Phi_a^{(d)}(t)
+ = t\,\Jtilde_\nu'(a_j t)\prod_{k\neq j}\Jtilde_\nu(a_k t)
+ = -\frac{a_j t^2}{2(\nu+1)}\Jtilde_{\nu+1}(a_j t)\prod_{k\neq j}\Jtilde_\nu(a_k t)
+ \neq 0,
+\]
+because every factor $\Jtilde_\nu(a_k t)$ and $\Jtilde_{\nu+1}(a_j t)$ is
+nonzero at a nonzero real algebraic argument (transcendental in even $d$ by
+Siegel--Shidlovskii, and nonzero in odd $d$ by Step~1 of Section~\ref{sec:odd}).
+Thus every algebraic tuple $a$ is a regular point of $\Phi^{(d)}(t)$. By the
 implicit function theorem, the real level set
 $\{b\in\R_{>0}^n : \Phi_b^{(d)}(t) = \Phi_a^{(d)}(t)\}$ is an
 $(n-1)$-dimensional smooth manifold near $a$. Choose a point $b\in\R_{>0}^n$ on
 this level set whose sorted multiset differs from $a$, and choose rational
 tuples $b^{(m)}\in\Q_{>0}^n$ converging to $b$. By continuity of $\Phi^{(d)}$
 on $\R_{>0}^n$, $\Phi_{b^{(m)}}^{(d)}(t)\to\Phi_b^{(d)}(t) = \Phi_a^{(d)}(t)$
-while $b^{(m)}\to b\neq a$, proving discontinuity of the inverse on
-$\Q_{>0}^n/S_n$. Because every computable map on represented metric spaces is
-continuous, no uniform algorithm can invert $\Phi^{(d)}(t)$ from an
-arbitrary-precision oracle on $\Q_{>0}^n/S_n$ or $(\Qbar\cap\R_{>0})^n/S_n$.
-When $(r, H)$ are prescribed, there are finitely many candidate algebraic
-multisets, pairwise separated by Theorem~\ref{thm:single-obs-all-d}, so
-evaluating $\Phi^{(d)}(t)$ to increasing precision terminates with the unique
-match.
+while $b^{(m)}\to b\neq a$, proving that the inverse is discontinuous at every
+point of $\Q_{>0}^n/S_n$ and $(\Qbar\cap\R_{>0})^n/S_n$. Because every
+computable map on represented metric spaces is continuous, no uniform algorithm
+can invert $\Phi^{(d)}(t)$ from an arbitrary-precision oracle on $\Q_{>0}^n/S_n$
+or $(\Qbar\cap\R_{>0})^n/S_n$. When $(r, H)$ are prescribed, there are finitely
+many candidate algebraic multisets, pairwise separated by
+Theorem~\ref{thm:single-obs-all-d}, so evaluating $\Phi^{(d)}(t)$ to increasing
+precision terminates with the unique match.
 \end{proof}
 
 \begin{remark}[Linear independence of Bessel logarithms and minimal-tensor sharpening]\label{rem:bessel-logs}
@@ -817,7 +853,9 @@ $u, v$ (for example on $\Delta_D$), after canceling $\min(u_j,v_j)$ so $u, v$
 have disjoint nonempty supports $S_u\sqcup S_v$ of size at most $k-1$, the
 linear form $1\cdot\Phi_u(1) - 1\cdot\Phi_v(1)$ lives inside the minimal
 tensor-product differential module
-$\mathcal{M}_{u,v} = \bigotimes_{j\in S_u}\Sym^{u_j}(M_j)\oplus\bigotimes_{j\in S_v}\Sym^{v_j}(M_j)$
+\[
+\mathcal{M}_{u,v} = \bigotimes_{j\in S_u}\Sym^{u_j}(M_j)\oplus\bigotimes_{j\in S_v}\Sym^{v_j}(M_j)
+\]
 of dimension $O_k(D^{k-1})$ rather than $O_k(D^{2k})$, suggesting a reduction
 of the inner exponent in~\eqref{eq:gorelov-sep} from $D^{4k}$ to $D^{2k-2}$
 once the $M$-dependence of the Shidlovskii constant $c_0(\mathcal{M}_{u,v})$ is
