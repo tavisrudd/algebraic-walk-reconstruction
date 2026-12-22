@@ -1,64 +1,43 @@
 {
-  "context": "In [Pearson's](source:pearson) isotropic random walk \\(X=\\sum_{j=1}^n a_j U_j\\) in \\(\\mathbf{R}^d\\) (solved in Bessel-integral form by [Rayleigh](source:rayleigh) and [Kluyver](source:kluyver)), recovering real step lengths and unknown Gaussian covariance requires \\(n+3\\) radial moments for \\(2\\le n\\le 7\\) and \\(n+O(\\log n)\\) moments in general ([Sharp Radial Moment Counts](https://tavisrudd.github.io/math-papers-summary/paper/radial-moment-inversion/)). This paper establishes three coupled phenomena: (1) restricting parameters to algebraic numbers collapses exact observation complexity to a single radial Fourier reading in every dimension \\(d\\ge 2\\)---and in the plane, for arbitrary finite algebraic mixtures of anisotropic noisy walks; (2) finite mixture identifiability obeys a complete dimensional parity dichotomy, holding globally even for unrestricted real parameters in every even \\(d\\ge 2\\) while failing for the entire radial distribution of rational probability mixtures in every odd \\(d\\ge 3\\); and (3) practical reconstruction does not collapse---uniform inversion from an arbitrary-precision oracle is nowhere continuous and hence noncomputable over unrestricted algebraic (or rational) inputs, finite-precision separation decays exponentially, and rational-library decoding is NP-hard.",
+  "context": "How much information is needed to reconstruct [Pearson's](source:pearson) isotropic random walk in \\(\\mathbf{R}^d\\)? Over \\(\\mathbf{R}\\), recovering step lengths and unknown Gaussian noise takes \\(n+3\\) radial moments for \\(2\\le n\\le 7\\) and \\(n+O(\\log n)\\) in general. Restricting parameters to algebraic numbers collapses exact observation complexity to a single radial Fourier reading in every \\(d\\ge 2\\)---and for arbitrary finite anisotropic mixtures in the plane---via [Siegel--Shidlovskii](term:siegel-shidlovskii) ([Beukers](source:beukers)) and [reverse Bessel](term:reverse-bessel) peeling. Yet exact arithmetic uniqueness does not yield computable recovery: finite mixtures obey a complete even--odd parity dichotomy, uniform inversion is nowhere continuous and noncomputable, and rational-library decoding is NP-hard.",
   "figure": {
-    "title": "Exact algebraic separation versus sharp collisions",
-    "text": "Slide the frequency \\(t\\) along the real axis to watch the anisotropic-noise walk \\((a=\\emptyset,\\,\\lambda=(4,0))\\) stay separated from the isotropic one-step walk \\((b=\\{1\\},\\,\\mu=(2,2))\\), then jump to \\(t=i\\) where both collapse identically to \\(e I_0(1)\\approx 3.44152\\)."
+    "title": "Odd-dimensional minimal-exponent peeling",
+    "text": "In odd dimensions, Lindemann--Weierstrass lifts a single-observation equality to a Laurent identity in the [reverse Bessel](term:reverse-bessel) factors. Slide \\(\\tau\\) to watch the leading exponential \\(e^{-2\\alpha_{\\min}\\tau}\\) isolate the smallest step length."
   },
   "results": [
     [
       "thm:single-obs-all-d",
-      "One exact radial Fourier reading recovers algebraic step lengths and isotropic noise in every dimension d >= 2."
-    ],
-    [
-      "thm:planar-mixtures",
-      "In the plane, one reading at any algebraic t outside iR identifies arbitrary finite mixtures of anisotropic noisy walks and random step-length laws."
+      "One exact reading recovers algebraic step lengths and isotropic noise in every d >= 2 (extended to arbitrary planar mixtures in Theorem 1.2)."
     ],
     [
       "thm:mixture-parity",
-      "Complete dimensional parity dichotomy: even d >= 2 has global real-parameter mixture identifiability (collapsing to 1 reading on algebraic inputs), while odd d >= 3 fails even given the entire radial distribution."
+      "Even d >= 2 gives global real-parameter mixture identifiability (1 reading on algebraic inputs); odd d >= 3 fails even given the entire radial distribution."
     ],
     [
       "prop:noncomputable-inversion",
-      "Uniform reconstruction from an arbitrary-precision oracle is nowhere continuous and hence noncomputable over unrestricted algebraic or rational inputs."
-    ],
-    [
-      "thm:complexity-dichotomy",
-      "Effective E-function separation vs. Dirichlet pigeonhole, single-frequency sample cost, and Subset Sum NP-hardness."
-    ],
-    [
-      "prop:collisions",
-      "Sharpness witnesses: exact collisions at t = i, for positive-weight mixtures in d = 3, and across 4D+8D vs 2D+6D."
+      "Uniform inversion is nowhere continuous and noncomputable on unrestricted algebraic inputs (paired with exponential finite-precision loss and NP-hardness in Theorem 1.5)."
     ]
-  ],
-  "matters": [
-    "Parity of \\(d\\) governs mixture identifiability even before restricting to algebraic parameters: even \\(d\\) lives in the nonabelian \\(\\mathrm{SL}_2\\) [E-function](term:e-function) regime ([Beukers](source:beukers), [Siegel--Shidlovskii](term:siegel-shidlovskii)) where arbitrary finite real mixtures are globally identifiable and algebraic parameters collapse identification to one reading; odd \\(d\\) lives in the abelian \\(\\mathbb{G}_m\\) regime where [Rayleigh--Hurwitz peeling](result:thm:single-obs-all-d) via [reverse Bessel polynomials](term:reverse-bessel) identifies single walks, yet product-to-sum linearization forces [finite rational mixture collisions](result:thm:mixture-parity) across the entire radial distribution in every odd \\(d\\ge 3\\).",
-    "Exact observation complexity is an arithmetic invariant, not a computational one: every individual algebraic tuple is computable, yet [uniform inversion is nowhere continuous and noncomputable](result:prop:noncomputable-inversion) without degree and height bounds; on fixed finite libraries, separation decays exponentially (\\(\\ll_k c^D D^{-(k-1)}\\)) against effective \\(E\\)-function lower bounds ([Adamczewski--Faverjon](source:af25)) and decoding rational libraries is [NP-hard](result:thm:complexity-dichotomy)."
-  ],
-  "elsewhere": [
-    "Contrasts with [Lovász Theta Renormalization](https://tavisrudd.github.io/math-papers-summary/paper/lovasz-theta-renormalization/), where individual finite derivatives at computable inputs can be noncomputable; here every individual algebraic parameter is computable, yet [uniform reconstruction fails](result:prop:noncomputable-inversion).",
-    "For discrete distributions with algebraic atom probabilities, [one Bessel-weighted collision reading](result:cor:distribution-fingerprint) uniquely recovers the sorted probability multiset via [Fast Exact Moments and Gradients for Random Phasors](https://tavisrudd.github.io/math-papers-summary/paper/phasor-moments/).",
-    "Via the [two-fold Laplace transform](result:prop:laplace-bridge), one exact \\(E\\)-value \\(F(t)\\) determines the entire \\(G\\)-function sunset period \\(H(s)\\), its recurrence width, and its full symplectic/orthogonal integral monodromy in [Integral Monodromy of the Two-Dimensional Sunset Pencil](https://tavisrudd.github.io/math-papers-summary/paper/sunset-monodromy/)."
   ],
   "related": [
     {
       "paper": "radial-moment-inversion",
-      "relation": "Establishes the real-parameter moment counts (n+3 for 2 <= n <= 7) and minimax estimation rate contrasted with algebraic collapse here."
+      "relation": "Real-parameter baseline: n+3 radial moments (2 <= n <= 7) and minimax rates contrasted with algebraic 1-observation collapse."
     },
     {
       "paper": "lovasz-theta-renormalization",
-      "relation": "Complementary computability obstruction: noncomputable individual values there versus computable individual parameters with nowhere-continuous noncomputable uniform inversion here."
-    },
-    {
-      "paper": "phasor-recurrences",
-      "relation": "Determines the exact minimum recurrence width of planar random-walk moments from Bessel continuation."
+      "relation": "Computability contrast: noncomputable individual derivatives there vs. computable parameters with noncomputable uniform inversion here."
     },
     {
       "paper": "phasor-moments",
-      "relation": "Identifies planar walk moments with histogram-collision probabilities, yielding the single-reading distribution fingerprinting corollary."
+      "relation": "Histogram-collision identity yielding the single-reading distribution fingerprinting corollary."
     },
     {
       "paper": "sunset-monodromy",
-      "relation": "Proves full symplectic/orthogonal integral monodromy for the G-function sunset pencil determined here by one E-value."
+      "relation": "Two-fold Laplace bridge: one E-value here determines the G-function sunset period and its full integral monodromy."
+    },
+    {
+      "paper": "phasor-recurrences",
+      "relation": "Minimum recurrence width of planar random-walk moments from Bessel continuation."
     }
   ],
   "sources": {
@@ -68,35 +47,17 @@
       "citation": "K. Pearson, Nature 72 (1905), 294",
       "text": "Poses the isotropic planar random-walk problem."
     },
-    "rayleigh": {
-      "url": "https://doi.org/10.1080/14786440408635894",
-      "title": "On the problem of random vibrations, and of random flights in one, two, or three dimensions",
-      "citation": "Lord Rayleigh, Philos. Mag. (6) 37 (1919), 321--347",
-      "text": "Develops Bessel-integral formulas for isotropic walks in low dimensions."
-    },
-    "kluyver": {
-      "url": "https://dwc.knaw.nl/DL/publications/PU00013903.pdf",
-      "title": "A local probability problem",
-      "citation": "J. C. Kluyver, Nederl. Akad. Wetensch. Proc. 8 (1906), 341--350",
-      "text": "Expresses the planar random-walk density as a Bessel integral."
-    },
     "beukers": {
       "url": "https://doi.org/10.4007/annals.2006.163.369",
       "title": "A refined version of the Siegel--Shidlovskii theorem",
       "citation": "F. Beukers, Ann. of Math. 163 (2006), 369--379",
       "text": "Proves the lifting theorem for algebraic relations among values of E-functions at nonzero algebraic points."
-    },
-    "af25": {
-      "url": "https://arxiv.org/abs/2502.09999",
-      "title": "Algebraic independence measures for values of E-functions and M-functions",
-      "citation": "B. Adamczewski and C. Faverjon, arXiv:2502.09999 (2025)",
-      "text": "Surveys effective algebraic independence measures (including Gorelov 1990) and proves general E- and M-function measures."
     }
   },
   "terms": {
     "siegel-shidlovskii": {
       "title": "Siegel--Shidlovskii theorem",
-      "text": "If \\(f_1,\\dots,f_m\\) are Siegel \\(E\\)-functions satisfying a first-order linear differential system over \\(\\overline{\\mathbf{Q}}(z)\\) and are algebraically independent over \\(\\mathbf{C}(z)\\), then their values at every nonzero regular algebraic point \\(z_0\\in\\overline{\\mathbf{Q}}^\\times\\) are algebraically independent over \\(\\overline{\\mathbf{Q}}\\).",
+      "text": "Algebraically independent Siegel \\(E\\)-functions satisfying a linear differential system over \\(\\overline{\\mathbf{Q}}(z)\\) take algebraically independent values at every nonzero regular algebraic point.",
       "pictures": [],
       "more": {
         "text": "Beukers (2006) in Annals of Mathematics",
@@ -104,25 +65,12 @@
       },
       "section": {
         "title": "In this paper",
-        "text": "Applied at \\(z=1\\) in [Section 3](result:lem:galois) after proving the full product differential Galois group \\(\\mathbb{G}_m^q\\times\\mathrm{SL}_2(\\mathbf{C})^m\\)."
-      }
-    },
-    "e-function": {
-      "title": "Siegel E-function",
-      "text": "An entire power series \\(\\sum_{m\\ge 0} a_m z^m/m!\\) with algebraic coefficients in a number field \\(K\\) satisfying a linear ODE over \\(K(z)\\), whose coefficient conjugates and common denominators grow at most exponentially (strict sense). Both \\(e^{\\alpha z}\\) and \\(\\widetilde{J}_\\nu(cz)\\) for \\(\\nu\\in\\mathbf{Z}_{\\ge 0}\\) are strict \\(E\\)-functions.",
-      "pictures": [],
-      "more": {
-        "text": "Adamczewski--Faverjon (2025) on arXiv",
-        "url": "https://arxiv.org/abs/2502.09999"
-      },
-      "section": {
-        "title": "In this paper",
-        "text": "Used in [Section 3](result:thm:planar-mixtures) via a common auxiliary variable \\(z\\) evaluated at \\(z=1\\)."
+        "text": "Applied at \\(z=1\\) in [Section 3](result:lem:galois) after establishing the full product differential Galois group \\(\\mathbb{G}_m^q\\times\\mathrm{SL}_2(\\mathbf{C})^m\\)."
       }
     },
     "reverse-bessel": {
       "title": "Reverse Bessel polynomial",
-      "text": "The integer polynomial \\(\\theta_\\ell(u)=\\sum_{k=0}^\\ell \\frac{(\\ell+k)!}{k!(\\ell-k)!2^k}u^{\\ell-k}\\) appearing in Rayleigh's formula for odd-dimensional spherical Bessel functions. By Burchnall's theorem, every root satisfies \\(\\mathrm{Re}(u)<0\\) (Hurwitz property).",
+      "text": "The integer polynomial \\(\\theta_\\ell(u)=\\sum_{k=0}^\\ell \\frac{(\\ell+k)!}{k!(\\ell-k)!2^k}u^{\\ell-k}\\) in Rayleigh's formula for odd-dimensional spherical Bessel functions; every root has \\(\\mathrm{Re}(u)<0\\) (Burchnall's Hurwitz property).",
       "pictures": [],
       "more": {
         "text": "Burchnall (1951) in Canadian J. Math.",
@@ -130,7 +78,7 @@
       },
       "section": {
         "title": "In this paper",
-        "text": "Used in [Section 4](result:thm:single-obs-all-d) to exclude simultaneous vanishing of \\(\\theta_\\ell(\\pm ict)\\) for real algebraic \\(t\\)."
+        "text": "Used in [Section 4](result:thm:single-obs-all-d) to peel step lengths in every odd dimension \\(d\\ge 3\\)."
       }
     }
   }
