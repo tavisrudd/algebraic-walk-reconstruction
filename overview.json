@@ -1,0 +1,124 @@
+{
+  "context": "In [Pearson's](source:pearson) isotropic random walk \\(X=\\sum_{j=1}^n a_j U_j\\) in \\(\\mathbf{R}^d\\) (solved in Bessel-integral form by [Rayleigh](source:rayleigh) and [Kluyver](source:kluyver)), recovering real step lengths and unknown Gaussian covariance requires \\(n+3\\) radial moments for \\(2\\le n\\le 7\\) and \\(n+O(\\log n)\\) moments in general ([Sharp Radial Moment Counts](https://tavisrudd.github.io/math-papers-summary/paper/radial-moment-inversion/)). This paper proves that restricting the unknown parameters to algebraic numbers collapses exact observation complexity to one across every dimension \\(d\\ge 2\\)---and in the plane, for arbitrary finite algebraic mixtures of anisotropic noisy walks---while leaving finite-precision separation, single-frequency sample complexity, and decoding complexity intact.",
+  "figure": {
+    "title": "Exact algebraic separation versus sharp collisions",
+    "text": "Slide the frequency \\(t\\) along the real axis to watch the anisotropic-noise walk \\((a=\\emptyset,\\,\\lambda=(4,0))\\) stay separated from the isotropic one-step walk \\((b=\\{1\\},\\,\\mu=(2,2))\\), then jump to \\(t=i\\) where both collapse identically to \\(e I_0(1)\\approx 3.44152\\)."
+  },
+  "results": [
+    [
+      "thm:single-obs-all-d",
+      "One exact radial Fourier reading recovers algebraic step lengths and isotropic noise in every dimension d >= 2."
+    ],
+    [
+      "thm:planar-mixtures",
+      "In the plane, one reading at any algebraic t outside iR identifies arbitrary finite mixtures of anisotropic noisy walks and random step-length laws."
+    ],
+    [
+      "prop:collisions",
+      "Sharpness witnesses: exact collisions at t = i, for positive-weight mixtures in d = 3, and across 4D+8D vs 2D+6D."
+    ],
+    [
+      "thm:complexity-dichotomy",
+      "Effective E-function separation vs. Dirichlet pigeonhole, single-frequency sample cost, and Subset Sum NP-hardness."
+    ]
+  ],
+  "matters": [
+    "Parity of \\(d\\) governs both proof mechanism and mixture rigidity: even \\(d\\) lives in the [Siegel--Shidlovskii](term:siegel-shidlovskii) / \\(\\mathrm{SL}_2\\) [E-function](term:e-function) regime ([Beukers](source:beukers)) where mixtures remain identifiable, whereas odd \\(d\\) lives in the abelian \\(\\mathbb{G}_m\\) regime where [Rayleigh--Hurwitz peeling](result:thm:single-obs-all-d) via [reverse Bessel polynomials](term:reverse-bessel) identifies single walks but product-to-sum linearization creates [positive-weight mixture collisions](result:prop:collisions) in \\(d=3\\).",
+    "Exact observation complexity is an arithmetic invariant (collapsing on \\(\\overline{\\mathbf{Q}}\\) but not on \\(\\mathbf{R}_{\\mathrm{comp}}\\)), whereas finite-precision separation decays exponentially on fixed-length slices (\\(\\ll_k c^D D^{-(k-1)}\\)) against effective \\(E\\)-function lower bounds ([Adamczewski--Faverjon](source:af25)) and decoding rational libraries is [NP-hard](result:thm:complexity-dichotomy)."
+  ],
+  "elsewhere": [
+    "For discrete distributions with algebraic atom probabilities, [one Bessel-weighted collision reading](result:cor:distribution-fingerprint) uniquely recovers the sorted probability multiset via [Fast Exact Moments and Gradients for Random Phasors](https://tavisrudd.github.io/math-papers-summary/paper/phasor-moments/).",
+    "Via the [two-fold Laplace transform](result:prop:laplace-bridge), one exact \\(E\\)-value \\(F(t)\\) determines the entire \\(G\\)-function sunset period \\(H(s)\\), its recurrence width, and its full symplectic/orthogonal integral monodromy in [Integral Monodromy of the Two-Dimensional Sunset Pencil](https://tavisrudd.github.io/math-papers-summary/paper/sunset-monodromy/)."
+  ],
+  "related": [
+    {
+      "paper": "radial-moment-inversion",
+      "relation": "Establishes the real-parameter moment counts (n+3 for 2 <= n <= 7) and minimax estimation rate contrasted with algebraic collapse here."
+    },
+    {
+      "paper": "phasor-recurrences",
+      "relation": "Determines the exact minimum recurrence width of planar random-walk moments from Bessel continuation."
+    },
+    {
+      "paper": "phasor-moments",
+      "relation": "Identifies planar walk moments with histogram-collision probabilities, yielding the single-reading distribution fingerprinting corollary."
+    },
+    {
+      "paper": "sunset-monodromy",
+      "relation": "Proves full symplectic/orthogonal integral monodromy for the G-function sunset pencil determined here by one E-value."
+    }
+  ],
+  "sources": {
+    "pearson": {
+      "url": "https://doi.org/10.1038/072294b0",
+      "title": "The problem of the random walk",
+      "citation": "K. Pearson, Nature 72 (1905), 294",
+      "text": "Poses the isotropic planar random-walk problem."
+    },
+    "rayleigh": {
+      "url": "https://doi.org/10.1080/14786440408635894",
+      "title": "On the problem of random vibrations, and of random flights in one, two, or three dimensions",
+      "citation": "Lord Rayleigh, Philos. Mag. (6) 37 (1919), 321--347",
+      "text": "Develops Bessel-integral formulas for isotropic walks in low dimensions."
+    },
+    "kluyver": {
+      "url": "https://dwc.knaw.nl/DL/publications/PU00013903.pdf",
+      "title": "A local probability problem",
+      "citation": "J. C. Kluyver, Nederl. Akad. Wetensch. Proc. 8 (1906), 341--350",
+      "text": "Expresses the planar random-walk density as a Bessel integral."
+    },
+    "beukers": {
+      "url": "https://doi.org/10.4007/annals.2006.163.369",
+      "title": "A refined version of the Siegel--Shidlovskii theorem",
+      "citation": "F. Beukers, Ann. of Math. 163 (2006), 369--379",
+      "text": "Proves the lifting theorem for algebraic relations among values of E-functions at nonzero algebraic points."
+    },
+    "af25": {
+      "url": "https://arxiv.org/abs/2502.09999",
+      "title": "Algebraic independence measures for values of E-functions and M-functions",
+      "citation": "B. Adamczewski and C. Faverjon, arXiv:2502.09999 (2025)",
+      "text": "Surveys effective algebraic independence measures (including Gorelov 1990) and proves general E- and M-function measures."
+    }
+  },
+  "terms": {
+    "siegel-shidlovskii": {
+      "title": "Siegel--Shidlovskii theorem",
+      "text": "If \\(f_1,\\dots,f_m\\) are Siegel \\(E\\)-functions satisfying a first-order linear differential system over \\(\\overline{\\mathbf{Q}}(z)\\) and are algebraically independent over \\(\\mathbf{C}(z)\\), then their values at every nonzero regular algebraic point \\(z_0\\in\\overline{\\mathbf{Q}}^\\times\\) are algebraically independent over \\(\\overline{\\mathbf{Q}}\\).",
+      "pictures": [],
+      "more": {
+        "text": "Beukers (2006) in Annals of Mathematics",
+        "url": "https://doi.org/10.4007/annals.2006.163.369"
+      },
+      "section": {
+        "title": "In this paper",
+        "text": "Applied at \\(z=1\\) in [Section 3](result:lem:galois) after proving the full product differential Galois group \\(\\mathbb{G}_m^q\\times\\mathrm{SL}_2(\\mathbf{C})^m\\)."
+      }
+    },
+    "e-function": {
+      "title": "Siegel E-function",
+      "text": "An entire power series \\(\\sum_{m\\ge 0} a_m z^m/m!\\) with algebraic coefficients in a number field \\(K\\) satisfying a linear ODE over \\(K(z)\\), whose coefficient conjugates and common denominators grow at most exponentially (strict sense). Both \\(e^{\\alpha z}\\) and \\(\\widetilde{J}_\\nu(cz)\\) for \\(\\nu\\in\\mathbf{Z}_{\\ge 0}\\) are strict \\(E\\)-functions.",
+      "pictures": [],
+      "more": {
+        "text": "Adamczewski--Faverjon (2025) on arXiv",
+        "url": "https://arxiv.org/abs/2502.09999"
+      },
+      "section": {
+        "title": "In this paper",
+        "text": "Used in [Section 3](result:thm:planar-mixtures) via a common auxiliary variable \\(z\\) evaluated at \\(z=1\\)."
+      }
+    },
+    "reverse-bessel": {
+      "title": "Reverse Bessel polynomial",
+      "text": "The integer polynomial \\(\\theta_\\ell(u)=\\sum_{k=0}^\\ell \\frac{(\\ell+k)!}{k!(\\ell-k)!2^k}u^{\\ell-k}\\) appearing in Rayleigh's formula for odd-dimensional spherical Bessel functions. By Burchnall's theorem, every root satisfies \\(\\mathrm{Re}(u)<0\\) (Hurwitz property).",
+      "pictures": [],
+      "more": {
+        "text": "Burchnall (1951) in Canadian J. Math.",
+        "url": "https://doi.org/10.4153/CJM-1951-009-3"
+      },
+      "section": {
+        "title": "In this paper",
+        "text": "Used in [Section 4](result:thm:single-obs-all-d) to exclude simultaneous vanishing of \\(\\theta_\\ell(\\pm ict)\\) for real algebraic \\(t\\)."
+      }
+    }
+  }
+}

@@ -1,0 +1,1020 @@
+\pdftrailerid{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\Jtilde}{\widetilde{J}}
+\input{reader-annotations}
+
+\title{Single-Observation Algebraic Reconstruction of Random Walks and Its Finite-Precision Limits}
+\author{Tavis Rudd}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that restricting the unknown parameters of Pearson's isotropic random
+walk in $\R^d$ ($d\ge 2$) to algebraic numbers collapses exact observation
+complexity to one: a single exact evaluation of the radial characteristic
+function at any nonzero real algebraic frequency uniquely determines the finite
+multiset of positive algebraic step lengths, together with isotropic Gaussian
+noise. In the plane ($d=2$), one evaluation at any algebraic frequency outside
+the imaginary axis is injective on all finitely supported $\Qbar$-valued
+measures over noisy planar walks, simultaneously identifying all mixture
+weights, step-length multisets, covariance traces, and eigenvalue gaps, as well
+as independent discrete algebraic step-length laws. The exclusion of purely
+imaginary frequencies is sharp, and mixture identifiability exhibits a parity
+dichotomy witnessed by explicit positive-weight rational probability-mixture
+collisions in $d=3$ and across distinct even dimensions. In contrast,
+finite-precision separation, single-frequency empirical characteristic-function
+sample complexity, and computational decoding complexity do not collapse: we
+pair effective $E$-function algebraic independence bounds with Dirichlet
+pigeonhole upper bounds on fixed-length slices, single-frequency variance
+scaling, fixed-dimension integer-programming decoding, and an explicit Subset
+Sum NP-hardness reduction for rational libraries.
+\end{abstract}
+
+\section{Introduction and main results}\label{sec:intro}
+
+Consider Pearson's $n$-step isotropic random walk in $\R^d$ ($d\ge 2$),
+\[
+ X = \sum_{j=1}^n a_j U_j,
+\]
+where $a = \{a_1,\dots,a_n\}$ is a finite multiset of unknown positive step
+lengths and $U_1,\dots,U_n$ are independent uniform unit vectors on $S^{d-1}$.
+In the plane ($d=2$), we also consider a walk perturbed by independent centered
+Gaussian noise $G$ with covariance eigenvalues $\lambda_1,\lambda_2\in\R_{\ge 0}$.
+The radial characteristic function of $X$ at frequency $t\in\C$ is
+\begin{equation}\label{eq:cf-d}
+ \Phi_a^{(d)}(t)
+ := \E\bigl[e^{it\langle X, e_1\rangle}\bigr]
+ = \prod_{j=1}^n \Jtilde_\nu(a_j t),
+ \qquad
+ \nu := \frac{d-2}{2},
+\end{equation}
+where $\Jtilde_\nu(w) := \Gamma(\nu+1)(w/2)^{-\nu}J_\nu(w) = {}_0F_1(;\nu+1;-w^2/4)$
+is the normalized Bessel function of the first kind. For a noisy planar walk,
+averaging over the orientation of $G$ gives
+\begin{equation}\label{eq:cf-noisy}
+ \Phi_{a,\lambda}^{(2)}(t)
+ := \exp\!\left(-\frac{(\lambda_1+\lambda_2)t^2}{4}\right)
+    I_0\!\left(\frac{(\lambda_1-\lambda_2)t^2}{4}\right)
+    \prod_{j=1}^n J_0(a_j t),
+\end{equation}
+where $I_0(w) = J_0(iw)$.
+
+When the step lengths and noise parameters vary over $\R$, identifying an
+$n$-step noisy planar walk requires multiple scalar observations: in
+\emph{Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian
+Noise}~\cite{RuddRadial}, the first $n+3$ moments of squared radius suffice for
+$2\le n\le 7$ (with one fewer moment leaving two regular solutions on an open
+set), $n+O(\log n)$ moments suffice for every $n\ge 2$, and the minimax
+expected parameter error from $N$ independent radial samples has order
+$N^{-1/(2(n+3))}$. Even restricting parameters to computable real numbers does
+not collapse the observation count: for $n=2$ at $t=1$, the level curve
+$J_0(a_1)J_0(a_2)=c$ contains a dense set of computable collisions
+$(a_1, J_0^{-1}(c/J_0(a_1)))$.
+
+This paper shows that restricting the unknown parameters to algebraic numbers
+collapses exact observation complexity to one across every dimension $d\ge 2$,
+while leaving finite-precision, statistical, and decoding complexity intact.
+
+\begin{theorem}[Single-observation reconstruction in all dimensions]\label{thm:single-obs-all-d}
+Let $d\ge 2$ and let $a, b \subset \Qbar \cap \R_{>0}$ be finite multisets of
+positive algebraic step lengths.
+\begin{enumerate}
+\item[(i)] \emph{Even $d = 2\nu + 2$ ($\nu\in\Z_{\ge 0}$).} For every nonzero
+algebraic $t\in\Qbar^\times$ and all algebraic isotropic noise variances
+$\sigma_a^2, \sigma_b^2 \in \Qbar\cap\R_{\ge 0}$,
+\[
+ e^{-\sigma_a^2 t^2/2}\Phi_a^{(d)}(t) = e^{-\sigma_b^2 t^2/2}\Phi_b^{(d)}(t)
+ \iff a = b \text{ as multisets and } \sigma_a^2 = \sigma_b^2.
+\]
+\item[(ii)] \emph{Odd $d = 2\ell + 3$ ($\ell\in\Z_{\ge 0}$).} For every nonzero
+real algebraic $t\in\Qbar\cap\R^\times$ (and every $t\in\Qbar\cap i\R^\times$),
+$\Phi_a^{(d)}(t) = \Phi_b^{(d)}(t)$ if and only if $a = b$ as multisets.
+Moreover, with isotropic Gaussian noise $e^{-\sigma^2 t^2/2}$,
+$e^{-\sigma_a^2 t^2/2}\Phi_a^{(d)}(t) = e^{-\sigma_b^2 t^2/2}\Phi_b^{(d)}(t)$
+at any $t\in\Qbar\cap\R^\times$ implies $a=b$ and $\sigma_a^2=\sigma_b^2$.
+\end{enumerate}
+\end{theorem}\uses{lem:galois}\ReaderCites{Siegel29, Shidlovskii59, Beukers06, Burchnall51}\ReaderInteractive{peeling}
+
+In the plane ($d=2$), single-observation identifiability extends from a single
+walk to arbitrary finite algebraic mixtures of anisotropic noisy walks, and to
+walks whose step lengths are drawn from unknown discrete algebraic distributions.
+Write $\sigma = (a, \tau, \delta)$ for the signature of a noisy planar walk,
+where $a$ is a finite multiset in $\Qbar\cap\R_{>0}$,
+$\tau = \lambda_1+\lambda_2\in\Qbar\cap\R$ is the covariance trace, and
+$\delta = |\lambda_1-\lambda_2|\in\Qbar\cap\R_{\ge 0}$ is the eigenvalue gap.
+
+\begin{theorem}[Finite mixtures and random step-length laws in the plane]\label{thm:planar-mixtures}
+Fix an algebraic frequency $t \in \Qbar \setminus i\R$ (in particular, any
+nonzero real algebraic $t$).
+\begin{enumerate}
+\item[(i)] Let $\Psi(t) = \sum_{s=1}^S w_s \Phi_{\sigma_s}^{(2)}(t)$ and
+$\Psi'(t) = \sum_{s'=1}^{S'} w'_{s'} \Phi_{\sigma'_{s'}}^{(2)}(t)$ be finite
+linear combinations with nonzero algebraic weights $w_s, w'_{s'}\in\Qbar^\times$
+and pairwise distinct signatures $\sigma_s$ within $\Psi$ (and $\sigma'_{s'}$
+within $\Psi'$). Then $\Psi(t) = \Psi'(t)$ if and only if $S=S'$ and
+$\{(w_s,\sigma_s)\} = \{(w'_{s'},\sigma'_{s'})\}$ as sets.
+\item[(ii)] Let $\mu_1,\dots,\mu_n$ and $\nu_1,\dots,\nu_{n'}$ be finitely
+supported probability measures on $\Qbar\cap\R_{>0}$ with algebraic atom
+probabilities, and let $(\tau,\delta), (\tau',\delta')\in (\Qbar\cap\R)\times(\Qbar\cap\R_{\ge 0})$.
+If the corresponding noisy walks with independent random step lengths satisfy
+\[
+ e^{-\tau t^2/4}I_0(\delta t^2/4)\prod_{j=1}^n \E_{A\sim\mu_j}[J_0(At)]
+ = e^{-\tau' t^2/4}I_0(\delta' t^2/4)\prod_{k=1}^{n'} \E_{B\sim\nu_k}[J_0(Bt)],
+\]
+then $n=n'$, $\{\mu_1,\dots,\mu_n\} = \{\nu_1,\dots,\nu_{n'}\}$ as multisets,
+$\tau=\tau'$, and $\delta=\delta'$.
+\end{enumerate}
+\end{theorem}\uses{lem:galois}\ReaderCites{Shidlovskii59, Kolchin68, Beukers06}\ReaderInteractive{mixtures}
+
+The parity of $d$ governs the proof mechanism and the fate of mixtures. For
+even $d$, the functions $\Jtilde_\nu(c_k z)$ are Siegel $E$-functions whose
+differential Galois group is $\SL_2(\C)$; Goursat's lemma and
+Hukuhara--Turrittin--Levelt formal slopes at $\infty$ establish the full
+product group $\Gm^q \times \SL_2(\C)^m$, and the Siegel--Shidlovskii theorem
+transfers functional independence to algebraic independence of values at $z=1$.
+Because $\SL_2$ prevents product-to-sum linearization, mixtures remain
+identifiable. For odd $d = 2\ell+3$, $\Jtilde_{\ell+1/2}$ is elementary
+(abelian Galois group $\Gm$); single walks are still identified by lifting
+through a $\Z$-basis via Lindemann--Weierstrass and peeling the smallest
+exponent as $\tau\to+\infty$, but product-to-sum linearization destroys
+mixture identifiability in $d=3$ (Proposition~\ref{prop:collisions}).
+
+The exact collapse does not survive finite precision, sampling noise, or
+computational decoding. Fix a library of $k$ distinct positive algebraic
+lengths $a_1,\dots,a_k \in K\cap\R_{>0}$ ($[K:\Q]=h$) and a nonzero real
+algebraic $t\in K\cap\R^\times$, and write
+$\Phi_u(t) := \prod_{j=1}^k J_0(a_j t)^{u_j}$ for $u\in\Z_{\ge 0}^k$.
+
+\begin{theorem}[Finite-precision separation, sample cost, and decoding complexity]\label{thm:complexity-dichotomy}
+Let $c := \max_{1\le j\le k}|J_0(a_j t)| < 1$.
+\begin{enumerate}
+\item[(i)] \emph{Effective separation lower bound.} There is an effectively
+computable constant $C_3 > 0$ depending only on $a_1,\dots,a_k, t, h$ such that
+for all distinct $u, v\in\Z_{\ge 0}^k$ with $\sum u_j, \sum v_j \le D$,
+\begin{equation}\label{eq:gorelov-sep}
+ |\Phi_u(t) - \Phi_v(t)|
+ \ge \exp\!\Bigl(-\exp\bigl(C_3 D^{4k}\ln(D+1)\bigr)\Bigr).
+\end{equation}
+\item[(ii)] \emph{Pigeonhole upper bound and single-frequency sample cost.}
+For $k\ge 2$ and every $D\ge 1$, there exist distinct $u, v\in\Z_{\ge 0}^k$ on
+the fixed-length slice $\sum u_j = \sum v_j = D$ with
+\begin{equation}\label{eq:dirichlet-sep}
+ |\Phi_u(t) - \Phi_v(t)|
+ \le \frac{2c^D}{\binom{D+k-1}{k-1} - 1}
+ \ll_k c^D D^{-(k-1)}.
+\end{equation}
+Consequently, any decoder that observes only the single-frequency empirical
+characteristic function $\hat{\Phi}_N(t) = \frac{1}{N}\sum_{i=1}^N J_0(t R_i)$
+from $N$ independent radial draws requires $N = \Omega_{a,t}(c^{-2D} D^{2k-5/2})$
+samples to separate $\sum u_j = D$ with constant probability. On the general
+space of $n$-step algebraic walks of algebraic degree at most $r$ and naive
+height at most $H$, distinguishing all walks from one scalar reading in $[-1,1]$
+requires $\Omega_{n,r}(n(r+1)\log H)$ bits of precision.
+\item[(iii)] \emph{Decoding complexity.} For fixed $k$, recovering $u$ with
+$\sum u_j \le D$ from a certified approximation $\hat{\Phi}$ with relative
+error $\varepsilon$ below the separation threshold reduces to an integer linear
+program in $k+1$ variables, solvable in $k^{O(k)}\mathrm{poly}(\log D, \log(1/\varepsilon))$
+time. When the rational library $\{a_1,\dots,a_k\}\subset\Q_{>0}$ is part of
+the input, deciding existence of $u\in\{0,1\}^k$ matching a target within
+prescribed relative tolerance is NP-hard.
+\end{enumerate}
+\end{theorem}\uses{lem:galois, thm:single-obs-all-d}\ReaderCites{Gorelov90, BB85, BCY04, AF25, Lenstra83, Kannan87}\ReaderInteractive{separation}
+
+\subsection*{Classical foundations and contemporary context}
+
+This paper sits at the intersection of three literatures: isotropic random
+walks, transcendental number theory for $E$-functions, and finite-precision
+inverse problems.
+
+\emph{Random walks and Bessel integrals.} The planar isotropic walk was posed
+by Pearson~\cite{Pearson05} and solved in closed Bessel-integral form by
+Rayleigh~\cite{Rayleigh05,Rayleigh19} and Kluyver~\cite{Kluyver06}
+(see Watson~\cite{Watson44} for the classical Bessel apparatus). Modern
+arithmetic investigations of short random-walk densities and moments---notably
+Borwein, Nuyens, Straub, and Wan~\cite{BNSW11} and Borwein, Straub, and
+Wan~\cite{BSW13}---linked these moments to Mahler measures, hypergeometric
+series, and elliptic/K3 periods. Companion papers in our programme establish
+the real-parameter radial moment counts and minimax estimation rates with
+unknown Gaussian noise~\cite{RuddRadial}, the exact minimum recurrence width of
+phasor moments~\cite{RuddRec,RuddSunsetOrder}, fast exact moment evaluation via
+histogram-collision probabilities~\cite{RuddMoments}, and the full symplectic
+or orthogonal integral monodromy of the associated two-dimensional sunset
+pencil~\cite{RuddSunsetMono}.
+
+\emph{Transcendence, differential Galois theory, and $E$-function measures.}
+For odd $d$, our proof builds on the classical Lindemann--Weierstrass
+theorem~\cite{Lindemann82,Weierstrass85} and Burchnall's Hurwitz theorem for
+reverse Bessel polynomials~\cite{Burchnall51,Grosswald78}. For even $d$, the
+algebraic independence of values of Bessel functions $J_\nu(c_k)$ at algebraic
+arguments with distinct squares, together with exponentials, is classical: it
+originated in Siegel's 1929 memoir introducing $E$-functions~\cite{Siegel29}
+and was established in full generality by Shidlovskii~\cite{Shidlovskii59,Shidlovskii89},
+Kolchin~\cite{Kolchin68}, and Mahler~\cite{Mahler68}. The modern differential
+Galois and lifting framework---connecting $E$-operators, $G$-operators, and
+exact lifting of algebraic relations at nonzero algebraic points---was
+developed by Beukers, Brownawell, and Heckman~\cite{BBH88}, Katz~\cite{Katz90},
+Andr\'e~\cite{Andre00}, and Beukers~\cite{Beukers06}, with Kovacic's
+algorithmic classification~\cite{Kovacic86} covering rank-$2$ equations.
+Quantitative algebraic independence measures for $E$-functions began with
+Lang~\cite{Lang62}, Galochkin~\cite{Galochkin74}, and Nesterenko~\cite{Nesterenko77},
+and were made fully effective by Bertrand and Beukers~\cite{BB85},
+Gorelov~\cite{Gorelov90}, and Bertrand, Chirskii, and Yebbou~\cite{BCY04}.
+Contemporary developments include effective algebraic independence and
+non-Liouville theorems for $E$-values by Fischler and
+Rivoal~\cite{FR23,FR24} and general $E$- and $M$-function algebraic
+independence measures and modern expositions by Adamczewski and
+Faverjon~\cite{AF24,AF25,AF26}.
+
+\emph{Inverse-problem positioning.} In classical signal processing, Prony's
+method recovers an $n$-term real exponential sum $\sum_{j=1}^n w_j e^{\lambda_j t}$
+from $2n$ samples, whereas restricting $(w_j,\lambda_j)$ to $\Qbar$ collapses
+exact recovery to one sample by Lindemann--Weierstrass. For convolutions
+(products of characteristic functions), abelian exponential factors
+$\prod e^{-\sigma_j^2 t^2/2}$ still collapse to a single sum $\sum\sigma_j^2$,
+while non-abelian $\SL_2$ Bessel factors resist multiplicative collapse. Our
+contribution is the inverse-problem synthesis: single-observation
+identifiability across all $d\ge 2$ (including the Rayleigh--Hurwitz peeling
+proof for all odd $d\ge 3$) and for arbitrary planar mixtures, the sharp
+$t\notin i\R$ locus and even-vs.-odd mixture collisions, and the quantitative
+contrast between exact collapse and finite-precision, single-frequency
+statistical, and decoding limits. Citations to recent preprints~\cite{AF25,AF26}
+and companion manuscripts are contextual; every proof in this paper is
+self-contained modulo the classical Siegel--Shidlovskii, Lindemann--Weierstrass,
+and Gorelov theorems.
+
+\section{Sharpness and exact collision witnesses}\label{sec:collisions}
+
+Before proving Theorems~\ref{thm:single-obs-all-d} and~\ref{thm:planar-mixtures},
+we record three explicit collisions showing that every structural exclusion in
+their statements is sharp. All three identities are verified symbolically and
+to high precision by \texttt{verification/verify\_collisions.py}.
+
+\begin{proposition}[Three sharp collision witnesses]\label{prop:collisions}
+\begin{enumerate}
+\item[(i)] \emph{Purely imaginary frequencies in $d=2$.} For any
+$t = i\tau$ with $\tau\in\Qbar\cap\R^\times$,
+\[
+ I_0\!\left(\frac{(\lambda_1-\lambda_2)t^2}{4}\right)
+ = J_0\!\left(\frac{|\lambda_1-\lambda_2|\,|\tau|}{4}\,t\right).
+\]
+In particular, at $t=i$, the noiseless-step walk $(a=\emptyset,\lambda=(4,0))$
+and the isotropic noisy one-step walk $(b=\{1\},\mu=(2,2))$ collide with
+$\Phi(i) = e I_0(1)$. More generally, at $t=i\tau$ the trace $\lambda_1+\lambda_2$
+is still uniquely determined, and the exact collision equivalence invariant of a
+single planar walk is $\bigl(\lambda_1+\lambda_2,\, a \cup \{\frac{|\lambda_1-\lambda_2|\,|\tau|}{4}\text{ if }\neq 0\}\bigr)$.
+\item[(ii)] \emph{Positive-weight probability mixtures in $d=3$.} At $t=1$,
+\begin{equation}\label{eq:d3-collision}
+\begin{aligned}
+ \frac{48}{62}\Phi_{\{1,2,3\}}^{(3)}(1)
+ + \frac{12}{62}\Phi_{\{6\}}^{(3)}(1)
+ + \frac{2}{62}\Phi_{\{8\}}^{(3)}(1)
+ &= \frac{48}{62}\Phi_{\{2,4,6\}}^{(3)}(1)
+ + \frac{3}{62}\Phi_{\{12\}}^{(3)}(1) \\
+ &\quad + \frac{7}{62}\Phi_{\{4\}}^{(3)}(1)
+ + \frac{4}{62}\Phi_{\{2\}}^{(3)}(1).
+\end{aligned}
+\end{equation}
+Rescaling all step lengths by $1/|t|$ produces a positive-weight rational
+probability-mixture collision at every fixed $t\in\Qbar\cap\R^\times$.
+\item[(iii)] \emph{Cross-dimension mixtures of even walks.} At $w = at = 2\sqrt{2}$,
+\begin{equation}\label{eq:cross-dim-collision}
+ \frac{4}{5}\Jtilde_1(2\sqrt{2}) + \frac{1}{5}\Jtilde_3(2\sqrt{2})
+ = \frac{1}{5}\Jtilde_0(2\sqrt{2}) + \frac{4}{5}\Jtilde_2(2\sqrt{2}),
+\end{equation}
+giving an exact positive-weight probability-mixture collision between $4$- and
+$8$-dimensional walks on the left and $2$- and $6$-dimensional walks on the
+right.
+\end{enumerate}
+\end{proposition}\ReaderCites{Watson44}\ReaderInteractive{t_collision}
+
+\begin{proof}
+Sufficiency in Part~(i) follows directly from $I_0(-x) = I_0(x) = J_0(ix)$;
+necessity (that the trace $\lambda_1+\lambda_2$ and the augmented multiset are
+uniquely determined) follows from Theorem~\ref{thm:single-obs-all-d}(i) for
+$d=2$ applied at $t=i\tau$ (with the exponential factor separated from the
+Bessel factors by Lemma~\ref{lem:galois}). For Part~(ii),
+using $\sin(a)\sin(b)\sin(c) = \frac{1}{4}(\sin(a+b-c)+\sin(a-b+c)+\sin(-a+b+c)-\sin(a+b+c))$
+at $(a,b,c)=(1,2,3)$ and $(2,4,6)$ gives the two identities
+\begin{align*}
+ 12\Phi_{\{1,2,3\}}^{(3)}(1) + 3\Phi_{\{6\}}^{(3)}(1) - 2\Phi_{\{4\}}^{(3)}(1) - \Phi_{\{2\}}^{(3)}(1) &= 0, \\
+ 48\Phi_{\{2,4,6\}}^{(3)}(1) + 3\Phi_{\{12\}}^{(3)}(1) - 2\Phi_{\{8\}}^{(3)}(1) - \Phi_{\{4\}}^{(3)}(1) &= 0.
+\end{align*}
+Subtracting the second from four times the first and moving negative terms to
+the opposite side yields~\eqref{eq:d3-collision} after dividing by $62$. For
+Part~(iii), the Bessel contiguity relation
+$\Jtilde_{\nu+1}(w) = \frac{4\nu(\nu+1)}{w^2}(\Jtilde_\nu(w) - \Jtilde_{\nu-1}(w))$
+at $w^2 = 8$ gives $\Jtilde_2 = \Jtilde_1 - \Jtilde_0$ and
+$\Jtilde_3 = 3(\Jtilde_2 - \Jtilde_1) = -3\Jtilde_0$, whence
+$4\Jtilde_1 + \Jtilde_3 = 4\Jtilde_1 - 3\Jtilde_0 = \Jtilde_0 + 4(\Jtilde_1 - \Jtilde_0) = \Jtilde_0 + 4\Jtilde_2$.
+\end{proof}
+
+\section{Even dimensions and planar mixtures}\label{sec:even}
+
+We prove Theorem~\ref{thm:planar-mixtures} and Theorem~\ref{thm:single-obs-all-d}(i)
+using a single auxiliary $E$-function variable $z$ evaluated at $z=1$.
+
+\begin{lemma}[Differential Galois group of scaled Bessel and exponential systems]\label{lem:galois}
+Fix an integer $\nu\in\Z_{\ge 0}$. Let $\tilde{\omega}_1,\dots,\tilde{\omega}_q\in\C$
+be $\Q$-linearly independent, and let $c_1,\dots,c_m\in\C^\times$ have pairwise
+distinct squares $c_1^2,\dots,c_m^2$. Consider the $q+2m$ functions
+\[
+ f_\ell(z) := e^{\tilde{\omega}_\ell z} \quad (1\le\ell\le q),
+ \qquad
+ g_k(z) := \Jtilde_\nu(c_k z),\quad h_k(z) := \left.\frac{d\Jtilde_\nu(w)}{dw}\right|_{w=c_k z} \quad (1\le k\le m).
+\]
+Then the Picard--Vessiot extension $K_{\mathrm{PV}}/\C(z)$ of their combined
+first-order linear differential system has differential Galois group
+$G = \Gm^q \times \SL_2(\C)^m$, and the $q+2m$ functions
+$f_1,\dots,f_q, g_1,h_1,\dots,g_m,h_m$ are algebraically independent over $\C(z)$.
+\end{lemma}\ReaderCites{Kolchin68, Kovacic86}
+
+\begin{proof}
+Each $g_k(z) = \Jtilde_\nu(c_k z)$ satisfies the second-order equation
+\begin{equation}\label{eq:bessel-ode}
+ L_{\nu,c_k} : y'' + \frac{2\nu+1}{z}y' + c_k^2 y = 0,
+\end{equation}
+so $(g_k, h_k)$ satisfies the first-order system
+$(g_k, h_k)' = \bigl(\begin{smallmatrix} 0 & c_k \\ -c_k & -(2\nu+1)/z\end{smallmatrix}\bigr)(g_k, h_k)$.
+
+\emph{Step 1: Individual Bessel Galois group.}
+By Abel's identity, the Wronskian of~\eqref{eq:bessel-ode} satisfies
+$W' = -\frac{2\nu+1}{z}W$, so $W(z) = \mathrm{const}\cdot z^{-(2\nu+1)}\in\C(z)^\times$.
+Hence the differential Galois group $G_k$ of $L_{\nu,c_k}$ over $\C(z)$ lies in
+$\SL_2(\C)$. By the classification of algebraic subgroups of $\SL_2(\C)$
+(cf.~\cite{Kolchin68,Kovacic86}), any proper algebraic subgroup is finite,
+imprimitive (contained in the infinite dihedral group $D_\infty$), or reducible
+(contained in a Borel subgroup). Because $\nu\in\Z_{\ge 0}$, the indicial
+equation of~\eqref{eq:bessel-ode} at $z=0$ has integer roots $0$ and $-2\nu$,
+and the second linearly independent solution $z^{-\nu}Y_\nu(c_k z)$ carries a
+nonzero $\log z$ term. Local monodromy around $z=0$ is therefore unipotent of
+infinite order, ruling out finite subgroups and imprimitive subgroups (whose
+identity component $D_\infty^\circ = \Gm$ contains no nontrivial unipotent
+elements).
+
+If $G_k$ were reducible, $L_{\nu,c_k}$ would admit a rational Riccati solution
+$u = y'/y\in\C(z)$ to $u' + u^2 + \frac{2\nu+1}{z}u + c_k^2 = 0$. Checking
+Laurent expansions:
+\begin{itemize}
+\item At $z=\infty$, $u(z) = \pm ic_k - \frac{2\nu+1}{2z} + O(z^{-2})$.
+\item At $z=0$, a pole of order $r\ge 2$ makes $u^2$ dominate ($2r > r+1$), and
+a simple pole $u = a_{-1}/z + O(1)$ gives $a_{-1}(a_{-1}+2\nu)=0$, so
+$a_{-1}\in\{0,-2\nu\}$.
+\item At any $z_0\in\C^\times$, only simple poles of residue $+1$ can occur
+($a_{-1}^2 - a_{-1} = 0$).
+\end{itemize}
+Writing $u(z) = \pm ic_k + \frac{a_{-1}}{z} + \sum_{s=1}^N \frac{1}{z-z_s}$
+with $N\in\Z_{\ge 0}$ and comparing the $1/z$ residue at $\infty$ gives
+$N + a_{-1} = -\nu - \frac{1}{2}$, so $N = -\nu - \frac{1}{2}$ or
+$N = \nu - \frac{1}{2}$, contradicting $N\in\Z_{\ge 0}$. Thus $G_k = \SL_2(\C)$.
+
+\emph{Step 2: Product Galois group.}
+Let $G_{\mathrm{Bes}}\le \SL_2(\C)^m$ be the projection of $G$ onto the Bessel
+factors, with projective image $\overline{G}_{\mathrm{Bes}}\le\PSL_2(\C)^m$.
+If $\overline{G}_{\mathrm{Bes}} = \PSL_2(\C)^m$, then
+$\dim G_{\mathrm{Bes}} = 3m = \dim \SL_2(\C)^m$; since $\SL_2(\C)^m$ is
+irreducible, $G_{\mathrm{Bes}} = \SL_2(\C)^m$. Otherwise, since $\PSL_2(\C)$ is
+non-abelian simple, Goursat's lemma implies that some pairwise projection
+$\overline{G}_{j,k}\le \PSL_2(\C)^2$ is the graph of an algebraic automorphism
+of $\PSL_2(\C)$. Every algebraic automorphism of $\PSL_2(\C)$ is inner, so the
+3-dimensional adjoint differential modules satisfy
+$\Sym^2(M_{\nu,c_j})\cong \Sym^2(M_{\nu,c_k})$ over $\C(z)$. Passing to formal
+completions over $\C((z^{-1}))$, the Hukuhara--Turrittin--Levelt exponential
+parts (irregular types) of $M_{\nu,c}$ at $\infty$ are $\{\pm i c z\}$, so
+those of $\Sym^2(M_{\nu,c})$ are $\{2icz, 0, -2icz\}$. Preserving this
+multiset forces $c_j = \pm c_k$, i.e. $c_j^2 = c_k^2$, a contradiction. Thus
+$G_{\mathrm{Bes}} = \SL_2(\C)^m$.
+
+Because $\tilde{\omega}_1,\dots,\tilde{\omega}_q$ are $\Q$-linearly
+independent, the exponential block has differential Galois group $T = \Gm^q$.
+Since $T$ is abelian while $[\SL_2(\C)^m, \SL_2(\C)^m] = \SL_2(\C)^m$,
+Goursat's lemma forces $G = \Gm^q \times \SL_2(\C)^m$.
+
+\emph{Step 3: Functional algebraic independence.}
+The differential subfield
+\[
+ E := \C(z)(f_1,\dots,f_q,g_1,h_1,\dots,g_m,h_m) \subseteq K_{\mathrm{PV}}
+\]
+is the fixed field of
+$S := \mathrm{Gal}_\partial(K_{\mathrm{PV}}/E) = \{1\}\times\prod_{k=1}^m U_k$,
+where $U_k\cong\Ga$ is the 1-dimensional unipotent stabilizer of the first
+column $(g_k, h_k)^T$ of a fundamental matrix in the $k$-th factor $\SL_2(\C)$. By the
+Picard--Vessiot Galois correspondence,
+\[
+ \trdeg_{\C(z)} E = \dim G - \dim S = (q + 3m) - m = q + 2m,
+\]
+so the $q+2m$ generators of $E$ are algebraically independent over $\C(z)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:planar-mixtures} and Theorem~\ref{thm:single-obs-all-d}(i)]
+For Theorem~\ref{thm:planar-mixtures}(i), let $\tilde{\omega}_1,\dots,\tilde{\omega}_q\in\Qbar$
+be a $\Z$-basis of the free abelian group generated by
+$\{-\tau_s t^2/4, -\tau'_{s'} t^2/4\}$; then $\tilde{\omega}_1,\dots,\tilde{\omega}_q$
+are $\Q$-linearly independent. Let $\{c_1,\dots,c_m\}\subset\Qbar^\times$ be
+the distinct nonzero scales among all $a t$ (for $a$ occurring in any
+$a^{(s)}$ or $b^{(s')}$) and all $i\delta t^2/4$ (for nonzero $\delta$ among
+$\delta_s, \delta'_{s'}$). Since $t\notin i\R$, we have
+$(i\delta t^2/4)^2 = -\delta^2 t^4/16 \neq a^2 t^2$ for all $a,\delta > 0$, so
+$c_1^2,\dots,c_m^2$ are pairwise distinct and nonzero.
+
+Let $K\subset\Qbar$ be a number field containing all $\tilde{\omega}_\ell$ and
+$c_k$. For $\nu=0$ (and more generally any $\nu\in\Z_{\ge 0}$),
+$\Jtilde_\nu(cz) = \sum_{r\ge 0}(-1)^r (c/2)^{2r}\frac{\nu! (2r)!}{r!(r+\nu)!}\frac{z^{2r}}{(2r)!}$
+is a strict Siegel $E$-function over $K$ (its coefficient denominators are
+bounded by $\mathrm{lcm}(1,\dots,r+\nu)^\nu\le e^{O(\nu r)}$ and its houses
+grow at most exponentially), as are its derivative $\Jtilde_\nu'(cz)$ and
+$e^{\tilde{\omega}_\ell z}$. Their combined first-order system over $K(z)$ has
+its sole finite singularity at $z=0$, so $z=1$ is a regular nonzero algebraic
+point. By Lemma~\ref{lem:galois} and the Siegel--Shidlovskii
+theorem~\cite{Shidlovskii59,Shidlovskii89,Beukers06}, the $q+2m$ values
+$E_\ell := e^{\tilde{\omega}_\ell}$ and $J_0(c_k), J_0'(c_k)$ are algebraically
+independent over $\Qbar$.
+
+Multiplying $\Psi(t) - \Psi'(t) = 0$ by $\prod_{\ell=1}^q E_\ell^M$ for $M\in\N$
+large enough to clear all negative exponents yields a polynomial relation over
+$\Qbar$ in the algebraically independent numbers $\{E_\ell, J_0(c_k)\}$. Since
+distinct signatures $\sigma = (a,\tau,\delta)$ map to distinct monomials in
+these indeterminates, every coefficient must vanish, proving
+Theorem~\ref{thm:planar-mixtures}(i).
+
+For Theorem~\ref{thm:planar-mixtures}(ii), let $\{a_1^*,\dots,a_R^*\}$ be the
+union of the supports of all $\mu_j,\nu_k$, and let $X_r = J_0(a_r^* t)$. Let
+$Y_1,\dots,Y_p$ ($p\in\{0,1,2\}$) be the values $I_0(\delta^* t^2/4)$ for the
+distinct nonzero elements $\delta^*$ of $\{\delta,\delta'\}$. Clearing negative
+exponents of $E_1,\dots,E_q$ as in Part~(i), algebraic independence at $z=1$
+lifts the given equality to an identity in the unique factorization domain
+$\Qbar[E_1,\dots,E_q, Y_1,\dots,Y_p, X_1,\dots,X_R]$. Matching the exponential and
+$I_0$ factors forces $\tau=\tau'$ and $\delta=\delta'$, leaving the product
+identity
+\[
+ \prod_{j=1}^n \sum_{r=1}^R \mu_j(a_r^*)X_r
+ = \prod_{k=1}^{n'} \sum_{r=1}^R \nu_k(a_r^*)X_r.
+\]
+Each linear form is irreducible, and the normalization $\sum_r \mu_j(a_r^*)=1$
+fixes scalar multiples, so unique factorization forces $n=n'$ and
+$\{\mu_j\} = \{\nu_k\}$ as multisets.
+
+Theorem~\ref{thm:single-obs-all-d}(i) follows by applying Lemma~\ref{lem:galois}
+for general $\nu\in\Z_{\ge 0}$ with $q\le 1$ ($\tilde{\omega}_1 = (\sigma_b^2-\sigma_a^2)t^2/2$)
+and $c_k = a_k^* t$ (for which $c_j^2 = c_k^2 \iff a_j^* = a_k^*$ for all
+$t\in\Qbar^\times$).
+\end{proof}
+
+\begin{remark}[Frequency-degree multiplexing and algebraic prefactors]\label{rem:multiplexing}
+Because algebraic independence holds over $\Qbar$, an unknown algebraic gain
+$A\in\Qbar^\times$ multiplying $\Phi_{a,\lambda}^{(2)}(t)$ is identified
+simultaneously with $(a,\lambda)$. Furthermore, probing at a single irrational
+algebraic frequency $t$ of degree $D$ over $\Q$ (such as $t=\sqrt{2}$) lets a
+single exponential factor $\exp(-\sum_{r=1}^D c_r t^r)$ simultaneously separate
+$D$ independent rational-parameter exponential noise scales (for example,
+Cauchy $e^{-ct}$ and Gaussian $e^{-\sigma^2 t^2/2}$ at $t=\sqrt{2}$).
+\end{remark}
+
+\section{All odd dimensions via Rayleigh--Hurwitz peeling}\label{sec:odd}
+
+In odd dimension $d = 2\ell+3$ ($\ell\in\Z_{\ge 0}$), the normalized Bessel
+function is elementary and its differential Galois group is abelian. We prove
+Theorem~\ref{thm:single-obs-all-d}(ii) by combining Rayleigh's formula with
+Lindemann--Weierstrass and a one-parameter real specialization $\tau\to+\infty$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:single-obs-all-d}(ii)]
+By Rayleigh's formula, for every $\ell\in\Z_{\ge 0}$,
+\begin{equation}\label{eq:rayleigh}
+ \Jtilde_{\ell+1/2}(w)
+ = \frac{(2\ell+1)!!}{2i w^{2\ell+1}}
+   \bigl(\theta_\ell(-iw)e^{iw} - \theta_\ell(iw)e^{-iw}\bigr),
+\end{equation}
+where $\theta_\ell(u) := \sum_{k=0}^\ell \frac{(\ell+k)!}{k!(\ell-k)!\,2^k} u^{\ell-k}\in\Z[u]$
+is the reverse Bessel polynomial. By Burchnall's theorem~\cite{Burchnall51}
+(see~\cite[Chapter~6]{Grosswald78}), $\theta_\ell$ is a Hurwitz polynomial:
+all complex roots of $\theta_\ell$ satisfy $\mathrm{Re}(u) < 0$. In particular,
+$\theta_\ell(u)$ and $\theta_\ell(-u)$ never vanish simultaneously, and
+$\theta_\ell$ has no purely imaginary roots. Independently, Grosswald~\cite[Chapter~6]{Grosswald78}
+shows that $\theta_\ell$ has no real roots for $\ell$ even and a single
+negative real root for $\ell$ odd (hence at most one real root in all cases).
+
+\emph{Step 1: Non-vanishing and cancellation.}
+For any $c\in\Qbar\cap\R_{>0}$ and $t\in\Qbar^\times$, $\Jtilde_{\ell+1/2}(ct)\neq 0$:
+otherwise $\theta_\ell(-ict)e^{ict} = \theta_\ell(ict)e^{-ict}$ would force
+either $\theta_\ell(\pm ict)=0$ simultaneously (impossible) or
+$e^{2ict} = \theta_\ell(ict)/\theta_\ell(-ict)\in\Qbar^\times$, contradicting
+Lindemann--Weierstrass since $2ict\in\Qbar^\times$. Canceling common elements
+of $a$ and $b$, we may assume $a\cap b = \emptyset$.
+
+\emph{Step 2: $\Z$-basis lift via Lindemann--Weierstrass.}
+Assume $e^{-\sigma_a^2 t^2/2}\Phi_a^{(d)}(t) = e^{-\sigma_b^2 t^2/2}\Phi_b^{(d)}(t)$
+(with $\sigma_a = \sigma_b = 0$ when $t\in i\R^\times$). Let
+$\tilde{c}_1,\dots,\tilde{c}_s\in\Qbar\cap\R$ be a $\Z$-basis of the free
+abelian group $\Z\cdot(a\cup b)$, and set $Y_r := e^{i\tilde{c}_r t}$
+($1\le r\le s$). When $t\in\Qbar\cap\R^\times$, the exponent
+$\alpha := (\sigma_b^2 - \sigma_a^2)t^2/2 \in \Qbar\cap\R$ is real while
+$i\tilde{c}_r t \in i\R$ are purely imaginary; hence if $\alpha\neq 0$, the
+numbers $\alpha, i\tilde{c}_1 t, \dots, i\tilde{c}_s t$ are $\Q$-linearly
+independent, so $W := e^\alpha$ and $Y_1,\dots,Y_s$ are algebraically
+independent over $\Qbar$ by Lindemann--Weierstrass. Since the lifted Laurent
+polynomial is nonzero by Step~1 and $W$ appears only on one side of the
+identity in $\Qbar[W, Y_1^{\pm 1},\dots,Y_s^{\pm 1}]$, we must have
+$\alpha = 0$, i.e. $\sigma_a^2 = \sigma_b^2$.
+
+Because every $e^{\pm ia_j t} = Y^{\pm a_j}$ and $e^{\pm ib_k t} = Y^{\pm b_k}$
+is a Laurent monomial in $Y_1,\dots,Y_s$, substituting~\eqref{eq:rayleigh}
+lifts the remaining identity to an exact Laurent polynomial identity in
+$\Qbar[Y_1^{\pm 1},\dots,Y_s^{\pm 1}]$.
+
+\emph{Step 3: Minimal-exponent peeling as $\tau\to+\infty$.}
+For any real parameter $\tau\in\R$, apply the $\Qbar$-algebra homomorphism
+$\varphi_\tau : \Qbar[Y_1^{\pm 1},\dots,Y_s^{\pm 1}]\to\C$ defined by
+$\varphi_\tau(Y_r) = e^{-\tilde{c}_r\tau}$. For every $c\in\Z\cdot(a\cup b)$,
+$\varphi_\tau(Y^c) = e^{-c\tau}$ (and $\varphi_\tau(Y^{2c}) = e^{-2c\tau}$)
+regardless of the signs of the basis coordinates of $c$. Factoring
+$\varphi_\tau(Y^{-a_j}) = e^{a_j\tau}$ and $\varphi_\tau(Y^{-b_k}) = e^{b_k\tau}$
+out of each term, let $a_0\subseteq a$ and $b_0\subseteq b$ denote the
+sub-multisets of elements with $\theta_\ell(\pm ict)\neq 0$; any element with
+$\theta_\ell(ict)=0$ or $\theta_\ell(-ict)=0$ reduces in~\eqref{eq:rayleigh}
+to a single exponential and is absorbed into the prefactors. We obtain, for all
+$\tau\in\R$,
+\begin{equation}\label{eq:tau-peel}
+ A_0 e^{\mu\tau}\prod_{j\in a_0}\bigl(1 - \zeta_j^{-1} e^{-2a_j\tau}\bigr)
+ = B_0 e^{\nu\tau}\prod_{k\in b_0}\bigl(1 - \eta_k^{-1} e^{-2b_k\tau}\bigr),
+\end{equation}
+with $A_0, B_0, \zeta_j, \eta_k \in \Qbar^\times$ and $\mu,\nu\in\R$. Letting
+$\tau\to+\infty$ forces $\mu = \nu$ and $A_0 = B_0$. Dividing~\eqref{eq:tau-peel}
+by $A_0 e^{\mu\tau}$ and subtracting $1$ gives
+\[
+ \prod_{j\in a_0}\bigl(1 - \zeta_j^{-1}e^{-2a_j\tau}\bigr) - 1
+ = \prod_{k\in b_0}\bigl(1 - \eta_k^{-1}e^{-2b_k\tau}\bigr) - 1
+ \qquad (\tau\in\R).
+\]
+If $a_0\cup b_0\neq\emptyset$, set $\alpha_{\min} := \min(a_0\cup b_0) > 0$ and
+assume without loss of generality that $\alpha_{\min}\in a_0$ (hence
+$\alpha_{\min}\notin b_0$ since $a\cap b = \emptyset$). Dividing both sides by
+$e^{-2\alpha_{\min}\tau}$ and letting $\tau\to+\infty$, every product of two
+or more factors decays as $e^{-4\alpha_{\min}\tau}$ or faster, so the left-hand
+side tends to $-m_{a_0}(\alpha_{\min})\zeta_{\alpha_{\min}}^{-1}\neq 0$ while
+the right-hand side tends to $0$, a contradiction. Therefore $a_0 = b_0 = \emptyset$.
+
+When $t\in\Qbar\cap\R^\times$, $\theta_\ell$ has no purely imaginary roots, so
+$a_0 = a$ and $b_0 = b$, giving $a = b = \emptyset$. When $t\in\Qbar\cap i\R^\times$,
+$\theta_\ell$ has at most one real root, so at most one positive value $c_*>0$
+is excluded from $a_0\cup b_0$; since $a\cap b = \emptyset$, $c_*$ can occur in
+at most one of $a, b$, and $\mu = \nu$ then forces its multiplicity to be zero.
+Hence $a = b$ as multisets.
+\end{proof}
+
+\begin{remark}[Transcendence of crossing frequencies]\label{rem:crossing-transcendence}
+Flipping Theorems~\ref{thm:single-obs-all-d} and~\ref{thm:planar-mixtures}
+around yields a transcendence corollary generalizing Siegel's theorem that every
+nonzero zero of $J_\nu$ is transcendental: for any two distinct algebraic walks
+in $\R^d$ ($d\ge 2$), or any two distinct finite algebraic mixtures of noisy
+planar walks, every nonzero real frequency $t$ at which their characteristic
+functions coincide is transcendental.
+\end{remark}
+
+\section{Quantitative separation, sample cost, and decoding complexity}\label{sec:complexity}
+
+We now prove Theorem~\ref{thm:complexity-dichotomy}. Throughout this section,
+fix $k$ distinct positive algebraic step lengths $a_1,\dots,a_k\in K\cap\R_{>0}$
+($[K:\Q]=h$) and a nonzero real algebraic $t\in K\cap\R^\times$. Since
+$J_0(a_j t)$ is transcendental for each $j$ (by Theorem~\ref{thm:single-obs-all-d}(i))
+and $|J_0(x)| < 1$ for all $x\in\R^\times$, we have
+$0 < |J_0(a_j t)| \le c := \max_j |J_0(a_j t)| < 1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:complexity-dichotomy}]
+\emph{Part~(i).} By Lemma~\ref{lem:galois} (with $\nu=0, q=0$), the $m=2k$
+strict Siegel $E$-functions $J_0(a_1 t z), J_0'(a_1 t z),\dots,J_0(a_k t z), J_0'(a_k t z)$
+are algebraically independent over $\C(z)$ and satisfy a $2k\times 2k$
+first-order linear system over $K(z)$ regular at $z=1$. For distinct
+$u, v\in\Z_{\ge 0}^k$ with $\sum u_j, \sum v_j \le D$, the binomial
+$P(X_1,\dots,X_k) = \prod_{j=1}^k X_j^{u_j} - \prod_{j=1}^k X_j^{v_j}\in\Z[X_1,\dots,X_k]$
+is nonzero of total degree $\deg(P)\le D$ and height $H(P)=1$. Applying
+Gorelov's algebraic independence measure~\cite[Theorem~1]{Gorelov90} (with
+effective Shidlovskii constant from~\cite{BB85,BCY04}; see also~\cite[\S6.1.1, (6.1)]{AF25})
+yields~\eqref{eq:gorelov-sep}.
+
+\emph{Part~(ii).} On the fixed-length slice
+$\Delta_D := \{u\in\Z_{\ge 0}^k : \sum_{j=1}^k u_j = D\}$, all
+$N_D := \binom{D+k-1}{k-1}$ values $\Phi_u(t)$ lie in the interval $[-c^D, c^D]$.
+Sorting them immediately yields distinct $u, v\in\Delta_D$ with
+\[
+ |\Phi_u(t) - \Phi_v(t)|
+ \le \frac{2c^D}{\binom{D+k-1}{k-1} - 1}
+ \ll_k c^D D^{-(k-1)}
+\]
+for every $k\ge 2$ and every $D\ge 1$.
+
+For the single-frequency empirical characteristic function
+$\hat{\Phi}_N(t) = \frac{1}{N}\sum_{i=1}^N J_0(t R_i)$, observe first that by
+averaging $J_0(t\|X\|)^2 = \E[e^{it\langle X, e_1 - e_\theta\rangle}]$ over the
+angle $\theta\in[0,2\pi)$ between two independent unit directions,
+\[
+ \E[J_0(tR)^2]
+ = \frac{1}{2\pi}\int_0^{2\pi} \Phi_u\!\left(2t\sin\frac{\theta}{2}\right) d\theta
+ \sim \frac{1}{\sqrt{\pi}\,|t|\sqrt{\sum_{j=1}^k u_j a_j^2}}
+ \qquad (D\to\infty)
+\]
+by Laplace's method near $\theta = 0$ (since $\Phi_u(s) = \exp(-\frac{s^2}{4}\sum u_j a_j^2 + O(s^4 D))$
+and $|\Phi_u(s)|$ decays exponentially away from $s=0$). Because
+$\Phi_u(t)^2 \le c^{2D}$ is exponentially smaller, we have the exact two-sided
+variance asymptotic
+$V_u := \mathrm{Var}_u(J_0(tR)) \sim \bigl(\sqrt{\pi}\,|t|\sqrt{\sum u_j a_j^2}\bigr)^{-1} \asymp_{a,t} D^{-1/2}$.
+To prevent a decoder from separating $u$ and $v$ by their sample variance
+alone, fix a small $\epsilon\in(0,\frac{1}{4})$ and partition the range of
+$\sum_{j=1}^k u_j a_j^2 \in [D\min a_j^2, D\max a_j^2]$ into $O_{a,\epsilon}(1)$
+relative intervals $[V_0, (1+\epsilon)V_0]$; some shell $\Delta_D' \subseteq \Delta_D$
+contains $\Omega_{a,k,\epsilon}(D^{k-1})$ vectors. Pigeonholing $\Phi_u(t)$
+inside $[-c^D, c^D]$ over $\Delta_D'$ yields distinct $u, v\in\Delta_D'$ with
+$|\Phi_u(t)-\Phi_v(t)| \ll_{a,k,\epsilon} c^D D^{-(k-1)}$ and
+$|V_u - V_v|/V_u \le \epsilon$. Since $|J_0(tR)|\le 1$, Berry--Esseen bounds
+the distance between $\hat{\Phi}_N(t)$ and $\mathcal{N}(\Phi_u(t), V_u/N)$ by
+$O_{a,t}(D^{3/4} N^{-1/2})$, while the total variation distance between
+$\mathcal{N}(\Phi_u(t), V_u/N)$ and $\mathcal{N}(\Phi_v(t), V_v/N)$ is at most
+$\frac{|\Phi_u(t)-\Phi_v(t)|}{2\sqrt{V_u/N}} + \frac{|V_u-V_v|}{V_u}$. Choosing
+$\epsilon$ small enough, distinguishing $u$ and $v$ with constant probability
+from $\hat{\Phi}_N(t)$ requires
+$N^{1/2} D^{1/4} c^D D^{-(k-1)} \gg_{a,t} 1$, i.e.
+$N = \Omega_{a,t}(c^{-2D} D^{2k-5/2})$.
+
+For general $n$-step algebraic walks of algebraic degree at most $r$ and naive
+height at most $H$, there are $\Theta_r(H^{r+1})$ positive real algebraic
+numbers of degree $\le r$ and naive height $\le H$, hence
+$\Omega_{n,r}(H^{n(r+1)})$ distinct multisets of size $n$ (for $H\gg n$).
+Because all characteristic values lie in $[-1,1]$, any single-observation
+decoder requires $\Omega_{n,r}(n(r+1)\log H)$ bits of precision.
+
+\emph{Part~(iii).} Given $\hat{\Phi}\neq 0$ with certified relative error
+$|\hat{\Phi}/\Phi_u(t) - 1|\le \varepsilon < \frac{1}{2}$ below the relative
+separation threshold, compute rational approximations $\tilde{\theta}_j$ to
+$\theta_j := \log|J_0(a_j t)|$ and $\tilde{y}$ to $\log|\hat{\Phi}|$ within
+additive error $\varepsilon/(2(D+1))$ (achievable in
+$\mathrm{poly}(\log D,\log(1/\varepsilon))$ time from the Taylor series of $J_0$).
+Recording the sign parity $p := \mathbf{1}_{\hat{\Phi}<0}\in\{0,1\}$ converts
+recovery of $u\in\Z_{\ge 0}^k$ to the rational integer linear program
+\[
+ \left|\sum_{j=1}^k u_j \tilde{\theta}_j - \tilde{y}\right| \le 3\varepsilon,
+ \qquad
+ \sum_{j=1}^k u_j \le D,
+ \qquad
+ \sum_{j : J_0(a_j t) < 0} u_j - 2s = p \quad (s\in\Z_{\ge 0})
+\]
+in $k+1$ variables, which has the unique solution $u$ and is solved by Lenstra's
+and Kannan's algorithms~\cite{Lenstra83,Kannan87} in
+$k^{O(k)}\mathrm{poly}(\log D, \log(1/\varepsilon))$ time.
+
+For growing $k$ with $\{a_1,\dots,a_k\}\subset\Q_{>0}$ part of the input, we
+reduce from Subset Sum. Given positive integers $w_1,\dots,w_k, W$ with
+$1\le w_j \le 2^b$ (assuming without loss of generality $W \le k 2^b$), fix
+$t=1$ and set $\eta := (10 k 2^b)^{-1}$. On $(0,1)$, the function
+$g(x) := -\log J_0(x)$ is strictly increasing, maps $(0,1)$ onto
+$(0, -\log J_0(1))$ with $-\log J_0(1) > 0.26 > \eta 2^b$, and satisfies
+$0 < g'(x) = J_1(x)/J_0(x) < 1$. For each $j=1,\dots,k$, let $x_j\in(0,1)$ be
+the unique root of $g(x_j) = \eta w_j$, and choose pairwise distinct rationals
+$a_j\in\Q\cap(0,1)$ on a grid of step $\frac{\eta}{10k^2}$ within
+$\frac{\eta}{10k}$ of $x_j$ (bit length $O(b+\log k)$, found in polynomial time
+by bisection; even repeated weights $w_i=w_j$ receive distinct $a_i\neq a_j$).
+Compute a rational $\tilde{\Phi}\in\Q_{>0}$ approximating $e^{-\eta W}$ within
+relative error $\eta/20$ (so $|\log\tilde{\Phi} + \eta W| \le \eta/10$), and
+set $\varepsilon_{\mathrm{rel}} := \eta/3$. For any $u\in\{0,1\}^k$, writing
+$\Delta := \sum_{j=1}^k u_j g(a_j) + \log\tilde{\Phi}$:
+\begin{itemize}
+\item If $\sum_{j=1}^k u_j w_j = W$, then $|\Delta| \le \frac{\eta}{10} + \frac{\eta}{10} = \frac{\eta}{5}$,
+whence $|\tilde{\Phi}/\Phi_u(1) - 1| = |e^{\Delta} - 1| \le \frac{\eta}{4} < \varepsilon_{\mathrm{rel}}$.
+\item If $\sum_{j=1}^k u_j w_j \neq W$, then $|\Delta| \ge \eta - \frac{\eta}{5} = \frac{4\eta}{5}$,
+whence $|\tilde{\Phi}/\Phi_u(1) - 1| = |e^{\Delta} - 1| \ge \frac{2\eta}{3} > \varepsilon_{\mathrm{rel}}$.
+\end{itemize}
+Since $J_0(a_j) > 0$ on $(0,1)$, sign parity is trivial. Thus deciding
+existence of $u\in\{0,1\}^k$ matching $\tilde{\Phi}$ within relative tolerance
+$\varepsilon_{\mathrm{rel}}$ solves Subset Sum in polynomial time.
+\end{proof}
+
+\begin{remark}[Linear independence of Bessel logarithms and minimal-tensor sharpening]\label{rem:bessel-logs}
+Lemma~\ref{lem:galois} and the Siegel--Shidlovskii theorem immediately imply
+that for distinct positive algebraic $a_1,\dots,a_k$, $t\in\Qbar\cap\R^\times$,
+and algebraic $\beta > 0$, the logarithms $\log|J_0(a_1 t)|,\dots,\log|J_0(a_k t)|,\log I_0(\beta)$
+are $\Q$-linearly independent and their $\Q$-span intersects
+$\Qbar + \log|\Qbar^\times|$ only at $0$. For $k=1$, canceling $\min(u_1,v_1)$
+gives $|\Phi_u-\Phi_v| \ge c^D(1-c)$ directly. For $k\ge 2$ and nonzero
+$u, v$ (for example on $\Delta_D$), after canceling $\min(u_j,v_j)$ so $u, v$
+have disjoint nonempty supports $S_u\sqcup S_v$ of size at most $k-1$, the
+linear form $1\cdot\Phi_u(1) - 1\cdot\Phi_v(1)$ lives inside the minimal
+tensor-product differential module
+$\mathcal{M}_{u,v} = \bigotimes_{j\in S_u}\Sym^{u_j}(M_j)\oplus\bigotimes_{j\in S_v}\Sym^{v_j}(M_j)$
+of dimension $O_k(D^{k-1})$ rather than $O_k(D^{2k})$, suggesting a reduction
+of the inner exponent in~\eqref{eq:gorelov-sep} from $D^{4k}$ to $D^{2k-2}$
+once the $M$-dependence of the Shidlovskii constant $c_0(\mathcal{M}_{u,v})$ is
+made explicit.
+\end{remark}
+
+\section{Collision fingerprinting and the sunset-period bridge}\label{sec:consequences}
+
+We record two immediate consequences linking Theorem~\ref{thm:single-obs-all-d}
+to discrete distribution testing and to Feynman sunset periods.
+
+\begin{corollary}[Single-reading distribution fingerprinting]\label{cor:distribution-fingerprint}
+Let $p = (p_1,\dots,p_n)$ be a discrete probability distribution with positive
+algebraic atom probabilities, and let $p_{\mathrm{coll}}(m)$ be the probability
+that two independent batches of $m$ i.i.d.\ draws from $p$ have identical
+histogram counts. For any nonzero algebraic $t\in\Qbar^\times$, a single exact
+evaluation of the Bessel-weighted collision generating function
+\[
+ \sum_{m=0}^\infty \frac{(-1)^m p_{\mathrm{coll}}(m)}{(m!)^2}\left(\frac{t}{2}\right)^{2m}
+ = \prod_{j=1}^n J_0(p_j t)
+\]
+uniquely determines the sorted probability multiset $\{p_1,\dots,p_n\}$.
+\end{corollary}\uses{thm:single-obs-all-d}\ReaderCites{RuddMoments}
+
+\begin{proof}
+Expanding $|\sum_{j=1}^n p_j e^{i\theta_j}|^{2m} = \bigl(\sum_j p_j e^{i\theta_j}\bigr)^m \bigl(\sum_j p_j e^{-i\theta_j}\bigr)^m$
+by the multinomial theorem and averaging over independent uniform angles
+$\theta_1,\dots,\theta_n\in[0,2\pi)$ leaves only the diagonal terms with
+identical exponent tuples $(m_1,\dots,m_n)$, giving
+\[
+ M_m = \sum_{m_1+\cdots+m_n = m} \left(\binom{m}{m_1,\dots,m_n}\prod_{j=1}^n p_j^{m_j}\right)^2 = p_{\mathrm{coll}}(m)
+\]
+(see also~\cite{RuddMoments}). Expanding $\prod_{j=1}^n J_0(p_j t)$ in powers
+of $t^2$ yields the displayed identity, and Theorem~\ref{thm:single-obs-all-d}(i)
+identifies $\{p_1,\dots,p_n\}$.
+\end{proof}
+
+\begin{proposition}[One $E$-value determines the sunset $G$-function and its monodromy]\label{prop:laplace-bridge}
+Let $a = \{a_1,\dots,a_n\}\subset\Qbar\cap\R_{>0}$ have radial moments
+$M_m = \E[\|\sum_{j=1}^n a_j U_j\|^{2m}]$. The $E$-function
+$F(z) := \sum_{m=0}^\infty \frac{(-1)^m M_m z^{2m}}{4^m(m!)^2} = \prod_{j=1}^n J_0(a_j z)$
+and the $G$-function sunset period $H(s) := \sum_{m=0}^\infty M_m s^m$ are
+related by the two-fold Laplace ($K_0$-Bessel) transform
+\begin{equation}\label{eq:laplace-bridge}
+ H(s) = 4\int_0^\infty K_0(2r)\, F(2ir\sqrt{s})\, r\, dr
+ \qquad \bigl(|s| < (\textstyle\sum_{j=1}^n a_j)^{-2}\bigr),
+\end{equation}
+while $4\int_0^\infty K_0(2r)\,F(2r\sqrt{s})\, r\, dr = H(-s)$ for all $s > 0$.
+In particular, one exact evaluation $F(t)$ at any $t\in\Qbar^\times$ uniquely
+determines the entire $G$-function $H(s)$, its Picard--Fuchs operator, its
+minimum recurrence width~\cite{RuddRec,RuddSunsetOrder}, and the integral
+monodromy group of the corresponding two-dimensional sunset pencil~\cite{RuddSunsetMono}.
+\end{proposition}\uses{thm:single-obs-all-d}\ReaderCites{RuddRec, RuddSunsetOrder, RuddSunsetMono}
+
+\begin{proof}
+Since $4\int_0^\infty K_0(2r) r^{2m+1}\, dr = \Gamma(m+1)^2 = (m!)^2$,
+substituting the series $F(2ir\sqrt{s}) = \sum_{m=0}^\infty M_m s^m r^{2m}/(m!)^2$
+and integrating term by term (justified by Fubini's theorem using
+non-negativity of $M_m$, $|F(2ir\sqrt{|s|})| \le \exp(2r\sqrt{|s|}\sum a_j)$,
+and $K_0(2r) \sim \sqrt{\pi/(4r)}e^{-2r}$) yields~\eqref{eq:laplace-bridge} on
+$|s| < (\sum a_j)^{-2}$. For real $s > 0$, $|F(2r\sqrt{s})| \le 1$, so
+$4\int_0^\infty K_0(2r) F(2r\sqrt{s})\,r\,dr$ converges absolutely for all
+$s > 0$ and agrees with $H(-s)$ by analytic continuation from
+$0 < s < (\sum a_j)^{-2}$. By Theorem~\ref{thm:single-obs-all-d}(i), $F(t)$
+determines the multiset $a$, which determines $H(s)$ and its differential system.
+\end{proof}
+
+Notice the stark Galois contrast across~\eqref{eq:laplace-bridge}: for $r$
+distinct step lengths, the $E$-function $F(z)$ has differential Galois group
+$\SL_2(\C)^r$ (dimension $3r$, linear in $r$), whereas in \emph{Integral
+Monodromy of the Two-Dimensional Sunset Pencil}~\cite{RuddSunsetMono} the
+complex Zariski closure of the monodromy of $H(s)$ is the full symplectic or
+orthogonal group (dimension exponential in $n$). Yet single-point rigidity is
+completely solved on the $E$-function side, while on the $G$-function side it
+runs into Grothendieck's period conjecture.
+
+\section{Conclusions and open problems}\label{sec:conclusions}
+
+Restricting the parameters of a continuous inverse problem to algebraic numbers
+separates exact identifiability from statistical and algorithmic feasibility.
+For Pearson's random walk, the differential Galois group controls both
+phenomena: $\SL_2^m$ gives single-observation rigidity for arbitrary planar
+mixtures (and fixed-dimension mixtures in any even dimension), while $\Gm$ in
+odd dimensions preserves single-walk rigidity via Rayleigh--Hurwitz peeling yet
+permits explicit positive-weight mixture collisions. In contrast, computable non-holonomic
+optimization sensitivities (such as derivatives of the Lov\'asz theta function
+of cycle powers~\cite{RuddLovasz}) realize computable Liouville numbers and lie
+outside the $E$-value universe~\cite{FR24}.
+
+Three concrete questions remain open:
+\begin{enumerate}
+\item \emph{Anisotropic Gaussian noise in even $d\ge 4$.} Does the confluent
+Lauricella radial characteristic function
+$\int_{S^{d-1}} e^{-\frac{t^2}{2}\sum_{j=1}^d \lambda_j\omega_j^2}\, d\sigma(\omega)$
+remain differentially independent of $\SL_2(\C)^m$ for algebraic eigenvalues
+$\lambda_1,\dots,\lambda_d$ and $t\in\Qbar\cap\R^\times$?
+\item \emph{Closing the binomial separation gap.} Can the effective lower
+bound~\eqref{eq:gorelov-sep} for height-$1$ Bessel binomials be sharpened from
+doubly exponential in $D$---first to $D^{2k-2}$ inside $\mathcal{M}_{u,v}$, and
+ultimately to singly exponential $\exp(-\mathrm{poly}(D))$? Even for $k=2$,
+such a bound would yield a sharp irrationality measure for
+$\log|J_0(a_1 t)|/\log|J_0(a_2 t)|$.
+\item \emph{Curvature dichotomy on rank-one symmetric spaces.} On Euclidean
+space $\R^d$ ($d\ge 2$) and hyperbolic $3$-space $\mathbb{H}^3$ (spherical
+function $\frac{\sin(\lambda r)}{\lambda\sinh r}$, where Lindemann--Weierstrass
+separates $e^{i\lambda r_j}$ from $e^{r_j}$), single-observation
+algebraic reconstruction holds unconditionally. On even hyperbolic spaces
+$\mathbb{H}^{2m}$, the spherical functions are ${}_2F_1$ $G$-functions, placing
+single-observation reconstruction inside the scope of G-function theory and
+Grothendieck's period conjecture.
+\end{enumerate}
+
+\appendix
+\section*{Computational verification}
+
+All theorems in this paper are proved analytically in the text. The standalone
+Python script \texttt{verification/verify\_collisions.py} (described in
+\texttt{verification/README.md}) independently verifies the three collision
+witnesses of Proposition~\ref{prop:collisions}: the $t=i$ planar collision to
+machine precision, the $d=3$ rational probability-mixture
+collision~\eqref{eq:d3-collision} as an exact Laurent polynomial identity in
+$\Q[X, X^{-1}]$, and the cross-dimension even
+collision~\eqref{eq:cross-dim-collision} at $w=2\sqrt{2}$ to $60$ decimal
+digits. Replay with \texttt{python3 verification/verify\_collisions.py}.
+
+\input{disclosure}
+
+\begin{thebibliography}{40}
+
+\bibitem{AF24} B. Adamczewski and C. Faverjon,
+\emph{Relations alg\'ebriques entre valeurs de $E$-fonctions ou de $M$-fonctions},
+C. R. Math. Acad. Sci. Paris 362 (2024), 1215--1241.
+
+\bibitem{AF25} B. Adamczewski and C. Faverjon,
+\emph{Algebraic independence measures for values of $E$-functions and $M$-functions},
+\href{https://arxiv.org/abs/2502.09999}{arXiv:2502.09999} (2025).
+
+\bibitem{AF26} B. Adamczewski and C. Faverjon,
+\emph{The Siegel--Shidlovskii method revisited},
+\href{https://arxiv.org/abs/2611.02907}{arXiv:2611.02907} (2026).
+
+\bibitem{Andre00} Y. Andr\'e,
+\emph{S\'eries Gevrey de type arithm\'etique I. Th\'eor\`emes de puret\'e et de dualit\'e},
+Ann. of Math. (2) 151 (2000), 705--740.
+
+\bibitem{BB85} D. Bertrand and F. Beukers,
+\emph{\'Equations diff\'erentielles lin\'eaires et majorations de multiplicit\'es},
+Ann. Sci. \'Ec. Norm. Sup\'er. (4) 18 (1985), 181--192.
+
+\bibitem{BCY04} D. Bertrand, V. Chirskii, and J. Yebbou,
+\emph{Effective estimates for global relations on Euler-type series},
+Ann. Fac. Sci. Toulouse Math. (6) 13 (2004), 241--260.
+
+\bibitem{Beukers06} F. Beukers,
+\emph{A refined version of the Siegel--Shidlovskii theorem},
+Ann. of Math. (2) 163 (2006), 369--379.
+
+\bibitem{BBH88} F. Beukers, W. D. Brownawell, and G. Heckman,
+\emph{Siegel normality},
+Ann. of Math. (2) 127 (1988), 279--308.
+
+\bibitem{BNSW11} J. M. Borwein, D. Nuyens, A. Straub, and J. Wan,
+\emph{Some arithmetic properties of short random walk integrals},
+Ramanujan J. 26 (2011), 109--132.
+
+\bibitem{BSW13} J. M. Borwein, A. Straub, and J. Wan,
+\emph{Three-step and four-step random walk integrals},
+Exp. Math. 22 (2013), 1--14.
+
+\bibitem{Burchnall51} J. L. Burchnall,
+\emph{The Bessel polynomials},
+Canad. J. Math. 3 (1951), 62--68.
+
+\bibitem{FR23} S. Fischler and T. Rivoal,
+\emph{Effective algebraic independence of values of $E$-functions},
+Math. Z. 305 (2023), Paper No. 50.
+
+\bibitem{FR24} S. Fischler and T. Rivoal,
+\emph{Values of $E$-functions are not Liouville numbers},
+J. \'Ec. polytech. Math. 11 (2024), 1--18.
+
+\bibitem{Galochkin74} A. I. Galochkin,
+\emph{Estimates from below of polynomials in the values of analytic functions of a certain class},
+Math. USSR-Sb. 24 (1974), 385--407.
+
+\bibitem{Gorelov90} V. A. Gorelov,
+\emph{Estimates of algebraic independence measures of values of $E$-functions},
+Siberian Math. J. 31 (1990), 732--743.
+
+\bibitem{Grosswald78} E. Grosswald,
+\emph{Bessel Polynomials},
+Lecture Notes in Mathematics 698, Springer, 1978.
+
+\bibitem{Kannan87} R. Kannan,
+\emph{Minkowski's convex body theorem and integer programming},
+Math. Oper. Res. 12 (1987), 415--440.
+
+\bibitem{Katz90} N. M. Katz,
+\emph{Exponential Sums and Differential Equations},
+Annals of Mathematics Studies 124, Princeton University Press, 1990.
+
+\bibitem{Kluyver06} J. C. Kluyver,
+\emph{A local probability problem},
+Nederl. Akad. Wetensch. Proc. 8 (1906), 341--350.
+
+\bibitem{Kolchin68} E. R. Kolchin,
+\emph{Algebraic groups and algebraic dependence},
+Amer. J. Math. 90 (1968), 1151--1164.
+
+\bibitem{Kovacic86} J. J. Kovacic,
+\emph{An algorithm for solving second order linear homogeneous differential equations},
+J. Symbolic Comput. 2 (1986), 3--43.
+
+\bibitem{Lang62} S. Lang,
+\emph{A transcendence measure for $E$-functions},
+Mathematika 9 (1962), 157--161.
+
+\bibitem{Lenstra83} H. W. Lenstra Jr.,
+\emph{Integer programming with a fixed number of variables},
+Math. Oper. Res. 8 (1983), 538--548.
+
+\bibitem{Lindemann82} F. Lindemann,
+\emph{\"Uber die Zahl $\pi$},
+Math. Ann. 20 (1882), 213--225.
+
+\bibitem{Mahler68} K. Mahler,
+\emph{Applications of a theorem by A. B. Shidlovski},
+Proc. Roy. Soc. A 305 (1968), 149--173.
+
+\bibitem{Nesterenko77} Yu. V. Nesterenko,
+\emph{Estimates for the orders of zeros of functions of a certain class and applications in the theory of transcendental numbers},
+Math. USSR-Izv. 11 (1977), 239--270.
+
+\bibitem{Pearson05} K. Pearson,
+\emph{The problem of the random walk},
+Nature 72 (1905), 294.
+
+\bibitem{Rayleigh05} Lord Rayleigh,
+\emph{The problem of the random walk},
+Nature 72 (1905), 318.
+
+\bibitem{Rayleigh19} Lord Rayleigh,
+\emph{On the problem of random vibrations, and of random flights in one, two, or three dimensions},
+Philos. Mag. (6) 37 (1919), 321--347.
+
+\bibitem{RuddRadial} T. Rudd,
+\emph{Sharp Radial Moment Counts for Planar Random Walks with Unknown Gaussian Noise},
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25167016}{doi:10.5281/zenodo.25167016}.
+
+\bibitem{RuddRec} T. Rudd,
+\emph{Minimum Recurrence Width for the Moments of a Planar Walk with Prescribed Step Lengths},
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25156682}{doi:10.5281/zenodo.25156682}.
+
+\bibitem{RuddMoments} T. Rudd,
+\emph{Fast Exact Moments and Gradients for Random Phasors},
+companion manuscript (\texttt{phasor-moments}, 2026).
+
+\bibitem{RuddSunsetOrder} T. Rudd,
+\emph{Minimal Recurrence Width for Sunset Feynman Periods},
+companion manuscript (\texttt{sunset-order}, 2026).
+
+\bibitem{RuddSunsetMono} T. Rudd,
+\emph{Integral Monodromy of the Two-Dimensional Sunset Pencil},
+companion manuscript (\texttt{sunset-monodromy}, 2026).
+
+\bibitem{RuddLovasz} T. Rudd,
+\emph{Arithmetic Renormalization of Lov\'asz Theta: Sudler Products, Multiplicative Wilton Theory, and Modular Reciprocity},
+Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25539194}{doi:10.5281/zenodo.25539194}.
+
+\bibitem{Shidlovskii59} A. B. Shidlovskii,
+\emph{On criteria for algebraic independence of values of a class of integral functions},
+Izv. Akad. Nauk SSSR Ser. Mat. 23 (1959), 35--66.
+
+\bibitem{Shidlovskii89} A. B. Shidlovskii,
+\emph{Transcendental Numbers},
+de Gruyter Studies in Mathematics 12, Walter de Gruyter, Berlin, 1989.
+
+\bibitem{Siegel29} C. L. Siegel,
+\emph{\"Uber einige Anwendungen diophantischer Approximationen},
+Abh. Preuss. Akad. Wiss. Phys.-Math. Kl. 1 (1929), 1--70.
+
+\bibitem{Watson44} G. N. Watson,
+\emph{A Treatise on the Theory of Bessel Functions},
+2nd ed., Cambridge University Press, 1944.
+
+\bibitem{Weierstrass85} K. Weierstrass,
+\emph{Zu Lindemann's Abhandlung: ``\"Uber die Ludolph'sche Zahl''},
+Sitzungsber. K\"onigl. Preuss. Akad. Wiss. Berlin (1885), 1067--1085.
+
+\end{thebibliography}
+
+\end{document}

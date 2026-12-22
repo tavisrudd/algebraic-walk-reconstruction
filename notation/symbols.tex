@@ -1,0 +1,703 @@
+% Notation definitions for Single-Observation Algebraic Reconstruction of Random Walks
+% Scoped cleanly by section with explicit \ReaderUse imports.
+
+% ============================================================================
+% Abstract (paper-start)
+% ============================================================================
+\ReaderSymbol{paper-start}{d}
+  {Ambient dimension}{Integer $d \ge 2$}
+  {Dimension of the Euclidean space $\mathbb{R}^d$ in which the isotropic random walk takes place.}
+  {}
+  {eq:cf-d}
+\ReaderSymbol{paper-start}{\mathbf{R}}
+  {Real numbers}{Ordered field}
+  {Field of real numbers $\mathbb{R}$.}
+  {}
+  {sec:intro}
+\ReaderAlias{paper-start}{\mathbf{R}}{\R,\mathbb{R},\R_{>0},\R_{\ge 0}}
+\ReaderSymbol{paper-start}{\overline{\mathbf{Q}}}
+  {Algebraic numbers}{Algebraically closed field}
+  {Field $\overline{\mathbb{Q}} \subset \mathbb{C}$ of all complex algebraic numbers.}
+  {}
+  {thm:single-obs-all-d}
+\ReaderAlias{paper-start}{\overline{\mathbf{Q}}}{\Qbar,\overline{\mathbb{Q}}}
+\ReaderSymbol{paper-start}{E}
+  {Siegel E-function class}{Class of entire functions}
+  {Entire power series $\sum a_m z^m/m!$ with algebraic coefficients satisfying a linear ODE over $\overline{\mathbb{Q}}(z)$ and exponential coefficient/denominator growth.}
+  {}
+  {sec:even}
+\ReaderSymbol{paper-start}{D}
+  {Multiplicity bound}{Positive integer}
+  {Upper bound on the total step count $\sum_{j=1}^k u_j$ of a walk drawn from a fixed $k$-length library.}
+  {}
+  {thm:complexity-dichotomy}
+
+% ============================================================================
+% Section 1: Introduction and main results
+% ============================================================================
+\ReaderUse{sec:intro}{paper-start}{d}
+\ReaderUse{sec:intro}{paper-start}{\mathbf{R}}
+\ReaderUse{sec:intro}{paper-start}{\overline{\mathbf{Q}}}
+\ReaderUse{sec:intro}{paper-start}{E}
+\ReaderUse{sec:intro}{paper-start}{D}
+\ReaderSymbol{sec:intro}{X}
+  {Random-walk endpoint}{Random vector in $\mathbb{R}^d$}
+  {Endpoint $X = \sum_{j=1}^n a_j U_j$ of an $n$-step isotropic random walk.}
+  {}
+  {eq:cf-d}
+\ReaderSymbol{sec:intro}{n}
+  {Step count}{Nonnegative integer}
+  {Number of steps in the random walk.}
+  {}
+  {eq:cf-d}
+\ReaderAlias{sec:intro}{n}{n',n_s}
+\ReaderSymbol{sec:intro}{a}
+  {Step-length multiset}{Finite multiset in $\overline{\mathbb{Q}}\cap\mathbb{R}_{>0}$}
+  {Finite multiset $a = \{a_1,\dots,a_n\}$ of positive step lengths.}
+  {}
+  {eq:cf-d}
+\ReaderAlias{sec:intro}{a}{a_j,a_1,a_n,a^{(s)},a_{s,j},a_k,a_1^*,a_r^*,a_R^*}
+\ReaderSymbol{sec:intro}{b}
+  {Competing step-length multiset}{Finite multiset in $\overline{\mathbb{Q}}\cap\mathbb{R}_{>0}$}
+  {Second finite multiset $b = \{b_1,\dots,b_{n'}\}$ compared against $a$.}
+  {}
+  {thm:single-obs-all-d}
+\ReaderAlias{sec:intro}{b}{b_k,b^{(s')}}
+\ReaderSymbol{sec:intro}{U_j}
+  {Unit step direction}{Uniform random vector on $S^{d-1}$}
+  {Independent uniform unit vectors on the $(d-1)$-sphere $S^{d-1}$.}
+  {}
+  {eq:cf-d}
+\ReaderAlias{sec:intro}{U_j}{U_1,U_n}
+\ReaderSymbol{sec:intro}{S^{d-1}}
+  {Unit sphere}{Compact manifold}
+  {Unit sphere of directions in $\mathbb{R}^d$.}
+  {}
+  {eq:cf-d}
+\ReaderSymbol{sec:intro}{G}
+  {Gaussian noise vector}{Centered Gaussian in $\mathbb{R}^2$}
+  {Independent centered planar Gaussian displacement with covariance eigenvalues $\lambda_1,\lambda_2$.}
+  {}
+  {eq:cf-noisy}
+\ReaderSymbol{sec:intro}{\lambda}
+  {Gaussian covariance eigenvalues}{Pair $(\lambda_1,\lambda_2)\in\mathbb{R}_{\ge 0}^2$}
+  {Eigenvalues of the covariance matrix of the planar Gaussian noise $G$.}
+  {}
+  {eq:cf-noisy}
+\ReaderAlias{sec:intro}{\lambda}{\lambda_1,\lambda_2,\lambda^{(s)},\lambda_{1,s},\lambda_{2,s},\lambda_j}
+\ReaderSymbol{sec:intro}{t}
+  {Probe frequency}{Complex algebraic number}
+  {Frequency at which the radial characteristic function is evaluated.}
+  {}
+  {eq:cf-d}
+\ReaderSymbol{sec:intro}{\Phi_a^{(d)}}
+  {Radial characteristic function}{Entire function of $t$}
+  {Expectation $\mathbb{E}[e^{it\langle X,e_1\rangle}] = \prod_{j=1}^n \widetilde{J}_\nu(a_j t)$ for a $d$-dimensional walk.}
+  {}
+  {eq:cf-d}
+\ReaderAlias{sec:intro}{\Phi_a^{(d)}}{\Phi_b^{(d)},\Phi_{a,\lambda}^{(2)},\Phi_{\sigma_s}^{(2)},\Phi_{\sigma'_{s'}}^{(2)},\Phi_u,\Phi_v,\Phi,\hat{\Phi},\hat{\Phi}_N}
+\ReaderSymbol{sec:intro}{\nu}
+  {Bessel order parameter}{Half-integer $(d-2)/2$}
+  {Order $\nu = (d-2)/2$ of the spherical Bessel function in $\mathbb{R}^d$.}
+  {}
+  {eq:cf-d}
+\ReaderSymbol{sec:intro}{\Jtilde_\nu}
+  {Normalized Bessel function}{Entire function}
+  {Normalized Bessel function $\widetilde{J}_\nu(w) = \Gamma(\nu+1)(w/2)^{-\nu}J_\nu(w) = {}_0F_1(;\nu+1;-w^2/4)$.}
+  {}
+  {eq:cf-d}
+\ReaderAlias{sec:intro}{\Jtilde_\nu}{\widetilde{J}_\nu,\Jtilde_0,\Jtilde_1,\Jtilde_2,\Jtilde_3,\Jtilde_{\nu+1},\Jtilde_{\nu-1},\Jtilde_{\ell+1/2},\widetilde{J}_0,\widetilde{J}_1,\widetilde{J}_2,\widetilde{J}_3,\widetilde{J}_{\nu+1},\widetilde{J}_{\nu-1},\widetilde{J}_{\ell+1/2}}
+\ReaderSymbol{sec:intro}{J_0}
+  {Bessel function of order zero}{Siegel $E$-function}
+  {Classical Bessel function $J_0(w) = \sum_{m\ge 0}(-1)^m (w/2)^{2m}/(m!)^2$.}
+  {}
+  {eq:cf-noisy}
+\ReaderAlias{sec:intro}{J_0}{J_\nu,J_1,J_0'}
+\ReaderSymbol{sec:intro}{I_0}
+  {Modified Bessel function of order zero}{Entire function}
+  {Modified Bessel function $I_0(w) = J_0(iw)$, encoding planar Gaussian anisotropy.}
+  {}
+  {eq:cf-noisy}
+\ReaderSymbol{sec:intro}{\sigma}
+  {Walk signature or isotropic standard deviation}{Tuple $(a,\tau,\delta)$ or $\sigma\in\mathbb{R}_{\ge 0}$}
+  {In planar mixtures, the signature $\sigma=(a,\tau,\delta)$; in isotropic noise, the standard deviation $\sigma$ with variance $\sigma^2$.}
+  {}
+  {thm:planar-mixtures}
+\ReaderAlias{sec:intro}{\sigma}{\sigma_s,\sigma'_{s'},\sigma_a,\sigma_b,\sigma^2,\sigma_a^2,\sigma_b^2,\sigma_j^2}
+\ReaderSymbol{sec:intro}{\tau}
+  {Covariance trace}{Real algebraic number}
+  {Trace $\tau = \lambda_1+\lambda_2$ of the planar Gaussian covariance matrix.}
+  {}
+  {thm:planar-mixtures}
+\ReaderAlias{sec:intro}{\tau}{\tau',\tau_s,\tau'_{s'}}
+\ReaderSymbol{sec:intro}{\delta}
+  {Covariance eigenvalue gap}{Nonnegative algebraic number}
+  {Anisotropy gap $\delta = |\lambda_1-\lambda_2|$ of the planar Gaussian covariance.}
+  {}
+  {thm:planar-mixtures}
+\ReaderAlias{sec:intro}{\delta}{\delta',\delta_s,\delta'_{s'}}
+\ReaderSymbol{sec:intro}{\Psi}
+  {Mixture characteristic function}{Finite linear combination}
+  {Characteristic function $\Psi(t)=\sum_{s=1}^S w_s \Phi_{\sigma_s}^{(2)}(t)$ of a finite algebraic mixture of noisy planar walks.}
+  {}
+  {thm:planar-mixtures}
+\ReaderAlias{sec:intro}{\Psi}{\Psi'}
+\ReaderSymbol{sec:intro}{w_s}
+  {Mixture weight}{Nonzero algebraic number}
+  {Weight $w_s\in\overline{\mathbb{Q}}^\times$ attached to mixture component $\sigma_s$.}
+  {}
+  {thm:planar-mixtures}
+\ReaderAlias{sec:intro}{w_s}{w'_{s'},w_j,w}
+\ReaderSymbol{sec:intro}{S}
+  {Number of mixture components}{Positive integer}
+  {Component count in a finite mixture $\Psi(t)$.}
+  {}
+  {thm:planar-mixtures}
+\ReaderAlias{sec:intro}{S}{S'}
+\ReaderSymbol{sec:intro}{\mu_j}
+  {Random step-length law}{Finitely supported probability measure}
+  {Discrete algebraic probability distribution on $\overline{\mathbb{Q}}\cap\mathbb{R}_{>0}$ for step $j$.}
+  {}
+  {thm:planar-mixtures}
+\ReaderAlias{sec:intro}{\mu_j}{\mu_1,\mu_n,\nu_k,\nu_1,\nu_{n'},\mu}
+\ReaderSymbol{sec:intro}{k}
+  {Library size}{Positive integer}
+  {Number of distinct algebraic step lengths $a_1,\dots,a_k$ in a fixed library.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderSymbol{sec:intro}{K}
+  {Number field}{Finite extension of $\mathbb{Q}$}
+  {Number field of degree $h=[K:\mathbb{Q}]$ containing the library lengths and probe frequency.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderSymbol{sec:intro}{h}
+  {Field degree}{Positive integer}
+  {Degree $h = [K:\mathbb{Q}]$ of the ambient number field.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderSymbol{sec:intro}{u}
+  {Multiplicity vector}{Tuple in $\mathbb{Z}_{\ge 0}^k$}
+  {Vector $u=(u_1,\dots,u_k)$ recording the multiplicity of each library length $a_j$.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderAlias{sec:intro}{u}{u_j,u_1,u_k,v,v_j}
+\ReaderSymbol{sec:intro}{c}
+  {Maximum Bessel factor modulus}{Real number in $(0,1)$}
+  {Envelope $c = \max_{1\le j\le k}|J_0(a_j t)| < 1$ governing exponential decay on fixed-length slices.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderSymbol{sec:intro}{C_3}
+  {Effective Gorelov constant}{Positive real constant}
+  {Effectively computable constant in Gorelov's algebraic independence measure.}
+  {}
+  {eq:gorelov-sep}
+\ReaderSymbol{sec:intro}{N}
+  {Sample size}{Positive integer}
+  {Number of independent radial samples used to form the empirical characteristic function $\hat{\Phi}_N(t)$.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderSymbol{sec:intro}{R_i}
+  {Observed walk radius}{Nonnegative random variable}
+  {Euclidean norm $R_i = \|X^{(i)}\|$ of the $i$-th independent random-walk draw.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderSymbol{sec:intro}{H}
+  {Algebraic height bound}{Positive real number}
+  {Upper bound on the height of unknown algebraic step lengths (or polynomial height $H(P)$).}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderSymbol{sec:intro}{\varepsilon}
+  {Relative precision tolerance}{Positive real number}
+  {Certified relative error bound $|\hat{\Phi}/\Phi_u(t)-1|\le\varepsilon$ for finite-precision decoding.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderAlias{sec:intro}{\varepsilon}{\varepsilon_{\mathrm{rel}}}
+\ReaderSymbol{sec:intro}{\C}
+  {Complex numbers}{Field}
+  {Field of complex numbers $\mathbb{C}$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\Q}
+  {Rational numbers}{Field}
+  {Field of rational numbers $\mathbb{Q}$.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{\Q}{\Q_{>0}}
+\ReaderSymbol{sec:intro}{\Z}
+  {Integers}{Ring}
+  {Ring of integers $\mathbb{Z}$.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{\Z}{\Z_{\ge 0},\Z_{\ge 0}^k}
+\ReaderSymbol{sec:intro}{\E}
+  {Expectation}{Linear functional}
+  {Probability expectation operator.}
+  {}
+  {eq:cf-d}
+\ReaderSymbol{sec:intro}{\SL}
+  {Special linear group}{Simple algebraic group}
+  {Group $\mathrm{SL}_2(\mathbb{C})$ of $2\times 2$ complex matrices of determinant $1$.}
+  {}
+  {lem:galois}
+\ReaderAlias{sec:intro}{\SL}{\SL_2,\SL_2^m}
+\ReaderSymbol{sec:intro}{\Gamma}
+  {Gamma function}{Meromorphic function}
+  {Euler's Gamma function $\Gamma(\nu+1)$ normalizing the spherical Bessel function.}
+  {}
+  {eq:cf-d}
+\ReaderSymbol{sec:intro}{\Gm}
+  {Multiplicative group}{One-dimensional torus}
+  {Algebraic group $\mathbb{G}_m = \mathrm{GL}_1(\mathbb{C})$, the differential Galois group of $e^{\alpha z}$.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:intro}{\ell}
+  {Odd-dimension index}{Nonnegative integer}
+  {Parameter $\ell$ in odd dimension $d = 2\ell + 3$.}
+  {}
+  {thm:single-obs-all-d}
+\ReaderSymbol{sec:intro}{e_1}
+  {First coordinate unit vector}{Vector in $S^{d-1}$}
+  {Reference unit direction used to define the radial characteristic function.}
+  {}
+  {eq:cf-d}
+
+% ============================================================================
+% Section 2: Sharpness and exact collision witnesses
+% ============================================================================
+\ReaderUse{sec:collisions}{sec:intro}{t}
+\ReaderUse{sec:collisions}{sec:intro}{\tau}
+\ReaderUse{sec:collisions}{sec:intro}{\lambda}
+\ReaderUse{sec:collisions}{sec:intro}{\mu_j}
+\ReaderUse{sec:collisions}{sec:intro}{a}
+\ReaderUse{sec:collisions}{sec:intro}{b}
+\ReaderUse{sec:collisions}{sec:intro}{I_0}
+\ReaderUse{sec:collisions}{sec:intro}{J_0}
+\ReaderUse{sec:collisions}{sec:intro}{\Phi_a^{(d)}}
+\ReaderUse{sec:collisions}{sec:intro}{\Jtilde_\nu}
+\ReaderUse{sec:collisions}{sec:intro}{w_s}
+\ReaderUse{sec:collisions}{sec:intro}{\overline{\mathbf{Q}}}
+\ReaderUse{sec:collisions}{sec:intro}{\mathbf{R}}
+\ReaderUse{sec:collisions}{sec:intro}{\nu}
+
+% ============================================================================
+% Section 3: Even dimensions and planar mixtures
+% ============================================================================
+\ReaderUse{sec:even}{sec:intro}{\nu}
+\ReaderUse{sec:even}{sec:intro}{\Z}
+\ReaderUse{sec:even}{sec:intro}{\C}
+\ReaderUse{sec:even}{sec:intro}{\Q}
+\ReaderUse{sec:even}{sec:intro}{\overline{\mathbf{Q}}}
+\ReaderUse{sec:even}{sec:intro}{\mathbf{R}}
+\ReaderUse{sec:even}{sec:intro}{K}
+\ReaderUse{sec:even}{sec:intro}{t}
+\ReaderUse{sec:even}{sec:intro}{a}
+\ReaderUse{sec:even}{sec:intro}{b}
+\ReaderUse{sec:even}{sec:intro}{\tau}
+\ReaderUse{sec:even}{sec:intro}{\delta}
+\ReaderUse{sec:even}{sec:intro}{\sigma}
+\ReaderUse{sec:even}{sec:intro}{\Psi}
+\ReaderUse{sec:even}{sec:intro}{w_s}
+\ReaderUse{sec:even}{sec:intro}{S}
+\ReaderUse{sec:even}{sec:intro}{\mu_j}
+\ReaderUse{sec:even}{sec:intro}{\Jtilde_\nu}
+\ReaderUse{sec:even}{sec:intro}{J_0}
+\ReaderUse{sec:even}{sec:intro}{I_0}
+\ReaderUse{sec:even}{sec:intro}{\SL}
+\ReaderUse{sec:even}{sec:intro}{\Gm}
+\ReaderUse{sec:even}{sec:intro}{E}
+\ReaderSymbol{sec:even}{\tilde{\omega}_\ell}
+  {Exponential basis scale}{Algebraic number}
+  {Element of a $\mathbb{Z}$-basis $\tilde{\omega}_1,\dots,\tilde{\omega}_q$ for the exponential scales $\{-\tau_s t^2/4\}$.}
+  {}
+  {lem:galois}
+\ReaderAlias{sec:even}{\tilde{\omega}_\ell}{\tilde{\omega}_1,\tilde{\omega}_q}
+\ReaderSymbol{sec:even}{q}
+  {Rank of exponential torus}{Nonnegative integer}
+  {Number of $\mathbb{Q}$-linearly independent exponential scales $\tilde{\omega}_1,\dots,\tilde{\omega}_q$.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{c_k}
+  {Scaled Bessel parameter}{Nonzero algebraic number}
+  {Distinct squared-scale Bessel parameters $c_1,\dots,c_m$ in the auxiliary $E$-function system.}
+  {}
+  {lem:galois}
+\ReaderAlias{sec:even}{c_k}{c_1,c_m,c_j,c}
+\ReaderSymbol{sec:even}{m}
+  {Number of distinct Bessel blocks}{Nonnegative integer}
+  {Count of pairwise distinct squared scales $c_1^2,\dots,c_m^2$.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{z}
+  {Auxiliary E-function variable}{Complex variable}
+  {Common variable in which $e^{\tilde{\omega}_\ell z}$ and $\widetilde{J}_\nu(c_k z)$ are $E$-functions, evaluated at $z=1$.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{f_\ell}
+  {Auxiliary exponential function}{Strict $E$-function}
+  {Function $f_\ell(z) = e^{\tilde{\omega}_\ell z}$ satisfying $f_\ell' = \tilde{\omega}_\ell f_\ell$.}
+  {}
+  {lem:galois}
+\ReaderAlias{sec:even}{f_\ell}{f_1,f_q}
+\ReaderSymbol{sec:even}{g_k}
+  {Auxiliary Bessel function}{Strict $E$-function}
+  {Function $g_k(z) = \widetilde{J}_\nu(c_k z)$.}
+  {}
+  {lem:galois}
+\ReaderAlias{sec:even}{g_k}{g_1,g_m}
+\ReaderSymbol{sec:even}{h_k}
+  {Auxiliary Bessel derivative}{Strict $E$-function}
+  {Derivative $h_k(z) = \widetilde{J}_\nu'(c_k z)$.}
+  {}
+  {lem:galois}
+\ReaderAlias{sec:even}{h_k}{h_1,h_m}
+\ReaderSymbol{sec:even}{K_{\mathrm{PV}}}
+  {Picard--Vessiot extension}{Differential field}
+  {Picard--Vessiot splitting field over $\mathbb{C}(z)$ of the combined exponential and Bessel system.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{G}
+  {Differential Galois group}{Linear algebraic group}
+  {Differential Galois group $\mathrm{Gal}_\partial(K_{\mathrm{PV}}/\mathbb{C}(z)) = \mathbb{G}_m^q\times\mathrm{SL}_2(\mathbb{C})^m$.}
+  {}
+  {lem:galois}
+\ReaderAlias{sec:even}{G}{G_k,G_{\mathrm{Bes}},\overline{G}_{\mathrm{Bes}},\overline{G}_{j,k}}
+\ReaderSymbol{sec:even}{L_{\nu,c_k}}
+  {Normalized Bessel differential operator}{Second-order ODE}
+  {Operator $y'' + \frac{2\nu+1}{z}y' + c_k^2 y = 0$ annihilating $\widetilde{J}_\nu(c_k z)$.}
+  {}
+  {eq:bessel-ode}
+\ReaderSymbol{sec:even}{W}
+  {Wronskian}{Rational function in $\mathbb{C}(z)^\times$}
+  {Wronskian $W(z) = \mathrm{const}\cdot z^{-(2\nu+1)}$ of $L_{\nu,c_k}$, forcing $\det G_k = 1$.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{D_\infty}
+  {Infinite dihedral group}{Algebraic subgroup of $\mathrm{SL}_2(\mathbb{C})$}
+  {Normalizer of a maximal torus in $\mathrm{SL}_2(\mathbb{C})$, with identity component $D_\infty^\circ = \mathbb{G}_m$.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{Y_\nu}
+  {Bessel function of the second kind}{Multivalued solution}
+  {Second solution of Bessel's equation carrying a $\log z$ singularity at $z=0$ for integer $\nu$.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{u}
+  {Riccati logarithmic derivative}{Rational function $y'/y$}
+  {Putative rational solution to $u'+u^2+\frac{2\nu+1}{z}u+c_k^2=0$.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{\PSL}
+  {Projective special linear group}{Simple algebraic group}
+  {Quotient $\mathrm{PSL}_2(\mathbb{C}) = \mathrm{SL}_2(\mathbb{C})/\{\pm I\}$.}
+  {}
+  {lem:galois}
+\ReaderAlias{sec:even}{\PSL}{\PSL_2}
+\ReaderSymbol{sec:even}{a_{-1}}
+  {Riccati residue at zero}{Integer $0$ or $-2\nu$}
+  {Residue of a putative rational Riccati solution $u(z)$ at $z=0$, constrained by $a_{-1}(a_{-1}+2\nu)=0$.}
+  {}
+  {lem:galois}
+\ReaderAlias{sec:even}{a_{-1}}{a_{-1}^2}
+\ReaderSymbol{sec:even}{y}
+  {Bessel ODE solution}{Meromorphic function}
+  {Solution to the normalized Bessel equation $y'' + \frac{2\nu+1}{z}y' + c_k^2 y = 0$.}
+  {}
+  {eq:bessel-ode}
+\ReaderAlias{sec:even}{y}{y',y''}
+\ReaderSymbol{sec:even}{\Sym}
+  {Symmetric square}{Three-dimensional adjoint representation}
+  {Adjoint differential module $\mathrm{Sym}^2(M_{\nu,c})$ with formal slopes $\{2icz,0,-2icz\}$ at $\infty$.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{M_{\nu,c}}
+  {Bessel differential module}{Rank-$2$ differential module}
+  {Differential module over $\mathbb{C}(z)$ attached to $L_{\nu,c}$.}
+  {}
+  {lem:galois}
+\ReaderAlias{sec:even}{M_{\nu,c}}{M_{\nu,c_j},M_{\nu,c_k}}
+\ReaderSymbol{sec:even}{T}
+  {Exponential torus}{Abelian algebraic group}
+  {Differential Galois group $T = \mathbb{G}_m^q$ of the exponential block.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{U_k}
+  {Unipotent stabilizer}{One-dimensional subgroup $\mathbb{G}_a$}
+  {Stabilizer of the nonzero column $(g_k,h_k)^T\in\mathbb{C}^2$ in the $k$-th $\mathrm{SL}_2(\mathbb{C})$ factor.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{\Ga}
+  {Additive group}{Unipotent algebraic group}
+  {One-dimensional unipotent group $\mathbb{G}_a$.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{\trdeg}
+  {Transcendence degree}{Nonnegative integer}
+  {Transcendence degree of a field extension.}
+  {}
+  {lem:galois}
+\ReaderSymbol{sec:even}{E_\ell}
+  {Specialized exponential value}{Transcendental number}
+  {Value $E_\ell = e^{\tilde{\omega}_\ell}$ at $z=1$.}
+  {}
+  {thm:planar-mixtures}
+\ReaderAlias{sec:even}{E_\ell}{E_1,E_q}
+\ReaderSymbol{sec:even}{X_r}
+  {Specialized Bessel indeterminate}{Transcendental number}
+  {Value $X_r = J_0(a_r^* t)$ for the $r$-th distinct step length.}
+  {}
+  {thm:planar-mixtures}
+\ReaderAlias{sec:even}{X_r}{X_1,X_R}
+\ReaderSymbol{sec:even}{A}
+  {Algebraic gain prefactor}{Nonzero algebraic number}
+  {Unknown algebraic scaling factor multiplying a characteristic function.}
+  {}
+  {sec:even}
+
+% ============================================================================
+% Section 4: All odd dimensions via Rayleigh-Hurwitz peeling
+% ============================================================================
+\ReaderUse{sec:odd}{sec:intro}{d}
+\ReaderUse{sec:odd}{sec:intro}{\ell}
+\ReaderUse{sec:odd}{sec:intro}{\Z}
+\ReaderUse{sec:odd}{sec:intro}{\Q}
+\ReaderUse{sec:odd}{sec:intro}{\overline{\mathbf{Q}}}
+\ReaderUse{sec:odd}{sec:intro}{\mathbf{R}}
+\ReaderUse{sec:odd}{sec:intro}{\C}
+\ReaderUse{sec:odd}{sec:intro}{a}
+\ReaderUse{sec:odd}{sec:intro}{b}
+\ReaderUse{sec:odd}{sec:intro}{t}
+\ReaderUse{sec:odd}{sec:intro}{\sigma}
+\ReaderUse{sec:odd}{sec:intro}{\Phi_a^{(d)}}
+\ReaderUse{sec:odd}{sec:intro}{\Jtilde_\nu}
+\ReaderSymbol{sec:odd}{\theta_\ell}
+  {Reverse Bessel polynomial}{Hurwitz polynomial in $\mathbb{Z}[u]$}
+  {Polynomial $\theta_\ell(u)=\sum_{k=0}^\ell \frac{(\ell+k)!}{k!(\ell-k)!2^k}u^{\ell-k}$ whose roots all satisfy $\mathrm{Re}(u)<0$.}
+  {}
+  {eq:rayleigh}
+\ReaderSymbol{sec:odd}{\tilde{c}_r}
+  {Integer-basis generator}{Real algebraic number}
+  {Generator of a $\mathbb{Z}$-basis $\tilde{c}_1,\dots,\tilde{c}_s$ for $\mathbb{Z}\cdot(a\cup b)$.}
+  {}
+  {sec:odd}
+\ReaderAlias{sec:odd}{\tilde{c}_r}{\tilde{c}_1,\tilde{c}_s}
+\ReaderSymbol{sec:odd}{Y_r}
+  {Exponential indeterminate}{Transcendental number}
+  {Generator $Y_r = e^{2i\tilde{c}_r t}$ algebraically independent over $\overline{\mathbb{Q}}$ by Lindemann--Weierstrass.}
+  {}
+  {sec:odd}
+\ReaderAlias{sec:odd}{Y_r}{Y_1,Y_s,Y^c}
+\ReaderSymbol{sec:odd}{\alpha}
+  {Noise-variance difference exponent}{Real algebraic number}
+  {Difference $\alpha = (\sigma_b^2 - \sigma_a^2)t^2/2$ in the isotropic Gaussian factor.}
+  {}
+  {sec:odd}
+\ReaderSymbol{sec:odd}{W}
+  {Exponential noise factor}{Complex number $e^\alpha$}
+  {Factor $W = e^\alpha$ algebraically independent of $Y_1,\dots,Y_s$ when $\alpha\neq 0$ and $t\in\mathbb{R}^\times$.}
+  {}
+  {sec:odd}
+\ReaderSymbol{sec:odd}{\varphi_\tau}
+  {Real peeling homomorphism}{$\overline{\mathbb{Q}}$-algebra map}
+  {Specialization $\varphi_\tau(Y_r) = e^{-2\tilde{c}_r\tau}$ sending $Y^c \mapsto e^{-2c\tau}$ for all $\tau\in\mathbb{R}$.}
+  {}
+  {eq:tau-peel}
+\ReaderSymbol{sec:odd}{\tau}
+  {Peeling parameter}{Real variable $\tau \to +\infty$}
+  {Real specialization parameter isolating the smallest step length $\alpha_{\min}$.}
+  {}
+  {eq:tau-peel}
+\ReaderSymbol{sec:odd}{a_0}
+  {Non-degenerate step sub-multiset}{Sub-multiset of $a$}
+  {Elements of $a$ with $\theta_\ell(\pm ict)\neq 0$; equals $a$ for all real $t$.}
+  {}
+  {eq:tau-peel}
+\ReaderAlias{sec:odd}{a_0}{b_0}
+\ReaderSymbol{sec:odd}{\alpha_{\min}}
+  {Minimum step length}{Positive algebraic number}
+  {Smallest element $\min(a_0\cup b_0) > 0$, peeled off as $\tau\to+\infty$.}
+  {}
+  {sec:odd}
+\ReaderSymbol{sec:odd}{A_0}
+  {Peeling leading coefficient}{Nonzero algebraic number}
+  {Leading algebraic prefactor in the $\tau\to+\infty$ peeled identity~\eqref{eq:tau-peel}.}
+  {}
+  {eq:tau-peel}
+\ReaderAlias{sec:odd}{A_0}{B_0}
+\ReaderSymbol{sec:odd}{\zeta_j}
+  {Reverse-Bessel root ratio}{Nonzero algebraic number}
+  {Ratio $\theta_\ell(-ia_j t)/\theta_\ell(ia_j t)$ in the peeled odd-$d$ product~\eqref{eq:tau-peel}.}
+  {}
+  {eq:tau-peel}
+\ReaderAlias{sec:odd}{\zeta_j}{\zeta_j^{-1},\eta_k,\eta_k^{-1},\zeta_{\alpha_{\min}}^{-1}}
+
+% ============================================================================
+% Section 5: Quantitative separation, sample cost, and decoding complexity
+% ============================================================================
+\ReaderUse{sec:complexity}{sec:intro}{k}
+\ReaderUse{sec:complexity}{sec:intro}{a}
+\ReaderUse{sec:complexity}{sec:intro}{K}
+\ReaderUse{sec:complexity}{sec:intro}{h}
+\ReaderUse{sec:complexity}{sec:intro}{t}
+\ReaderUse{sec:complexity}{sec:intro}{u}
+\ReaderUse{sec:complexity}{sec:intro}{D}
+\ReaderUse{sec:complexity}{sec:intro}{c}
+\ReaderUse{sec:complexity}{sec:intro}{C_3}
+\ReaderUse{sec:complexity}{sec:intro}{N}
+\ReaderUse{sec:complexity}{sec:intro}{R_i}
+\ReaderUse{sec:complexity}{sec:intro}{H}
+\ReaderUse{sec:complexity}{sec:intro}{\varepsilon}
+\ReaderUse{sec:complexity}{sec:intro}{n}
+\ReaderUse{sec:complexity}{sec:intro}{d}
+\ReaderUse{sec:complexity}{sec:intro}{J_0}
+\ReaderUse{sec:complexity}{sec:intro}{I_0}
+\ReaderUse{sec:complexity}{sec:intro}{\Phi_a^{(d)}}
+\ReaderUse{sec:complexity}{sec:intro}{\Q}
+\ReaderUse{sec:complexity}{sec:intro}{\overline{\mathbf{Q}}}
+\ReaderUse{sec:complexity}{sec:intro}{\mathbf{R}}
+\ReaderUse{sec:complexity}{sec:intro}{\Z}
+\ReaderUse{sec:complexity}{sec:intro}{\C}
+\ReaderUse{sec:complexity}{sec:intro}{\E}
+\ReaderSymbol{sec:complexity}{P}
+  {Difference binomial}{Integer polynomial}
+  {Height-$1$ binomial $P(X_1,\dots,X_k) = \prod X_j^{u_j} - \prod X_j^{v_j}$ of degree $\le D$.}
+  {}
+  {sec:complexity}
+\ReaderSymbol{sec:complexity}{\theta_j}
+  {Logarithmic Bessel response}{Negative real number}
+  {Logarithm $\theta_j = \log|J_0(a_j t)| < 0$ for library length $a_j$.}
+  {}
+  {sec:complexity}
+\ReaderSymbol{sec:complexity}{\Delta_D}
+  {Fixed-length multiplicity slice}{Finite simplex}
+  {Set $\Delta_D = \{u\in\mathbb{Z}_{\ge 0}^k : \sum_{j=1}^k u_j = D\}$ of cardinality $\binom{D+k-1}{k-1}$.}
+  {}
+  {sec:complexity}
+\ReaderSymbol{sec:complexity}{M}
+  {Maximum log-modulus}{Positive real number}
+  {Bound $M = \max_j |\theta_j|$ on the per-step logarithmic decay.}
+  {}
+  {sec:complexity}
+\ReaderSymbol{sec:complexity}{p}
+  {Sign parity bit}{Bit in $\{0,1\}$}
+  {Observed sign indicator $p = \mathbf{1}_{\hat{\Phi}<0}$ imposing a parity constraint on $u$.}
+  {}
+  {sec:complexity}
+\ReaderSymbol{sec:complexity}{g}
+  {Negative log-Bessel map}{Strictly increasing function on $(0,1)$}
+  {Map $g(x) = -\log J_0(x)$ used to encode Subset Sum weights into rational step lengths $a_j$.}
+  {}
+  {sec:complexity}
+\ReaderSymbol{sec:complexity}{\eta}
+  {Subset Sum scaling parameter}{Positive rational $(10 k 2^b)^{-1}$}
+  {Scale factor mapping integer Subset Sum weights $w_j$ into $(0, -\log J_0(1))$.}
+  {}
+  {sec:complexity}
+\ReaderSymbol{sec:complexity}{\mathcal{M}_{u,v}}
+  {Minimal tensor-product module}{Differential module of rank $O_k(D^{k-1})$}
+  {Direct sum $\bigotimes_{j\in S_u}\mathrm{Sym}^{u_j}(M_j) \oplus \bigotimes_{j\in S_v}\mathrm{Sym}^{v_j}(M_j)$ containing $1\cdot\Phi_u - 1\cdot\Phi_v$.}
+  {}
+  {sec:complexity}
+\ReaderSymbol{sec:complexity}{S_u}
+  {Reduced multiplicity support}{Subset of $\{1,\dots,k\}$}
+  {Disjoint support of $u$ (and symmetrically $S_v$ of $v$) after canceling $\min(u_j,v_j)$.}
+  {}
+  {rem:bessel-logs}
+\ReaderAlias{sec:complexity}{S_u}{S_v}
+\ReaderSymbol{sec:complexity}{M_j}
+  {Single-scale Bessel module}{Rank-$2$ differential module}
+  {Bessel differential module $M_{0,a_j t}$ for library length $a_j$.}
+  {}
+  {rem:bessel-logs}
+\ReaderSymbol{sec:complexity}{c_0}
+  {Shidlovskii constant}{Positive constant}
+  {Zero-order bound constant in Shidlovskii's lemma for the differential module $\mathcal{M}_{u,v}$.}
+  {}
+  {rem:bessel-logs}
+
+% ============================================================================
+% Section 6: Collision fingerprinting and the sunset-period bridge
+% ============================================================================
+\ReaderUse{sec:consequences}{sec:intro}{n}
+\ReaderUse{sec:consequences}{sec:intro}{a}
+\ReaderUse{sec:consequences}{sec:intro}{t}
+\ReaderUse{sec:consequences}{sec:intro}{J_0}
+\ReaderUse{sec:consequences}{sec:intro}{\overline{\mathbf{Q}}}
+\ReaderUse{sec:consequences}{sec:intro}{\mathbf{R}}
+\ReaderUse{sec:consequences}{sec:intro}{\C}
+\ReaderUse{sec:consequences}{sec:intro}{\E}
+\ReaderUse{sec:consequences}{sec:intro}{\SL}
+\ReaderSymbol{sec:consequences}{p}
+  {Discrete probability distribution}{Vector $(p_1,\dots,p_n)$}
+  {Categorical distribution with positive algebraic atom probabilities summing to $1$.}
+  {}
+  {cor:distribution-fingerprint}
+\ReaderAlias{sec:consequences}{p}{p_1,p_j,p_n}
+\ReaderSymbol{sec:consequences}{p_{\mathrm{coll}}(m)}
+  {Batch histogram-collision probability}{Real number in $(0,1]$}
+  {Probability that two independent batches of $m$ i.i.d.\ draws from $p$ share identical histogram counts.}
+  {}
+  {cor:distribution-fingerprint}
+\ReaderSymbol{sec:consequences}{M_m}
+  {Even radial moment}{Positive algebraic number}
+  {Moment $M_m = \mathbb{E}[\|\sum_{j=1}^n a_j U_j\|^{2m}]$ of the squared planar walk length.}
+  {}
+  {prop:laplace-bridge}
+\ReaderSymbol{sec:consequences}{F}
+  {Bessel E-function generating series}{Entire $E$-function}
+  {Series $F(z) = \sum_{m\ge 0} \frac{(-1)^m M_m z^{2m}}{4^m(m!)^2} = \prod_{j=1}^n J_0(a_j z)$.}
+  {}
+  {eq:laplace-bridge}
+\ReaderSymbol{sec:consequences}{H}
+  {Sunset G-function period}{Fuchsian power series}
+  {Ordinary moment generating series $H(s) = \sum_{m\ge 0} M_m s^m$, a period of the $n$-edge two-dimensional sunset pencil.}
+  {}
+  {eq:laplace-bridge}
+\ReaderSymbol{sec:consequences}{K_0}
+  {Modified Bessel function of the second kind}{Laplace kernel}
+  {Kernel $K_0(2r)$ realizing the two-fold Laplace transform between $F$ and $H$.}
+  {}
+  {eq:laplace-bridge}
+\ReaderSymbol{sec:consequences}{s}
+  {Sunset spectral variable}{Complex variable}
+  {Argument of the $G$-function $H(s)$, convergent for $|s| < (\sum a_j)^{-2}$.}
+  {}
+  {eq:laplace-bridge}
+\ReaderSymbol{sec:consequences}{r}
+  {Radial integration variable or distinct-length count}{Positive real or integer}
+  {Integration variable in the $K_0$ transform~\eqref{eq:laplace-bridge}, and count of distinct step lengths in $\mathrm{SL}_2(\mathbb{C})^r$.}
+  {}
+  {eq:laplace-bridge}
+
+% ============================================================================
+% Section 7: Conclusions and open problems
+% ============================================================================
+\ReaderUse{sec:conclusions}{sec:intro}{d}
+\ReaderUse{sec:conclusions}{sec:intro}{t}
+\ReaderUse{sec:conclusions}{sec:intro}{D}
+\ReaderUse{sec:conclusions}{sec:intro}{k}
+\ReaderUse{sec:conclusions}{sec:intro}{J_0}
+\ReaderUse{sec:conclusions}{sec:intro}{\SL}
+\ReaderUse{sec:conclusions}{sec:intro}{\Gm}
+\ReaderUse{sec:conclusions}{sec:intro}{\overline{\mathbf{Q}}}
+\ReaderUse{sec:conclusions}{sec:intro}{\mathbf{R}}
+\ReaderUse{sec:conclusions}{sec:complexity}{\mathcal{M}_{u,v}}
+\ReaderSymbol{sec:conclusions}{\mathbb{H}^3}
+  {Hyperbolic 3-space}{Rank-one symmetric space}
+  {Three-dimensional hyperbolic space, whose spherical function $\frac{\sin(\lambda r)}{\lambda\sinh r}$ admits Lindemann--Weierstrass reconstruction.}
+  {}
+  {sec:conclusions}
+\ReaderAlias{sec:conclusions}{\mathbb{H}^3}{\mathbb{H}^{2m}}
+
+% ============================================================================
+% Appendix: Computational verification
+% ============================================================================
+\ReaderUse{computational-verification}{sec:intro}{t}
+\ReaderUse{computational-verification}{sec:intro}{d}
+\ReaderUse{computational-verification}{sec:intro}{\Q}
+\ReaderUse{computational-verification}{sec:intro}{w_s}
+\ReaderSymbol{computational-verification}{X}
+  {Laurent indeterminate}{Unit-circle variable $e^i$}
+  {Indeterminate $X = e^i$ in $\mathbb{Q}[X, X^{-1}]$ used for exact symbolic verification of the $d=3$ collision.}
+  {}
+  {eq:d3-collision}
+\ReaderAlias{computational-verification}{X}{X^{-1}}

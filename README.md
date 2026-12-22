@@ -1,0 +1,52 @@
+# Single-Observation Algebraic Reconstruction of Random Walks and Its Finite-Precision Limits
+
+**Tavis Rudd** · December 2026
+
+## Overview
+
+We prove that restricting the unknown parameters of Pearson's isotropic random
+walk in $\mathbf{R}^d$ ($d \ge 2$) to algebraic numbers collapses exact
+observation complexity to one: a single exact evaluation of the radial
+characteristic function at any nonzero real algebraic frequency uniquely
+determines the finite multiset of positive algebraic step lengths, together
+with isotropic Gaussian noise. In the plane ($d = 2$), one evaluation at any
+algebraic frequency outside the imaginary axis is injective on all finitely
+supported $\overline{\mathbf{Q}}$-valued measures over noisy planar walks,
+simultaneously identifying all mixture weights, step-length multisets,
+covariance traces, and eigenvalue gaps, as well as independent discrete
+algebraic step-length laws. The exclusion of purely imaginary frequencies is
+sharp, and mixture identifiability exhibits a parity dichotomy witnessed by
+explicit positive-weight rational probability-mixture collisions in $d = 3$ and
+across distinct even dimensions. In contrast, finite-precision separation,
+single-frequency empirical characteristic-function sample complexity, and
+computational decoding complexity do not collapse: we pair effective
+$E$-function algebraic independence bounds with Dirichlet pigeonhole upper
+bounds on fixed-length slices, single-frequency variance scaling,
+fixed-dimension integer-programming decoding, and an explicit Subset Sum
+NP-hardness reduction for rational libraries.
+
+## Contents
+
+- `main.tex` / `main.pdf`: Complete manuscript (Sections 1–7, verification appendix, bibliography).
+- `verification/verify_collisions.py` and `verification/README.md`: Exact and 60-digit verification of the three collision witnesses in Section 2.
+- `.zenodo.json`: Archival metadata.
+
+## Build and Verification
+
+```bash
+make pdf
+make verify
+```
+
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with
+proof exploration, literature research, exact computation, verification,
+and manuscript drafting and revision. The author checked the resulting
+arguments, computations, code, and cited sources, reviewed and edited all
+AI-assisted material, and assumes responsibility for all content.
+
+## License
+
+Creative Commons Attribution 4.0 International. [License text](LICENSE)

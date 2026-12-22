@@ -1,0 +1,174 @@
+{
+  "content_sha256": "0cdb64ef98eb236513b373e774d284dafecbc612e92d11555b20505fd3185bec",
+  "excluded_path_count": 1,
+  "excluded_release_outputs": [],
+  "excluded_symlinks": [],
+  "files": [
+    {
+      "bytes": 108,
+      "mode": "100644",
+      "path": ".gitignore",
+      "role": "export-support",
+      "sha256": "8aec252fe1e8e2a04924eeac30581deea8368b151c9e82d6601a1d6393be8b27",
+      "source_blob": null
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": ".nojekyll",
+      "role": "export-support",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_blob": null
+    },
+    {
+      "bytes": 2182,
+      "mode": "100644",
+      "path": ".zenodo.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "17de45ea51d690a374903004f39eace892a53dd159372ca00f86b0fefb453080",
+      "source_blob": "9b032dc2bbee968f6bc4fac18c3bec3fb5a5109a"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "LICENSE",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "55bd30dbbfb4a62d77bfd74a183e68ac3fa392c12802e0b56ad02613b9248d7c",
+      "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
+    },
+    {
+      "bytes": 411,
+      "mode": "100644",
+      "path": "Makefile",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "0f65e44a76a1e6b5aa3761936c2af8be700c933da187f6d8c5eba16224e5b311",
+      "source_blob": "17b586bdab276f7c5a66bc6167c61070382c95c4"
+    },
+    {
+      "bytes": 437,
+      "mode": "100644",
+      "path": "PROVENANCE.md",
+      "role": "provenance",
+      "sha256": "4dda39e0844cdec4e0980e5420dde5d1b303375edd3e4a1d365b753c2043acd6",
+      "source_blob": null
+    },
+    {
+      "bytes": 2492,
+      "mode": "100644",
+      "path": "README.md",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "6c9f3bff373c4d7c964e1e0549a5e8e0c74001ad95763ad3fc0047bc0e462018",
+      "source_blob": "a2e278e58236d9f60807a584e5a1fe743f7d7cd1"
+    },
+    {
+      "bytes": 469,
+      "mode": "100644",
+      "path": "disclosure.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4228a0cb1a85cb8cdc77bec5c30e731d1207fb0926cd69f17f55ad2af7829c8d",
+      "source_blob": "b1bc9cc4d4790914fc9e25933683acc4affd25ec"
+    },
+    {
+      "bytes": 1725,
+      "mode": "100644",
+      "path": "interactive/figure.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "d8e6eace9ee4eafc83170ad802c308aa75dbcfc8c0e80cacabc35f3ef00f4f56",
+      "source_blob": "71b13d973a493e4f17dbf92f0137863159b1fd3f"
+    },
+    {
+      "bytes": 1041,
+      "mode": "100644",
+      "path": "interactive/figure.html",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "88d0b8c2bd861dd89928388413301c283ee3cf45f31f196aca9499ef04e3cd14",
+      "source_blob": "d90f9acefd17b6955bb6bc3bbad839b0a3aaeef5"
+    },
+    {
+      "bytes": 16863,
+      "mode": "100644",
+      "path": "interactive/figure.js",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "316dc99fcb05d449ac942372dc37e9ad29442663e6fd690a84f9a880bc93d9c3",
+      "source_blob": "42cb1fa316a5e92a24faaed3f23f1f68406eee42"
+    },
+    {
+      "bytes": 418394,
+      "mode": "100644",
+      "path": "main.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "d7681ee72ad86d15bb28bc702810441fb62d69180c95e415a3789e38b3e29492",
+      "source_blob": "8f926bae14dee4c50d6a7a444b384ec072feac3b"
+    },
+    {
+      "bytes": 55307,
+      "mode": "100644",
+      "path": "main.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "a1314b857ab82ef849fd744bb025635c87f979f8f030c1aa7b09ddf6e678ac4f",
+      "source_blob": "75426a303e506b77c51c394376878e67e749b4ba"
+    },
+    {
+      "bytes": 30066,
+      "mode": "100644",
+      "path": "notation/symbols.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "34ccb70e8cf5a7e602f282df50839d9d7cc2db881f102e777962ac1af536d7c5",
+      "source_blob": "7b8ef23a3de46f70566f249e25269eee8552b1b4"
+    },
+    {
+      "bytes": 8634,
+      "mode": "100644",
+      "path": "overview.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "073a66e8185177bc1ba2dc435cd7a3e613be3314b4d0120163910e956bf22700",
+      "source_blob": "537ccaefe423979bf53a5e3b0bba1abd1b60585f"
+    },
+    {
+      "bytes": 1755,
+      "mode": "100644",
+      "path": "reader-annotations.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4f43baf6581ea30075e343a3bafb6328b751c1ca16d27b322fb1e81a150cabc6",
+      "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
+    },
+    {
+      "bytes": 961,
+      "mode": "100644",
+      "path": "verification/README.md",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "409f8686b8370822dc6ced33559f33edb63a9db6ca4d96c349ffcd0d7adcbc2d",
+      "source_blob": "3033487f13e5e95ad2cd1c9dffccc0e4c6924e6c"
+    },
+    {
+      "bytes": 4673,
+      "mode": "100644",
+      "path": "verification/verify_collisions.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "b92286b70008e9943acf6a09712642160294c488f22a9f187b24630378ec0bbb",
+      "source_blob": "e1faad69b59c9554a66a65e2b080de85cd922377"
+    }
+  ],
+  "github": "tavisrudd/algebraic-walk-reconstruction",
+  "main_sources": [
+    "main.tex"
+  ],
+  "manifest_self_excluded": true,
+  "repository": "algebraic-walk-reconstruction",
+  "schema_version": 1
+}
