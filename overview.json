@@ -1,5 +1,5 @@
 {
-  "context": "In [Pearson's](source:pearson) isotropic random walk \\(X=\\sum_{j=1}^n a_j U_j\\) in \\(\\mathbf{R}^d\\) (solved in Bessel-integral form by [Rayleigh](source:rayleigh) and [Kluyver](source:kluyver)), recovering real step lengths and unknown Gaussian covariance requires \\(n+3\\) radial moments for \\(2\\le n\\le 7\\) and \\(n+O(\\log n)\\) moments in general ([Sharp Radial Moment Counts](https://tavisrudd.github.io/math-papers-summary/paper/radial-moment-inversion/)). This paper proves that restricting the unknown parameters to algebraic numbers collapses exact observation complexity to one across every dimension \\(d\\ge 2\\)---and in the plane, for arbitrary finite algebraic mixtures of anisotropic noisy walks---while leaving finite-precision separation, single-frequency sample complexity, and decoding complexity intact.",
+  "context": "In [Pearson's](source:pearson) isotropic random walk \\(X=\\sum_{j=1}^n a_j U_j\\) in \\(\\mathbf{R}^d\\) (solved in Bessel-integral form by [Rayleigh](source:rayleigh) and [Kluyver](source:kluyver)), recovering real step lengths and unknown Gaussian covariance requires \\(n+3\\) radial moments for \\(2\\le n\\le 7\\) and \\(n+O(\\log n)\\) moments in general ([Sharp Radial Moment Counts](https://tavisrudd.github.io/math-papers-summary/paper/radial-moment-inversion/)). This paper establishes three coupled phenomena: (1) restricting parameters to algebraic numbers collapses exact observation complexity to a single radial Fourier reading in every dimension \\(d\\ge 2\\)---and in the plane, for arbitrary finite algebraic mixtures of anisotropic noisy walks; (2) finite mixture identifiability obeys a complete dimensional parity dichotomy, holding globally even for unrestricted real parameters in every even \\(d\\ge 2\\) while failing for the entire radial distribution of rational probability mixtures in every odd \\(d\\ge 3\\); and (3) practical reconstruction does not collapse---uniform inversion from an arbitrary-precision oracle is nowhere continuous and hence noncomputable over unrestricted algebraic (or rational) inputs, finite-precision separation decays exponentially, and rational-library decoding is NP-hard.",
   "figure": {
     "title": "Exact algebraic separation versus sharp collisions",
     "text": "Slide the frequency \\(t\\) along the real axis to watch the anisotropic-noise walk \\((a=\\emptyset,\\,\\lambda=(4,0))\\) stay separated from the isotropic one-step walk \\((b=\\{1\\},\\,\\mu=(2,2))\\), then jump to \\(t=i\\) where both collapse identically to \\(e I_0(1)\\approx 3.44152\\)."
@@ -14,19 +14,28 @@
       "In the plane, one reading at any algebraic t outside iR identifies arbitrary finite mixtures of anisotropic noisy walks and random step-length laws."
     ],
     [
-      "prop:collisions",
-      "Sharpness witnesses: exact collisions at t = i, for positive-weight mixtures in d = 3, and across 4D+8D vs 2D+6D."
+      "thm:mixture-parity",
+      "Complete dimensional parity dichotomy: even d >= 2 has global real-parameter mixture identifiability (collapsing to 1 reading on algebraic inputs), while odd d >= 3 fails even given the entire radial distribution."
+    ],
+    [
+      "prop:noncomputable-inversion",
+      "Uniform reconstruction from an arbitrary-precision oracle is nowhere continuous and hence noncomputable over unrestricted algebraic or rational inputs."
     ],
     [
       "thm:complexity-dichotomy",
       "Effective E-function separation vs. Dirichlet pigeonhole, single-frequency sample cost, and Subset Sum NP-hardness."
+    ],
+    [
+      "prop:collisions",
+      "Sharpness witnesses: exact collisions at t = i, for positive-weight mixtures in d = 3, and across 4D+8D vs 2D+6D."
     ]
   ],
   "matters": [
-    "Parity of \\(d\\) governs both proof mechanism and mixture rigidity: even \\(d\\) lives in the [Siegel--Shidlovskii](term:siegel-shidlovskii) / \\(\\mathrm{SL}_2\\) [E-function](term:e-function) regime ([Beukers](source:beukers)) where mixtures remain identifiable, whereas odd \\(d\\) lives in the abelian \\(\\mathbb{G}_m\\) regime where [Rayleigh--Hurwitz peeling](result:thm:single-obs-all-d) via [reverse Bessel polynomials](term:reverse-bessel) identifies single walks but product-to-sum linearization creates [positive-weight mixture collisions](result:prop:collisions) in \\(d=3\\).",
-    "Exact observation complexity is an arithmetic invariant (collapsing on \\(\\overline{\\mathbf{Q}}\\) but not on \\(\\mathbf{R}_{\\mathrm{comp}}\\)), whereas finite-precision separation decays exponentially on fixed-length slices (\\(\\ll_k c^D D^{-(k-1)}\\)) against effective \\(E\\)-function lower bounds ([Adamczewski--Faverjon](source:af25)) and decoding rational libraries is [NP-hard](result:thm:complexity-dichotomy)."
+    "Parity of \\(d\\) governs mixture identifiability even before restricting to algebraic parameters: even \\(d\\) lives in the nonabelian \\(\\mathrm{SL}_2\\) [E-function](term:e-function) regime ([Beukers](source:beukers), [Siegel--Shidlovskii](term:siegel-shidlovskii)) where arbitrary finite real mixtures are globally identifiable and algebraic parameters collapse identification to one reading; odd \\(d\\) lives in the abelian \\(\\mathbb{G}_m\\) regime where [Rayleigh--Hurwitz peeling](result:thm:single-obs-all-d) via [reverse Bessel polynomials](term:reverse-bessel) identifies single walks, yet product-to-sum linearization forces [finite rational mixture collisions](result:thm:mixture-parity) across the entire radial distribution in every odd \\(d\\ge 3\\).",
+    "Exact observation complexity is an arithmetic invariant, not a computational one: every individual algebraic tuple is computable, yet [uniform inversion is nowhere continuous and noncomputable](result:prop:noncomputable-inversion) without degree and height bounds; on fixed finite libraries, separation decays exponentially (\\(\\ll_k c^D D^{-(k-1)}\\)) against effective \\(E\\)-function lower bounds ([Adamczewski--Faverjon](source:af25)) and decoding rational libraries is [NP-hard](result:thm:complexity-dichotomy)."
   ],
   "elsewhere": [
+    "Contrasts with [Lovász Theta Renormalization](https://tavisrudd.github.io/math-papers-summary/paper/lovasz-theta-renormalization/), where individual finite derivatives at computable inputs can be noncomputable; here every individual algebraic parameter is computable, yet [uniform reconstruction fails](result:prop:noncomputable-inversion).",
     "For discrete distributions with algebraic atom probabilities, [one Bessel-weighted collision reading](result:cor:distribution-fingerprint) uniquely recovers the sorted probability multiset via [Fast Exact Moments and Gradients for Random Phasors](https://tavisrudd.github.io/math-papers-summary/paper/phasor-moments/).",
     "Via the [two-fold Laplace transform](result:prop:laplace-bridge), one exact \\(E\\)-value \\(F(t)\\) determines the entire \\(G\\)-function sunset period \\(H(s)\\), its recurrence width, and its full symplectic/orthogonal integral monodromy in [Integral Monodromy of the Two-Dimensional Sunset Pencil](https://tavisrudd.github.io/math-papers-summary/paper/sunset-monodromy/)."
   ],
@@ -34,6 +43,10 @@
     {
       "paper": "radial-moment-inversion",
       "relation": "Establishes the real-parameter moment counts (n+3 for 2 <= n <= 7) and minimax estimation rate contrasted with algebraic collapse here."
+    },
+    {
+      "paper": "lovasz-theta-renormalization",
+      "relation": "Complementary computability obstruction: noncomputable individual values there versus computable individual parameters with nowhere-continuous noncomputable uniform inversion here."
     },
     {
       "paper": "phasor-recurrences",
