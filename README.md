@@ -17,15 +17,22 @@ supported $\overline{\mathbf{Q}}$-valued measures over noisy planar walks,
 simultaneously identifying all mixture weights, step-length multisets,
 covariance traces, and eigenvalue gaps, as well as independent discrete
 algebraic step-length laws. The exclusion of purely imaginary frequencies is
-sharp, and mixture identifiability exhibits a parity dichotomy witnessed by
-explicit positive-weight rational probability-mixture collisions in $d = 3$ and
-across distinct even dimensions. In contrast, finite-precision separation,
-single-frequency empirical characteristic-function sample complexity, and
-computational decoding complexity do not collapse: we pair effective
-$E$-function algebraic independence bounds with Dirichlet pigeonhole upper
-bounds on fixed-length slices, single-frequency variance scaling,
-fixed-dimension integer-programming decoding, and an explicit Subset Sum
-NP-hardness reduction for rational libraries.
+sharp, and mixture identifiability exhibits a complete dimensional parity
+dichotomy: in every even dimension $d \ge 2$, one exact evaluation at any
+nonzero algebraic frequency identifies arbitrary finite algebraic mixtures
+(with isotropic Gaussian noise), whereas in every odd dimension $d \ge 3$, even
+the entire radial distribution fails to identify finite rational probability
+mixtures, witnessed by an explicit $d = 3$ collision and a general
+dimension-counting proof for all odd $d$. In contrast, finite-precision
+separation, single-frequency empirical characteristic-function sample
+complexity, uniform computable inversion, and computational decoding complexity
+do not collapse: we prove that uniform reconstruction from an
+arbitrary-precision oracle is discontinuous and hence noncomputable over
+unrestricted algebraic (or rational) inputs, and pair effective $E$-function
+algebraic independence bounds with direct pigeonhole upper bounds on
+fixed-length slices, single-frequency variance scaling, fixed-dimension
+integer-programming decoding, and an explicit Subset Sum NP-hardness reduction
+for rational libraries.
 
 ## Contents
 

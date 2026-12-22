@@ -47,16 +47,22 @@ noise. In the plane ($d=2$), one evaluation at any algebraic frequency outside
 the imaginary axis is injective on all finitely supported $\Qbar$-valued
 measures over noisy planar walks, simultaneously identifying all mixture
 weights, step-length multisets, covariance traces, and eigenvalue gaps, as well
-as independent discrete algebraic step-length laws. The exclusion of purely
-imaginary frequencies is sharp, and mixture identifiability exhibits a parity
-dichotomy witnessed by explicit positive-weight rational probability-mixture
-collisions in $d=3$ and across distinct even dimensions. In contrast,
-finite-precision separation, single-frequency empirical characteristic-function
-sample complexity, and computational decoding complexity do not collapse: we
-pair effective $E$-function algebraic independence bounds with Dirichlet
-pigeonhole upper bounds on fixed-length slices, single-frequency variance
-scaling, fixed-dimension integer-programming decoding, and an explicit Subset
-Sum NP-hardness reduction for rational libraries.
+as independent discrete algebraic step-length laws. The exclusion of purely imaginary frequencies is sharp, and mixture
+identifiability exhibits a complete dimensional parity dichotomy: in every even
+dimension $d \ge 2$, one exact evaluation at any nonzero algebraic frequency
+identifies arbitrary finite algebraic mixtures (with isotropic Gaussian noise),
+whereas in every odd dimension $d \ge 3$, even the entire radial distribution
+fails to identify finite rational probability mixtures, witnessed by an
+explicit $d=3$ collision and a general dimension-counting proof for all odd
+$d$. In contrast, finite-precision separation, single-frequency empirical
+characteristic-function sample complexity, uniform computable inversion, and
+computational decoding complexity do not collapse: we prove that uniform
+reconstruction from an arbitrary-precision oracle is discontinuous and hence
+noncomputable over unrestricted algebraic (or rational) inputs, and pair
+effective $E$-function algebraic independence bounds with direct pigeonhole
+upper bounds on fixed-length slices, single-frequency variance scaling,
+fixed-dimension integer-programming decoding, and an explicit Subset Sum
+NP-hardness reduction for rational libraries.
 \end{abstract}
 
 \section{Introduction and main results}\label{sec:intro}
@@ -192,10 +198,12 @@ the fixed-length slice $\sum u_j = \sum v_j = D$ with
  \le \frac{2c^D}{\binom{D+k-1}{k-1} - 1}
  \ll_k c^D D^{-(k-1)}.
 \end{equation}
-Consequently, any decoder that observes only the single-frequency empirical
-characteristic function $\hat{\Phi}_N(t) = \frac{1}{N}\sum_{i=1}^N J_0(t R_i)$
-from $N$ independent radial draws requires $N = \Omega_{a,t}(c^{-2D} D^{2k-5/2})$
-samples to separate $\sum u_j = D$ with constant probability. On the general
+Consequently, any threshold or minimum-distance decoder (more generally, any
+decoder whose acceptance regions are unions of $O(1)$ intervals) that observes
+only the single-frequency empirical characteristic function
+$\hat{\Phi}_N(t) = \frac{1}{N}\sum_{i=1}^N J_0(t R_i)$ from $N$ independent
+radial draws requires $N = \Omega_{a,t}(c^{-2D} D^{2k-5/2})$ samples to
+separate $\sum u_j = D$ with constant probability. On the general
 space of $n$-step algebraic walks of algebraic degree at most $r$ and naive
 height at most $H$, distinguishing all walks from one scalar reading in $[-1,1]$
 requires $\Omega_{n,r}(n(r+1)\log H)$ bits of precision.
@@ -589,6 +597,54 @@ at most one of $a, b$, and $\mu = \nu$ then forces its multiplicity to be zero.
 Hence $a = b$ as multisets.
 \end{proof}
 
+\begin{theorem}[Complete even--odd mixture parity dichotomy]\label{thm:mixture-parity}
+Fix a spatial dimension $d \ge 2$.
+\begin{enumerate}
+\item[(i)] \emph{Even $d = 2\nu+2$ ($\nu\in\Z_{\ge 0}$).} For every nonzero
+algebraic frequency $t\in\Qbar^\times$, the evaluation
+$\sum_s w_s e^{-\sigma_s^2 t^2/2}\Phi_{a^{(s)}}^{(d)}(t)$ is injective on all
+finitely supported $\Qbar$-valued measures over pairs $(a^{(s)}, \sigma_s^2)$
+with $a^{(s)}\subset\Qbar\cap\R_{>0}$ and $\sigma_s^2\in\Qbar\cap\R_{\ge 0}$.
+\item[(ii)] \emph{Odd $d = 2\ell+3$ ($\ell\in\Z_{\ge 0}$).} There exist two
+distinct finite rational probability mixtures of $d$-dimensional walks with
+integer step lengths in $\{1,2,3,4\}$ whose radial characteristic functions
+coincide identically for all $t\in\C$ (and hence whose radial distributions on
+$\R^d$ are identical).
+\end{enumerate}
+\end{theorem}\uses{lem:galois}\ReaderCites{Shidlovskii59, Beukers06, Burchnall51}
+
+\begin{proof}
+Part~(i) is identical to the proof of Theorem~\ref{thm:planar-mixtures}(i),
+applying Lemma~\ref{lem:galois} at order $\nu = (d-2)/2$ with a $\Z$-basis for
+the isotropic exponents $\{-\sigma_s^2 t^2/2\}$ and Bessel scales $a t$
+(whose squares $(a t)^2$ are pairwise distinct for all $t\in\Qbar^\times$).
+
+For Part~(ii), fix $\ell\in\Z_{\ge 0}$ and consider the four-element integer
+library $\{1,2,3,4\}$. For each integer $D \ge 1$, the slice
+$\Delta_D := \{u\in\Z_{\ge 0}^4 : u_1+u_2+u_3+u_4 = D\}$ indexes
+$\binom{D+3}{3} = \Theta(D^3)$ distinct $D$-step walks. By Rayleigh's
+formula~\eqref{eq:rayleigh}, for each $a\in\{1,2,3,4\}$ the product
+$t^{2\ell+1}\Jtilde_{\ell+1/2}(at) = \frac{(2\ell+1)!!}{2ia^{2\ell+1}}\bigl(\theta_\ell(-iat)e^{iat} - \theta_\ell(iat)e^{-iat}\bigr)$
+is a $\Q$-linear combination of $t^j\cos(at)$ and $t^j\sin(at)$ with
+$0\le j\le\ell$ (since $\theta_\ell\in\Z[u]$ has real coefficients on even
+powers of $iat$ and purely imaginary coefficients on odd powers). Taking a
+$D$-fold product shows that for every $u\in\Delta_D$, the function
+$t^{(2\ell+1)D}\Phi_u^{(d)}(t)$ lies in the $\Q$-vector space
+\[
+ V_{\ell,D} := \mathrm{span}_{\Q}\bigl\{t^j\cos(mt),\, t^j\sin(mt) : 0\le j\le \ell D,\; 0\le m\le 4D\bigr\},
+\]
+whose dimension satisfies $\dim_{\Q} V_{\ell,D} \le 2(\ell D + 1)(4D + 1) = O_\ell(D^2)$.
+Choosing $D > 48\ell + 12$ ensures $\binom{D+3}{3} > \dim_{\Q} V_{\ell,D}$, so
+there exist rational coefficients $c_u\in\Q$, not all zero, such that
+$\sum_{u\in\Delta_D} c_u \Phi_u^{(d)}(t) = 0$ identically for all $t\in\C$.
+Evaluating at $t = 0$ (where $\Phi_u^{(d)}(0) = 1$) gives
+$\sum_{u\in\Delta_D} c_u = 0$. Setting $S_+ := \{u : c_u > 0\}$,
+$S_- := \{u : c_u < 0\}$, and $Z := \sum_{u\in S_+} c_u = \sum_{u\in S_-}(-c_u) > 0$
+yields two distinct rational probability mixtures
+$\sum_{u\in S_+}(c_u/Z)\Phi_u^{(d)}(t) \equiv \sum_{u\in S_-}(-c_u/Z)\Phi_u^{(d)}(t)$
+with identical radial distributions on $\R^d$.
+\end{proof}
+
 \begin{remark}[Transcendence of crossing frequencies]\label{rem:crossing-transcendence}
 Flipping Theorems~\ref{thm:single-obs-all-d} and~\ref{thm:planar-mixtures}
 around yields a transcendence corollary generalizing Siegel's theorem that every
@@ -652,14 +708,17 @@ relative intervals $[V_0, (1+\epsilon)V_0]$; some shell $\Delta_D' \subseteq \De
 contains $\Omega_{a,k,\epsilon}(D^{k-1})$ vectors. Pigeonholing $\Phi_u(t)$
 inside $[-c^D, c^D]$ over $\Delta_D'$ yields distinct $u, v\in\Delta_D'$ with
 $|\Phi_u(t)-\Phi_v(t)| \ll_{a,k,\epsilon} c^D D^{-(k-1)}$ and
-$|V_u - V_v|/V_u \le \epsilon$. Since $|J_0(tR)|\le 1$, Berry--Esseen bounds
-the distance between $\hat{\Phi}_N(t)$ and $\mathcal{N}(\Phi_u(t), V_u/N)$ by
-$O_{a,t}(D^{3/4} N^{-1/2})$, while the total variation distance between
-$\mathcal{N}(\Phi_u(t), V_u/N)$ and $\mathcal{N}(\Phi_v(t), V_v/N)$ is at most
-$\frac{|\Phi_u(t)-\Phi_v(t)|}{2\sqrt{V_u/N}} + \frac{|V_u-V_v|}{V_u}$. Choosing
-$\epsilon$ small enough, distinguishing $u$ and $v$ with constant probability
-from $\hat{\Phi}_N(t)$ requires
-$N^{1/2} D^{1/4} c^D D^{-(k-1)} \gg_{a,t} 1$, i.e.
+$|V_u - V_v|/V_u \le \epsilon$. Since $|J_0(tR)|\le 1$, Berry--Esseen bounds the Kolmogorov distance between
+$\hat{\Phi}_N(t)$ and $\mathcal{N}(\Phi_u(t), V_u/N)$ by
+$O_{a,t}(D^{3/4} N^{-1/2})$, so for any acceptance region $A\subset\R$ that is
+a union of $M = O(1)$ intervals,
+\[
+ \bigl|\mathbb{P}_u(\hat{\Phi}_N(t)\in A) - \mathbb{P}_v(\hat{\Phi}_N(t)\in A)\bigr|
+ \le O_{a,t,M}(D^{3/4} N^{-1/2}) + \frac{|\Phi_u(t)-\Phi_v(t)|}{2\sqrt{V_u/N}} + \frac{|V_u-V_v|}{V_u}.
+\]
+Choosing $\epsilon$ small enough, distinguishing $u$ and $v$ with constant
+probability by any $O(1)$-interval decoder observing only $\hat{\Phi}_N(t)$
+requires $N^{1/2} D^{1/4} c^D D^{-(k-1)} \gg_{a,t} 1$, i.e.
 $N = \Omega_{a,t}(c^{-2D} D^{2k-5/2})$.
 
 For general $n$-step algebraic walks of algebraic degree at most $r$ and naive
@@ -712,6 +771,39 @@ whence $|\tilde{\Phi}/\Phi_u(1) - 1| = |e^{\Delta} - 1| \ge \frac{2\eta}{3} > \v
 Since $J_0(a_j) > 0$ on $(0,1)$, sign parity is trivial. Thus deciding
 existence of $u\in\{0,1\}^k$ matching $\tilde{\Phi}$ within relative tolerance
 $\varepsilon_{\mathrm{rel}}$ solves Subset Sum in polynomial time.
+\end{proof}
+
+\begin{proposition}[Discontinuity and noncomputability of uniform reconstruction]\label{prop:noncomputable-inversion}
+Fix $d\ge 2$, $n\ge 2$, and a nonzero real algebraic frequency
+$t\in\Qbar\cap\R^\times$. Although the forward map
+$a\mapsto \Phi_a^{(d)}(t)$ is injective on multisets in
+$(\Qbar\cap\R_{>0})^n/S_n$ (Theorem~\ref{thm:single-obs-all-d}), its inverse
+is discontinuous at every regular algebraic tuple $a$ (even when restricted to
+rational tuples $\Q_{>0}^n/S_n$). Consequently, in Type-2 computable analysis,
+no uniform algorithm can recover even approximate step lengths from an
+arbitrary-precision oracle for $\Phi_a^{(d)}(t)$ over unrestricted algebraic
+(or rational) inputs. By contrast, prescribing bounds $(r, H)$ on algebraic
+degree and height restores uniform computability by finite search.
+\end{proposition}\uses{thm:single-obs-all-d}
+
+\begin{proof}
+Fix a regular algebraic tuple $a = (a_1,\dots,a_n)\in(\Qbar\cap\R_{>0})^n$
+where $\nabla\Phi^{(d)}_a(t) \neq 0$ (which holds whenever
+$\Jtilde_\nu'(a_j t)\neq 0$ for some $j$, generic on $\R_{>0}^n$). By the
+implicit function theorem, the real level set
+$\{b\in\R_{>0}^n : \Phi_b^{(d)}(t) = \Phi_a^{(d)}(t)\}$ is an
+$(n-1)$-dimensional smooth manifold near $a$. Choose a point $b\in\R_{>0}^n$ on
+this level set whose sorted multiset differs from $a$, and choose rational
+tuples $b^{(m)}\in\Q_{>0}^n$ converging to $b$. By continuity of $\Phi^{(d)}$
+on $\R_{>0}^n$, $\Phi_{b^{(m)}}^{(d)}(t)\to\Phi_b^{(d)}(t) = \Phi_a^{(d)}(t)$
+while $b^{(m)}\to b\neq a$, proving discontinuity of the inverse on
+$\Q_{>0}^n/S_n$. Because every computable map on represented metric spaces is
+continuous, no uniform algorithm can invert $\Phi^{(d)}(t)$ from an
+arbitrary-precision oracle on $\Q_{>0}^n/S_n$ or $(\Qbar\cap\R_{>0})^n/S_n$.
+When $(r, H)$ are prescribed, there are finitely many candidate algebraic
+multisets, pairwise separated by Theorem~\ref{thm:single-obs-all-d}, so
+evaluating $\Phi^{(d)}(t)$ to increasing precision terminates with the unique
+match.
 \end{proof}
 
 \begin{remark}[Linear independence of Bessel logarithms and minimal-tensor sharpening]\label{rem:bessel-logs}
@@ -805,15 +897,18 @@ runs into Grothendieck's period conjecture.
 \section{Conclusions and open problems}\label{sec:conclusions}
 
 Restricting the parameters of a continuous inverse problem to algebraic numbers
-separates exact identifiability from statistical and algorithmic feasibility.
-For Pearson's random walk, the differential Galois group controls both
-phenomena: $\SL_2^m$ gives single-observation rigidity for arbitrary planar
-mixtures (and fixed-dimension mixtures in any even dimension), while $\Gm$ in
-odd dimensions preserves single-walk rigidity via Rayleigh--Hurwitz peeling yet
-permits explicit positive-weight mixture collisions. In contrast, computable non-holonomic
-optimization sensitivities (such as derivatives of the Lov\'asz theta function
-of cycle powers~\cite{RuddLovasz}) realize computable Liouville numbers and lie
-outside the $E$-value universe~\cite{FR24}.
+separates exact identifiability from statistical, algorithmic, and computable
+feasibility across three layers: differential Galois theory determines what
+information is identifiable, spatial dimension parity determines whether
+mixture information survives (Theorem~\ref{thm:mixture-parity}), and
+computability and finite precision determine whether identifiable information
+can actually be recovered (Theorem~\ref{thm:complexity-dichotomy} and
+Proposition~\ref{prop:noncomputable-inversion}). In contrast to
+\emph{Arithmetic Renormalization of Lov\'asz Theta}~\cite{RuddLovasz}, where
+individual finite derivatives at computable inputs can be noncomputable or
+computable Liouville numbers outside the $E$-value universe~\cite{FR24}, here
+every individual parameter is algebraic (hence computable) yet uniform
+single-observation inversion is discontinuous and noncomputable.
 
 Three concrete questions remain open:
 \begin{enumerate}
