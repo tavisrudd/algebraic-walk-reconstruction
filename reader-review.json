@@ -223,6 +223,18 @@
    "words": "817e0a0f91aadacb9aeeb414d61622fca7c294749d04f010ba88a548729b9cc1"
   }
  ],
+ "sec:collisions A": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:351 competing planar collision witness walks",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M9 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "d00bdd167e2f5eec90a279adc56e83d43ffcb77485f47d56df39db76538e47d9",
+   "words": "80b2e59ed5567d01952f5014848441c4611a5bc50e29810501677a0291a94a8d"
+  }
+ ],
  "sec:collisions I_0": [
   {
    "by": "gemini-4-neon-medium",
@@ -277,6 +289,30 @@
    "words": "06e895dfb7b22d8c135121a3bf46eb395986b74bd9857b96df1bde19bb98980c"
   }
  ],
+ "sec:collisions M_+": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:351 competing d=3 positive-weight rational probability mixtures",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M10 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "d00bdd167e2f5eec90a279adc56e83d43ffcb77485f47d56df39db76538e47d9",
+   "words": "18eacd6dc82388ab9554b9603185b9b842967624a7826e9b300611b445d46ca1"
+  }
+ ],
+ "sec:collisions \\Gm": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:351 multiplicative group in odd-dimensional regime",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M7 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "069f5a5ecce88ca848c7fc1ca28b051cc9609684e66ff75b7f86e911648ccd4c",
+   "words": "3fc0777b88bc2517e5ae3f5a3a04e3f6a8d6c7bf33a6c776a997dbc8df217f49"
+  }
+ ],
  "sec:collisions \\Jtilde_\\nu": [
   {
    "by": "gemini-4-neon-medium",
@@ -319,6 +355,28 @@
    "run": "6939cb34-848c-4ef8-91a3-e11660b9441e",
    "text": "6f51588ec9c3fe88aa647f38832f17e0de53a3fda141961be39d76c77ffd928a",
    "words": "0d5cc6ce4dc25a65c7089904f0566e01943eaaf815f6f3cd6a3517603fefaca1"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:305 radial characteristic functions of walks and mixtures",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M11 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "6f51588ec9c3fe88aa647f38832f17e0de53a3fda141961be39d76c77ffd928a",
+   "words": "9b4728cd325fedc2583ad174bd118f3ea759537c1a917cede15fe139388ac5b7"
+  }
+ ],
+ "sec:collisions \\SL": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:351 special linear group in planar regime",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M6 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "069f5a5ecce88ca848c7fc1ca28b051cc9609684e66ff75b7f86e911648ccd4c",
+   "words": "908ff5095724c55f51deaf6ef9ddcaa01710fffcfe754e4574ce49ab807bae1c"
   }
  ],
  "sec:collisions \\lambda": [
@@ -547,6 +605,30 @@
    "run": "655d1106-67a0-4ccc-9d9b-a706a45ef63f",
    "text": "d00bdd167e2f5eec90a279adc56e83d43ffcb77485f47d56df39db76538e47d9",
    "words": "8be5482d50baa75c9ece0464cab69e9925134c97c676925c42b2fa060b07c908"
+  }
+ ],
+ "sec:collisions c": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:333 third argument in sine product-to-sum identity",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M8 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "d00bdd167e2f5eec90a279adc56e83d43ffcb77485f47d56df39db76538e47d9",
+   "words": "115859944ef4ff0ac87d95cb588b9f72367e1dd3e5d878aee43596144a5d8cf9"
+  }
+ ],
+ "sec:collisions d": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:291 ambient Euclidean dimension d throughout section",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M5 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "4ec721061973308b432e56cf1a388eae14aba467c3c91b7efd72d032b8107e46",
+   "words": "5c5063f534eedfb446a5a72dfcc2d3dfd65dde8b69bec0dc950a79ee9077d9b2"
   }
  ],
  "sec:collisions t": [
@@ -845,6 +927,18 @@
    "words": "e1d2bb1071455f9a73494c36f5a3a1e95ce1839601721d99d8ad68cb28b3825a"
   }
  ],
+ "sec:complexity N_D": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:712 cardinality of fixed-length multiplicity slice",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M23 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "b8c5ec18837848d0c230f56af2fd4b977df2900425d58cd0bbc75c9b87c55797",
+   "words": "146915af64f375c46088e5ae4b72652565f70841716c762532937f7d5900e266"
+  }
+ ],
  "sec:complexity P": [
   {
    "by": "gemini-4-neon-medium",
@@ -865,6 +959,18 @@
    "run": "6939cb34-848c-4ef8-91a3-e11660b9441e",
    "text": "f7f89747387d736aab9ac4ae6b480156bc7c42b4ad8f8952c90741063da77981",
    "words": "af0fd4df0609e54dbe244cc9bf6ee1a25eb0acb2b20f9fc9db4ba28c805a511f"
+  }
+ ],
+ "sec:complexity R": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:726 Euclidean walk radius R in variance bound",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M25 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "b8c5ec18837848d0c230f56af2fd4b977df2900425d58cd0bbc75c9b87c55797",
+   "words": "a712bc1924f32ee1e2cc45c6e84c958c8955a0a7eebd0bf1314801e51619cdfb"
   }
  ],
  "sec:complexity R_i": [
@@ -985,6 +1091,40 @@
    "run": "6939cb34-848c-4ef8-91a3-e11660b9441e",
    "text": "b8c5ec18837848d0c230f56af2fd4b977df2900425d58cd0bbc75c9b87c55797",
    "words": "922c6f4099970ded1d4e6995b741dc1f8d2baf96e8a83461972a3fae7eeb6967"
+  }
+ ],
+ "sec:complexity X": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:723 uses X for the planar walk endpoint.",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M4 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "0c4e2dc1-7179-4b77-9d00-1cb8fce27166",
+   "text": "512d4a0647d28367d47061983898892a77a0d760a711d0e46567e6cb115eadff",
+   "words": "ba55f2ee1aa670be73bf487ba6dcb0ebddf4e6072e01243859a188f5efb7e853"
+  }
+ ],
+ "sec:complexity X_1": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "fault",
+   "note": "At main.tex:723, bare X is the random walk endpoint vector rather than a polynomial indeterminate like X_1,...,X_k at main.tex:704; remove X from this entry and bind it to the walk vector.",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M24 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "b8c5ec18837848d0c230f56af2fd4b977df2900425d58cd0bbc75c9b87c55797",
+   "words": "b9aaebdf323cbf9b43b3365d88ff4a303e2b44e66916d0afca0a373897520aa1"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:704 uses X_1,...,X_k as Gorelov binomial indeterminates.",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M3 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "0c4e2dc1-7179-4b77-9d00-1cb8fce27166",
+   "text": "b8c5ec18837848d0c230f56af2fd4b977df2900425d58cd0bbc75c9b87c55797",
+   "words": "432cb97420a41baf5bb0c6a2b9a9ac01dec24418daea54fcb78fc939b083fdc8"
   }
  ],
  "sec:complexity \\C": [
@@ -1127,6 +1267,16 @@
    "run": "6939cb34-848c-4ef8-91a3-e11660b9441e",
    "text": "512d4a0647d28367d47061983898892a77a0d760a711d0e46567e6cb115eadff",
    "words": "0d5cc6ce4dc25a65c7089904f0566e01943eaaf815f6f3cd6a3517603fefaca1"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:712 radial characteristic functions and their approximations",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M19 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "512d4a0647d28367d47061983898892a77a0d760a711d0e46567e6cb115eadff",
+   "words": "ad0b9b1217b30b7ab44e704a6d657a2ea7e14c1350a63e159db3b49ed4e2df6e"
   }
  ],
  "sec:complexity \\Q": [
@@ -1391,6 +1541,16 @@
    "run": "6939cb34-848c-4ef8-91a3-e11660b9441e",
    "text": "512d4a0647d28367d47061983898892a77a0d760a711d0e46567e6cb115eadff",
    "words": "cf22ad15a7782a6d87e8f3163621d9deb77d6aaf08ce524df98481bcf64ee109"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:692 step-length library and tuples in complexity section",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M17 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "512d4a0647d28367d47061983898892a77a0d760a711d0e46567e6cb115eadff",
+   "words": "a4d0848d0451c19cdfb3d7f6fec8faa590005f521424036c93cb4d762bbb046b"
   }
  ],
  "sec:complexity b": [
@@ -1445,6 +1605,16 @@
    "run": "6939cb34-848c-4ef8-91a3-e11660b9441e",
    "text": "407086533a106348493bd441fa46452aee4b1bdf528d85f61569446d97007627",
    "words": "a0ad2b219ff29d77821bc82ac29a27ffa022056b024010d573c3692f8ff50db6"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:839 approximating rational step-length tuples on level set",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M20 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "407086533a106348493bd441fa46452aee4b1bdf528d85f61569446d97007627",
+   "words": "fbefeaa34d9304325c68c61c2a2d3a5a1272b29dd7c0d80a943f034b6c81cfda"
   }
  ],
  "sec:complexity c": [
@@ -1675,6 +1845,18 @@
    "words": "be6092dce293b667502817307e878e177151105bfe998e19ac89ee6b1ce1522c"
   }
  ],
+ "sec:complexity r": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:756 algebraic degree bound in finite-search regime",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M21 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "0e3e062cad6a976b6c3409685ba2ce1610bd5605ec5f3d983bdbd1b36278e9b9",
+   "words": "4325d839e8a4fab8b84e9b4060337a3f00140feced1db3d581fef7bf3a22c5da"
+  }
+ ],
  "sec:complexity t": [
   {
    "by": "gemini-4-neon-medium",
@@ -1717,6 +1899,16 @@
    "run": "6939cb34-848c-4ef8-91a3-e11660b9441e",
    "text": "0e3e062cad6a976b6c3409685ba2ce1610bd5605ec5f3d983bdbd1b36278e9b9",
    "words": "2848930425f347a00f80025c704889d58b95fa900b2b24f81d523fa9d81305f6"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:703 multiplicity vectors and coordinates for library lengths",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M18 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "0e3e062cad6a976b6c3409685ba2ce1610bd5605ec5f3d983bdbd1b36278e9b9",
+   "words": "199adfea665bacfc47fc137fce23764d8b5073c907fced64f3bb0b10d2d82d0e"
   }
  ],
  "sec:complexity w_j": [
@@ -1739,6 +1931,18 @@
    "run": "6939cb34-848c-4ef8-91a3-e11660b9441e",
    "text": "b8c5ec18837848d0c230f56af2fd4b977df2900425d58cd0bbc75c9b87c55797",
    "words": "011df2e7064c326038af074045481231b6974e4929ef0b589e02458111006786"
+  }
+ ],
+ "sec:complexity x": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:786 real argument of g(x) and roots x_j",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M22 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "b8c5ec18837848d0c230f56af2fd4b977df2900425d58cd0bbc75c9b87c55797",
+   "words": "6e4f8beb7118c2d9975c55a3a68299700a9f15deb52421a24c68d1f3eef8dbfa"
   }
  ],
  "sec:conclusions D": [
@@ -1857,6 +2061,18 @@
    "words": "908ff5095724c55f51deaf6ef9ddcaa01710fffcfe754e4574ce49ab807bae1c"
   }
  ],
+ "sec:conclusions \\lambda": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:979 hyperbolic spectral parameter in H^3 spherical function",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M30 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "b61584b5cd0079d772f6deebd4be074fb822206a052298a197d169a024eb81ba",
+   "words": "a61678096555eeb497dac708b9963004c65f41b7f66bb1c753fffd075780c183"
+  }
+ ],
  "sec:conclusions \\lambda_j": [
   {
    "by": "gemini-4-neon-medium",
@@ -1971,6 +2187,18 @@
    "words": "8f5f363b5ebd0776148cc379e90e79a670fb85917f696c11c11af6869b7a23ab"
   }
  ],
+ "sec:conclusions a": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:976 positive algebraic step lengths in irrationality question",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M31 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "1354bbe08e12f521300611ef2a2aeab2e52c92befc5152f6dfd3ea0c6a616afb",
+   "words": "a4d0848d0451c19cdfb3d7f6fec8faa590005f521424036c93cb4d762bbb046b"
+  }
+ ],
  "sec:conclusions d": [
   {
    "by": "gemini-4-neon-medium",
@@ -2005,6 +2233,16 @@
    "run": "22310ecc-b723-4017-bc02-8bb0c49fad64",
    "text": "b61584b5cd0079d772f6deebd4be074fb822206a052298a197d169a024eb81ba",
    "words": "a66b6be61a696988d60ef7c2856a85f7b00f937de00215536b16a7ce72778cf3"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:979 hyperbolic geodesic step lengths and radius",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M29 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "b61584b5cd0079d772f6deebd4be074fb822206a052298a197d169a024eb81ba",
+   "words": "9b9bb67142581a4f0f53e1af40646c1d4a9867b6c11b1bc5e429ab7f80c898b6"
   }
  ],
  "sec:conclusions t": [
@@ -2229,6 +2467,16 @@
    "run": "22310ecc-b723-4017-bc02-8bb0c49fad64",
    "text": "3a34f83e4387169ca41665a0f9f1ef56c4bde15b08e0bc02e442cbc59cfe1050",
    "words": "cf22ad15a7782a6d87e8f3163621d9deb77d6aaf08ce524df98481bcf64ee109"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:910 step-length multiset and elements in Laplace bridge",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M26 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "3a34f83e4387169ca41665a0f9f1ef56c4bde15b08e0bc02e442cbc59cfe1050",
+   "words": "a4d0848d0451c19cdfb3d7f6fec8faa590005f521424036c93cb4d762bbb046b"
   }
  ],
  "sec:consequences d": [
@@ -2241,6 +2489,18 @@
    "run": "22310ecc-b723-4017-bc02-8bb0c49fad64",
    "text": "90d7b5db24ae92e062374e20025e4e10b8553296e9cf64b5a66198bffede9d32",
    "words": "5c5063f534eedfb446a5a72dfcc2d3dfd65dde8b69bec0dc950a79ee9077d9b2"
+  }
+ ],
+ "sec:consequences m": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:885 batch size, moment order, and multinomial exponents",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M27 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "64cbdc4ee74b800d2eaddedacda3401d828b6c42950c73519b2ff813e2a9b43f",
+   "words": "798bd1fe200fe51070a431f15fb2d1a94c47d5731c04577ce06842f4b5514777"
   }
  ],
  "sec:consequences n": [
@@ -2323,6 +2583,18 @@
    "run": "22310ecc-b723-4017-bc02-8bb0c49fad64",
    "text": "3a34f83e4387169ca41665a0f9f1ef56c4bde15b08e0bc02e442cbc59cfe1050",
    "words": "872233182a84e4684b32d5900dad228d93ad05e44ae241c3533a880a4c209d78"
+  }
+ ],
+ "sec:consequences z": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:912 complex variable in E-function generating series F(z)",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M28 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "3e378ea8c487266f94bdf4d218d38bf4ba4988c885da6c034905182d35af2086",
+   "words": "05deff25ff7a899b005ddb35b6be44a1cbc335d0a042215d7aa2af13bfb6e71e"
   }
  ],
  "sec:even A": [
@@ -2837,6 +3109,16 @@
    "run": "22310ecc-b723-4017-bc02-8bb0c49fad64",
    "text": "3802731c58fe06b9ccf5c8419dc2725b882f2603eba1c55aa1b59e68d4fd6598",
    "words": "cf22ad15a7782a6d87e8f3163621d9deb77d6aaf08ce524df98481bcf64ee109"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:457 step-length multisets and elements in even dimensions",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M12 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "3802731c58fe06b9ccf5c8419dc2725b882f2603eba1c55aa1b59e68d4fd6598",
+   "words": "a4d0848d0451c19cdfb3d7f6fec8faa590005f521424036c93cb4d762bbb046b"
   }
  ],
  "sec:even a_{-1}": [
@@ -3023,6 +3305,18 @@
    "run": "22310ecc-b723-4017-bc02-8bb0c49fad64",
    "text": "52a7f7c0e758781c1fcf45a89e32c52c82faa01f1f86c178cbf8b5a20ff9b9a0",
    "words": "d25a1187c5acc91fbd3c4a1136c101245e4acabe52f9474c15361662cf54076f"
+  }
+ ],
+ "sec:intro A": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:156 random step lengths in planar mixtures",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M3 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "d583b356e1a2faac7380f1d2fa3b1e87c90a46f5960bfdb0cae1719ca2d23424",
+   "words": "9c3fd46f0ef64cfc427cdfa933738b5e6041cbc31f87cd9ebc817ae940f60ea7"
   }
  ],
  "sec:intro C_3": [
@@ -3493,6 +3787,16 @@
    "run": "22310ecc-b723-4017-bc02-8bb0c49fad64",
    "text": "ed3d024d5ee3b65916ea826daa3a33f674fe41b1c09d9d20614a8ac5f57cc865",
    "words": "470b9d3960f895a796123c7cd450eb3a151485d6ca07fe02da4ccfe10b364521"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:74 step-length multiset and elements in intro",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M1 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "ed3d024d5ee3b65916ea826daa3a33f674fe41b1c09d9d20614a8ac5f57cc865",
+   "words": "66d494261edb23b8cd08b288894b10e267af3f32abac049eafa23462d7c0d466"
   }
  ],
  "sec:intro b": [
@@ -3599,6 +3903,18 @@
    "words": "7979232064b23d9c3688bfd07cbe7504de4b8a9a385dfa39fe29357b476760b6"
   }
  ],
+ "sec:intro r": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:207 algebraic degree bound in finite-search regime",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M2 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "e2c0fb71fab8bc9a2c442c97b3269ad7396eac8724498f7063c69535f96da6ef",
+   "words": "8d3f7bd744151ef8e575d6ce79c5e37a5b6e7daa809db65f6c5dc7d0ca4a1632"
+  }
+ ],
  "sec:intro t": [
   {
    "by": "gemini-4-neon-medium",
@@ -3643,6 +3959,18 @@
    "run": "5ec0365f-638c-4a24-88ce-2697dec90db7",
    "text": "d583b356e1a2faac7380f1d2fa3b1e87c90a46f5960bfdb0cae1719ca2d23424",
    "words": "accb08b40872ea29952afa50076acadd324f450a3ad752dfef750a831fb5103d"
+  }
+ ],
+ "sec:intro z": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:165 auxiliary complex variable in E-function system",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M4 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "58da03238c2eaa4285adc8b04bc7599c1339751dbfdeaa09a75943e125a080a5",
+   "words": "fd3f6c818012fc9aa7b279ee5ec54f0ef1844503b139e17834c2f1ada7090505"
   }
  ],
  "sec:odd A": [
@@ -3761,6 +4089,28 @@
    "run": "5ec0365f-638c-4a24-88ce-2697dec90db7",
    "text": "cfd17f48d6db7b5e526482e64aa5ef0b5a8fe160f6b8e756eec38c54a199b1f3",
    "words": "79cd5c131dd9519f89b8fa572a428d06673d618ee505eeadf4987dce7b4ea9f8"
+  }
+ ],
+ "sec:odd Z": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "fault",
+   "note": "At main.tex:674, Z is the positive rational normalizing constant for the colliding mixtures, not a Laurent polynomial variable; update its definition and type accordingly.",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M15 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "cfd17f48d6db7b5e526482e64aa5ef0b5a8fe160f6b8e756eec38c54a199b1f3",
+   "words": "a8a0f098ece486aede802c8987c0eeafd64e1236268d5c74cd6ece703ea36e1f"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:674 defines Z as positive rational mixture normalizer.",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M1 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "0c4e2dc1-7179-4b77-9d00-1cb8fce27166",
+   "text": "42087ab2d16066c6aa88126542c49b7e32e8cfd6272e588ab48b9c1276da6bf8",
+   "words": "e61d341ea804a82eed0b01aacbe4a9226493befb435ad4b2b9ffd4f929dc96c6"
   }
  ],
  "sec:odd \\C": [
@@ -4053,6 +4403,16 @@
    "run": "22310ecc-b723-4017-bc02-8bb0c49fad64",
    "text": "a4c52ab2ccf3ab430eed9d67477c4ae1587355340a008a74b09454f47159f820",
    "words": "cf22ad15a7782a6d87e8f3163621d9deb77d6aaf08ce524df98481bcf64ee109"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:545 step-length multisets and elements in odd dimensions",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M13 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "a4c52ab2ccf3ab430eed9d67477c4ae1587355340a008a74b09454f47159f820",
+   "words": "a4d0848d0451c19cdfb3d7f6fec8faa590005f521424036c93cb4d762bbb046b"
   }
  ],
  "sec:odd a_0": [
@@ -4111,6 +4471,28 @@
    "words": "d6ee009064e0045773c78f2b7a44a8b623419dab61a55bfa2c915c1171529bd9"
   }
  ],
+ "sec:odd c_*": [
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "fault",
+   "note": "At main.tex:601, c_* is the at most one positive step length excluded from a_0 U b_0 when t is purely imaginary, not the smallest Laurent exponent (which is alpha_min at main.tex:591); correct its title and meaning.",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M16 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "cfd17f48d6db7b5e526482e64aa5ef0b5a8fe160f6b8e756eec38c54a199b1f3",
+   "words": "8d47ebd050fd1384730e8080d92fecf46fe0709031e29fba312edddf639d54bf"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:601 introduces c_* as excluded positive step length.",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M2 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "0c4e2dc1-7179-4b77-9d00-1cb8fce27166",
+   "text": "cfd17f48d6db7b5e526482e64aa5ef0b5a8fe160f6b8e756eec38c54a199b1f3",
+   "words": "24671d17c01f16ba86b722befc636393caaadbc92f25167afea26c14100615a3"
+  }
+ ],
  "sec:odd c_u": [
   {
    "by": "gemini-4-neon-medium",
@@ -4167,6 +4549,16 @@
    "run": "5ec0365f-638c-4a24-88ce-2697dec90db7",
    "text": "7cec6ff7fe48e9d8a49478ef3c9a1f3194f56791486dc99fe36914d73be43fda",
    "words": "80792a75691a14935c45f051afb0dddc4e075bce5133c99910101dcc0cdb448d"
+  },
+  {
+   "by": "gemini-4-neon-medium",
+   "date": "2026-12-22",
+   "event": "read",
+   "note": "main.tex:530 reverse Bessel variable and slice multiplicity vector",
+   "report": "algebraic-walk-reconstruction/decisions-1.tsv#M14 at 15ff5285796f9018b9a25f0f89f4948c80000e96",
+   "run": "68d528b7-597b-4a6a-bb32-fcb87ffbcd8b",
+   "text": "7cec6ff7fe48e9d8a49478ef3c9a1f3194f56791486dc99fe36914d73be43fda",
+   "words": "ff3a5ae8f0c57a6d7381f6d886bea8ac7b572218968af4ae99808b9cf038044b"
   }
  ],
  "sec:odd w_s": [

@@ -56,7 +56,7 @@
   {Finite multiset $a = \{a_1,\dots,a_n\}$ of positive step lengths.}
   {}
   {eq:cf-d}
-\ReaderAlias{sec:intro}{a}{a_j,a_1,a_n,a^{(s)},a_{s,j},a_k,a_1^*,a_r^*,a_R^*}
+\ReaderAlias{sec:intro}{a}{a_j,a_1,a_2,a_n,a^{(s)},a_{s,j},a_k,a_1^*,a_r^*,a_R^*}
 \ReaderSymbol{sec:intro}{b}
   {Competing step-length multiset}{Finite multiset in $\overline{\mathbb{Q}}\cap\mathbb{R}_{>0}$}
   {Second finite multiset $b = \{b_1,\dots,b_{n'}\}$ compared against $a$.}
@@ -260,11 +260,30 @@
   {Reference unit direction used to define the radial characteristic function.}
   {}
   {eq:cf-d}
+\ReaderSymbol{sec:intro}{r}
+  {Algebraic degree bound}{Positive integer}
+  {Upper bound on the algebraic degree of unknown step lengths in the $(r,H)$ finite-search regime.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderSymbol{sec:intro}{A}
+  {Random step length or walk label}{Random variable or label}
+  {Random step length $A\sim\mu_j$ (and $B\sim\nu_k$) in random-step-length walks, or competing walk label in Section~\ref{sec:collisions}.}
+  {}
+  {thm:planar-mixtures}
+\ReaderAlias{sec:intro}{A}{B}
+\ReaderSymbol{sec:intro}{z}
+  {Auxiliary complex variable}{Complex variable}
+  {Common variable in the auxiliary $E$-function system and moment generating series $F(z)$.}
+  {}
+  {sec:intro}
 
 % ============================================================================
 % Section 2: Sharpness and exact collision witnesses
 % ============================================================================
 \ReaderUse{sec:collisions}{sec:intro}{t}
+\ReaderUse{sec:collisions}{sec:intro}{d}
+\ReaderUse{sec:collisions}{sec:intro}{\SL}
+\ReaderUse{sec:collisions}{sec:intro}{\Gm}
 \ReaderSymbol{sec:collisions}{\tau}
   {Imaginary frequency coordinate}{Nonzero real algebraic number}
   {Real algebraic scalar in the purely imaginary frequency $t = i\tau$.}
@@ -286,9 +305,27 @@
   {Competing step-length multiset $b = \{1\}$ of Walk B, or trigonometric argument in $\sin(a)\sin(b)\sin(c)$.}
   {}
   {prop:collisions}
+\ReaderSymbol{sec:collisions}{c}
+  {Third trigonometric argument}{Positive real number}
+  {Third scalar argument in the product-to-sum identity for $\sin(a)\sin(b)\sin(c)$.}
+  {}
+  {prop:collisions}
+\ReaderSymbol{sec:collisions}{A}
+  {Walk A or Walk B label}{Collision witness walk}
+  {Competing planar noisy walks $A$ ($a=\emptyset$, $\lambda=(4,0)$) and $B$ ($b=\{1\}$, $\mu=(2,2)$) in Figure~\ref{fig:sharpness-parity}.}
+  {}
+  {prop:collisions}
+\ReaderAlias{sec:collisions}{A}{B}
+\ReaderSymbol{sec:collisions}{M_+}
+  {Positive-weight collision mixture}{Finite rational probability mixture}
+  {Competing $d=3$ positive-weight probability mixtures $M_+$ and $M_-$ with denominator $62$ in Figure~\ref{fig:sharpness-parity}.}
+  {}
+  {prop:collisions}
+\ReaderAlias{sec:collisions}{M_+}{M_-}
 \ReaderUse{sec:collisions}{sec:intro}{I_0}
 \ReaderUse{sec:collisions}{sec:intro}{J_0}
 \ReaderUse{sec:collisions}{sec:intro}{\Phi_a^{(d)}}
+\ReaderAlias{sec:collisions}{\Phi_a^{(d)}}{\Phi_{\{4\}}^{(3)},\Phi_{\{1,2,3\}}^{(3)},\Phi_{\{6\}}^{(3)},\Phi_{\{8\}}^{(3)},\Phi_{\{2,4,6\}}^{(3)},\Phi_{\{12\}}^{(3)},\Phi_{\{2\}}^{(3)},\Phi_A,\Phi_B,\Phi_{M_+}^{(d)},\Phi_{M_-}^{(d)}}
 \ReaderUse{sec:collisions}{sec:intro}{\Jtilde_\nu}
 \ReaderSymbol{sec:collisions}{w}
   {Bessel argument}{Positive real algebraic number}
@@ -575,7 +612,17 @@
   {Multiplicity vector $u=(u_1,u_2,u_3,u_4)$ on $\Delta_D$, or polynomial variable of the reverse Bessel polynomial $\theta_\ell(u)$.}
   {}
   {eq:rayleigh}
-\ReaderAlias{sec:odd}{u}{u_1}
+\ReaderAlias{sec:odd}{u}{u_1,u_2,u_3,u_4}
+\ReaderSymbol{sec:odd}{Z}
+  {Mixture normalizing constant}{Positive rational number}
+  {Common positive sum $Z := \sum_{u\in S_+} c_u = \sum_{u\in S_-}(-c_u) > 0$ normalizing the colliding rational probability mixtures.}
+  {}
+  {thm:mixture-parity}
+\ReaderSymbol{sec:odd}{c_*}
+  {Excluded imaginary-axis step length}{Positive real algebraic number}
+  {At most one positive step length excluded from $a_0\cup b_0$ when $t\in\overline{\mathbb{Q}}\cap i\mathbb{R}^\times$ hits a real root of $\theta_\ell$.}
+  {}
+  {sec:odd}
 \ReaderSymbol{sec:odd}{\nu}
   {Bessel order or real peeling exponent}{Nonnegative integer $(d-2)/2$ or real number}
   {Integer order $\nu = (d-2)/2 \in \mathbb{Z}_{\ge 0}$ in even $d$, or real peeling exponent in~\eqref{eq:tau-peel}.}
@@ -726,6 +773,33 @@
   {Sequence of rational $n$-tuples converging to a distinct real point $b$ on the level set $\Phi_b^{(d)}(t)=\Phi_a^{(d)}(t)$.}
   {}
   {prop:noncomputable-inversion}
+\ReaderAlias{sec:complexity}{b^{(m)}}{b_m}
+\ReaderAlias{sec:complexity}{\Phi_a^{(d)}}{\Phi_{b^{(m)}}^{(d)}}
+\ReaderUse{sec:complexity}{sec:intro}{r}
+\ReaderSymbol{sec:complexity}{x}
+  {Real step-length argument}{Real number in $(0,1)$}
+  {Argument of the strictly increasing negative log-Bessel map $g(x) = -\log J_0(x)$, or coordinate $x_j$.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderAlias{sec:complexity}{x}{x_j}
+\ReaderSymbol{sec:complexity}{N_D}
+  {Slice cardinality}{Positive integer}
+  {Number $\binom{D+k-1}{k-1}$ of multiplicity vectors on the fixed-length slice $\Delta_D$.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderSymbol{sec:complexity}{X_1}
+  {Bessel polynomial indeterminate}{Formal variable}
+  {Indeterminates $X_1,\dots,X_k$ of the height-$1$ difference binomial $P(X_1,\dots,X_k)$ in Gorelov's measure.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderAlias{sec:complexity}{X_1}{X_k}
+\ReaderUse{sec:complexity}{sec:intro}{X}
+\ReaderSymbol{sec:complexity}{R}
+  {Walk radius}{Nonnegative random variable}
+  {Euclidean norm $R = \|X\|$ of an isotropic random walk.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderAlias{sec:complexity}{u}{u_2,v_1}
 \ReaderAlias{sec:complexity}{\Jtilde_\nu}{\Jtilde_\nu'}
 \ReaderSymbol{sec:complexity}{V_u}
   {Single-draw variance or variance-shell endpoint}{Positive real number}
@@ -792,6 +866,13 @@
   {Gamma function satisfying $\Gamma(m+1)=m!$ in the two-fold $K_0$-Laplace identity.}
   {}
   {prop:laplace-bridge}
+\ReaderSymbol{sec:consequences}{m}
+  {Moment order or batch size}{Nonnegative integer}
+  {Batch size in $p_{\mathrm{coll}}(m)$ and even moment index in $M_m$, with multinomial exponent tuple $(m_1,\dots,m_n)$ summing to $m$.}
+  {}
+  {cor:distribution-fingerprint}
+\ReaderAlias{sec:consequences}{m}{m_1,m_n}
+\ReaderUse{sec:consequences}{sec:intro}{z}
 \ReaderSymbol{sec:consequences}{p}
   {Discrete probability distribution}{Vector $(p_1,\dots,p_n)$}
   {Categorical distribution with positive algebraic atom probabilities summing to $1$.}
@@ -870,9 +951,16 @@
 \ReaderAlias{sec:conclusions}{\omega}{\omega_j^2}
 \ReaderSymbol{sec:conclusions}{r_j}
   {Hyperbolic step length}{Positive algebraic number}
-  {Geodesic step length of an isotropic random walk on hyperbolic space $\mathbb{H}^3$.}
+  {Geodesic step length of an isotropic random walk on hyperbolic space $\mathbb{H}^3$ (or generic geodesic radius $r$).}
   {}
   {sec:conclusions}
+\ReaderAlias{sec:conclusions}{r_j}{r}
+\ReaderSymbol{sec:conclusions}{\lambda}
+  {Hyperbolic spectral parameter}{Real spectral parameter}
+  {Spectral parameter in the $\mathbb{H}^3$ spherical function $\frac{\sin(\lambda r)}{\lambda\sinh r}$.}
+  {}
+  {sec:conclusions}
+\ReaderUse{sec:conclusions}{sec:intro}{a}
 \ReaderSymbol{sec:conclusions}{\mathbb{H}^3}
   {Hyperbolic space}{Rank-one symmetric space}
   {Hyperbolic $3$-space $\mathbb{H}^3$ (spherical function $\frac{\sin(\lambda r)}{\lambda\sinh r}$) and even-dimensional hyperbolic space $\mathbb{H}^{2m}$.}
