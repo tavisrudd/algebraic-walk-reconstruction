@@ -1,0 +1,25 @@
+{
+  "fig:sharpness-parity": {
+    "kind": "svg",
+    "number": 1,
+    "clip": [82, 78, 513, 256],
+    "file": "fig1-sharpness-parity.svg",
+    "stylesheet": "drawings.css",
+    "alt": "Two panels: (a) Phi_A(t) - Phi_B(t) strictly positive on the real axis but crossing zero at the imaginary-axis collision t = i with value e I_0(1) approx 3.442; (b) positive-weight mixture difference Phi_{M_+}^{(d)}(t) - Phi_{M_-}^{(d)}(t) colliding at t = 1 in d = 3 while remaining separated in d = 2.",
+    "symbols": {
+      "I0\\(1\\)": ["sec:intro", "I_0"]
+    }
+  },
+  "fig:noncomputable-separation": {
+    "kind": "svg",
+    "number": 2,
+    "clip": [82, 78, 513, 256],
+    "file": "fig2-noncomputable-separation.svg",
+    "stylesheet": "drawings.css",
+    "alt": "Two panels: (a) smooth level curve J_0(a_1)J_0(a_2) = c through a = (1, 3/2) with rational tuples b_m converging to a distinct point b on the same level set; (b) log-scale exact minimum separation on u_1 + u_2 = D for library {1, 2} at t = 1 decaying exponentially beneath the Dirichlet pigeonhole bound 2 c^D / D.",
+    "symbols": {
+      "J0\\(a1\\)": ["sec:intro", "J_0"],
+      "ΔD": ["sec:odd", "\\Delta_D"]
+    }
+  }
+}

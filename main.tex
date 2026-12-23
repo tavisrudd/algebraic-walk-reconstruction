@@ -2,7 +2,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=29mm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
 \usepackage[hidelinks,pdfusetitle,pdflang=en]{hyperref}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -324,7 +324,7 @@ right.
 \end{enumerate}
 \end{proposition}\ReaderCites{Watson44}\ReaderInteractive{t_collision}
 
-\begin{proof}
+\begin{proof}\uses{thm:single-obs-all-d,lem:galois}
 Sufficiency in Part~(i) follows directly from $I_0(-x) = I_0(x) = J_0(ix)$;
 necessity (that the trace $\lambda_1+\lambda_2$ and the augmented multiset are
 uniquely determined) follows from Theorem~\ref{thm:single-obs-all-d}(i) for
@@ -344,6 +344,13 @@ at $w^2 = 8$ gives $\Jtilde_2 = \Jtilde_1 - \Jtilde_0$ and
 $\Jtilde_3 = 3(\Jtilde_2 - \Jtilde_1) = -3\Jtilde_0$, whence
 $4\Jtilde_1 + \Jtilde_3 = 4\Jtilde_1 - 3\Jtilde_0 = \Jtilde_0 + 4(\Jtilde_1 - \Jtilde_0) = \Jtilde_0 + 4\Jtilde_2$.
 \end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/fig1_sharpness_parity.pdf}
+\caption{Sharpness and dimensional parity witnesses from Proposition~\ref{prop:collisions}: (a) $\Phi_A(t)-\Phi_B(t)$ for the anisotropic-noise walk $A$ ($\lambda=(4,0)$) and one-step walk $B$ ($b=\{1\}$, $\mu=(2,2)$), strictly positive on $\R^\times$ but crossing zero at $t=i$ ($\Phi_A(i)=\Phi_B(i)=e I_0(1)\approx 3.442$); (b) the positive-weight mixture difference $\Phi_{M_+}^{(d)}(t)-\Phi_{M_-}^{(d)}(t)$ with denominator $62$, which vanishes identically at $t=1$ in $d=3$ ($\Gm$ regime) while remaining separated in $d=2$ ($\SL_2$ regime).}
+\label{fig:sharpness-parity}
+\end{figure}
 
 \section{Even dimensions and planar mixtures}\label{sec:even}
 
@@ -614,7 +621,7 @@ integer step lengths in $\{1,2,3,4\}$ whose radial characteristic functions
 coincide identically for all $t\in\C$ (and hence whose radial distributions on
 $\R^d$ are identical).
 \end{enumerate}
-\end{theorem}\uses{lem:galois}\ReaderCites{Shidlovskii59, Beukers06, Burchnall51}
+\end{theorem}\uses{lem:galois}\ReaderCites{Shidlovskii59, Beukers06}
 
 \begin{proof}
 For the real-parameter assertion in Part~(i), suppose
@@ -840,6 +847,13 @@ many candidate algebraic multisets, pairwise separated by
 Theorem~\ref{thm:single-obs-all-d}, so evaluating $\Phi^{(d)}(t)$ to increasing
 precision terminates with the unique match.
 \end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/fig2_noncomputable_separation.pdf}
+\caption{Exact algebraic uniqueness versus finite-precision and computational barriers: (a) smooth level set $J_0(a_1)J_0(a_2)=c$ through $a=(1,3/2)$ illustrating rational tuples $b_m\in\Q_{>0}^2$ converging to a distinct real point $b\ne a$ on the same level curve, forcing uniform inversion to be nowhere continuous and noncomputable (Proposition~\ref{prop:noncomputable-inversion}); (b) log-scale decay of the exact minimum separation on the fixed-length slice $\Delta_D=\{u_1+u_2=D\}$ for $\{1,2\}$ at $t=1$, shrinking exponentially beneath the Dirichlet pigeonhole upper bound $2c^D/D$ (Theorem~\ref{thm:complexity-dichotomy}).}
+\label{fig:noncomputable-separation}
+\end{figure}
 
 \begin{remark}[Linear independence of Bessel logarithms and minimal-tensor sharpening]\label{rem:bessel-logs}
 Lemma~\ref{lem:galois} and the Siegel--Shidlovskii theorem immediately imply
