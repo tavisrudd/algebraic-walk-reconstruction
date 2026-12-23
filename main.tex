@@ -63,6 +63,12 @@ finite libraries, effective $E$-function separation bounds face exponential
 Dirichlet pigeonhole upper bounds and non-collapsing single-frequency empirical
 sample complexity; and decoding rational libraries is NP-hard via Subset Sum
 (with fixed-library decoding reducing to fixed-dimension integer programming).
+Finally, on the dual sunset-period ($G$-function) side of the two-fold Laplace
+transform, Chudnovsky's $G$-function theorem yields unconditional
+single-reading Stieltjes identification on any fixed finite library of
+multi-step walks ($n_a \ge 2$) with rational squared lengths at all
+sufficiently large integer parameters $S \ge S_0(\mathcal{L})$, sharpening the
+contrast with the uniform fixed-frequency rigidity on the $E$-function side.
 \end{abstract}
 
 \section{Introduction and main results}\label{sec:intro}
@@ -640,8 +646,7 @@ at most $A|t|$ for some $A > 0$. On the other hand, on $\R$ the right-hand side
 decays as $O(e^{-\epsilon t^2})$ for $\epsilon > 0$; hence $F_0(t)$ cannot be
 nonzero (its Fourier--Borel transform would have compact support yet its
 Gaussian decay on $\R$ forces $F_0\equiv 0$ by Phragm\'en--Lindel\"of /
-Paley--Wiener, or directly by comparing irregular exponential parts $O(|t|)$
-vs.\ $-\epsilon t^2$ at $\infty$). By Lemma~\ref{lem:galois} (which requires no
+Paley--Wiener). By Lemma~\ref{lem:galois} (which requires no
 algebraicity of the distinct positive scales $c_k$), the functions
 $\Jtilde_\nu(c_k t)$ are algebraically independent over $\C(t)$, forcing
 $w_s = 0$ for all $\sigma_s^2 = \sigma_{\min}^2$, a contradiction; induction on
@@ -761,8 +766,9 @@ Because all characteristic values lie in $[-1,1]$, any single-observation
 decoder requires $\Omega_{n,r}(n(r+1)\log H)$ bits of precision.
 
 \emph{Part~(iii).} Given $\hat{\Phi}\neq 0$ with certified relative error
-$|\hat{\Phi}/\Phi_u(t) - 1|\le \varepsilon < \frac{1}{2}$ below the relative
-separation threshold, compute rational approximations $\tilde{\theta}_j$ to
+$|\hat{\Phi}/\Phi_u(t) - 1|\le \varepsilon < \frac{1}{2}$ below a sufficiently
+small constant fraction (e.g.\ $1/10$) of the relative separation threshold,
+compute rational approximations $\tilde{\theta}_j$ to
 $\theta_j := \log|J_0(a_j t)|$ and $\tilde{y}$ to $\log|\hat{\Phi}|$ within
 additive error $\varepsilon/(2(D+1))$ (achievable in
 $\mathrm{poly}(\log D,\log(1/\varepsilon))$ time from the Taylor series of $J_0$).
@@ -864,15 +870,15 @@ $\Qbar + \log|\Qbar^\times|$ only at $0$. For $k=1$, canceling $\min(u_1,v_1)$
 gives $|\Phi_u-\Phi_v| \ge c^D(1-c)$ directly. For $k\ge 2$ and nonzero
 $u, v$ (for example on $\Delta_D$), after canceling $\min(u_j,v_j)$ so $u, v$
 have disjoint nonempty supports $S_u\sqcup S_v$ of size at most $k-1$, the
-linear form $1\cdot\Phi_u(1) - 1\cdot\Phi_v(1)$ lives inside the minimal
+linear form $1\cdot\Phi_u(t) - 1\cdot\Phi_v(t)$ lives inside the minimal
 tensor-product differential module
 \[
 \mathcal{M}_{u,v} = \bigotimes_{j\in S_u}\Sym^{u_j}(M_j)\oplus\bigotimes_{j\in S_v}\Sym^{v_j}(M_j)
 \]
 of dimension $O_k(D^{k-1})$ rather than $O_k(D^{2k})$, suggesting a reduction
 of the inner exponent in~\eqref{eq:gorelov-sep} from $D^{4k}$ to $D^{2k-2}$
-once the $M$-dependence of the Shidlovskii constant $c_0(\mathcal{M}_{u,v})$ is
-made explicit.
+once the dependence of the Shidlovskii constant $c_0(\mathcal{M}_{u,v})$ on the
+module is made explicit.
 \end{remark}
 
 \section{Collision fingerprinting and the sunset-period bridge}\label{sec:consequences}
@@ -936,14 +942,140 @@ $0 < s < (\sum a_j)^{-2}$. By Theorem~\ref{thm:single-obs-all-d}(i), $F(t)$
 determines the multiset $a$, which determines $H(s)$ and its differential system.
 \end{proof}
 
-Notice the stark Galois contrast across~\eqref{eq:laplace-bridge}: for $r$
-distinct step lengths, the $E$-function $F(z)$ has differential Galois group
-$\SL_2(\C)^r$ (dimension $3r$, linear in $r$), whereas in \emph{Integral
+\begin{proposition}[Unconditional finite-library reconstruction on the $G$-function side]\label{prop:stieltjes-g-function}
+Let $\mathcal{L}$ be any finite set of pairwise distinct finite multisets
+$a = \{a_1,\dots,a_{n_a}\}$ of positive step lengths with $n_a \ge 2$ and
+rational squared lengths $a_j^2 \in \Q_{>0}$. For each $a\in\mathcal{L}$, let
+\[
+ H_a(s) := \sum_{m=0}^\infty M_m(a)\,s^m
+ = \E\!\left[\left(1 - s\Bigl\|\sum_{j=1}^{n_a} a_j U_j\Bigr\|^2\right)^{-1}\right]
+\]
+be the planar radial Stieltjes (sunset-period) $G$-function of
+Proposition~\ref{prop:laplace-bridge}.
+\begin{enumerate}
+\item[(i)] The power series $\{1\} \cup \{H_a(s) : a\in\mathcal{L}\}$ are
+$G$-functions over $\Q$ that are linearly independent over $\C(s)$.
+\item[(ii)] There exists an effective integer $S_0(\mathcal{L}) \ge 1$ such
+that for every integer $S \ge S_0(\mathcal{L})$, the values
+$\{1\} \cup \{H_a(1/S) : a\in\mathcal{L}\}$ are $\Q$-linearly independent.
+In particular, a single exact Stieltjes reading $H_a(1/S)$ uniquely identifies
+$a\in\mathcal{L}$ and distinguishes all $\Q$-weighted finite mixtures over
+$\mathcal{L}$.
+\end{enumerate}
+\end{proposition}\uses{lem:galois, prop:laplace-bridge}\ReaderCites{Chudnovsky84, Andre89}
+
+\begin{proof}
+\emph{Part~(i).}
+For each $a\in\mathcal{L}$, put $R_a := \sum_{j=1}^{n_a} a_j$ and let $\mu_a$
+be the probability law of $\|\sum_{j=1}^{n_a} a_j U_j\|^2$ on $[0, R_a^2]$.
+Suppose $P_0(s) + \sum_{a\in\mathcal{L}} P_a(s) H_a(s) = 0$ for polynomials
+$P_0, P_a \in \C[s]$ of degree at most $D$. Writing
+$P_a(s) = \sum_{k=0}^D c_{a,k} s^k$ and $\widetilde{P}_a(x) := \sum_{k=0}^D c_{a,k} x^{D-k}$,
+extracting the coefficient of $s^m$ for every integer $m > D$ gives
+\[
+ \int_0^\infty x^{m-D} \sum_{a\in\mathcal{L}} \widetilde{P}_a(x)\, d\mu_a(x) = 0
+ \qquad (m > D).
+\]
+Set $R := \max_{a\in\mathcal{L}} R_a$ and define the compactly supported
+complex Borel measure $\nu := \sum_{a\in\mathcal{L}} \widetilde{P}_a(x)\,d\mu_a(x)$
+on $[0, R^2]$. Since $\int_0^{R^2} x^r\,(x\,d\nu(x)) = 0$ for all $r\ge 0$,
+Weierstrass approximation and the Riesz representation theorem force
+$x\,d\nu(x) = 0$ as a Borel measure, so $\nu = c\,\delta_0$ for some constant
+$c\in\C$.
+
+Integrate the entire function
+$J_0(t\sqrt{x}) = \sum_{m=0}^\infty \frac{(-1)^m (t^2/4)^m}{(m!)^2} x^m$
+against $\nu = c\,\delta_0$. From~\eqref{eq:bessel-ode} with $\nu=0$, the
+radial Bessel operator
+$\mathcal{B}_t := -\bigl(\frac{d^2}{dt^2} + \frac{1}{t}\frac{d}{dt}\bigr)$
+satisfies $\mathcal{B}_t[J_0(t\sqrt{x})] = x\,J_0(t\sqrt{x})$ for every
+$x\ge 0$ and $t\in\C^\times$. Differentiating under the integral sign on the
+compact support $[0, R^2]$ yields
+\begin{equation}\label{eq:bessel-op-rel}
+ \sum_{a\in\mathcal{L}} \widetilde{P}_a(\mathcal{B}_t)\bigl(\Phi_a^{(2)}(t)\bigr) = c
+ \qquad (t\in\C^\times),
+\end{equation}
+where $\Phi_a^{(2)}(t) = \int_0^{R_a^2} J_0(t\sqrt{x})\,d\mu_a(x) = \prod_{j=1}^{n_a} J_0(a_j t)$.
+Let $\{b_1,\dots,b_r\}$ be the distinct step lengths occurring across
+$\mathcal{L}$, and write $\Phi_a^{(2)}(t) = \prod_{k=1}^r J_0(b_k t)^{m_k(a)}$.
+By Lemma~\ref{lem:galois} (with $\nu=0$ and $q=0$), the $2r$ functions
+$g_k(t) = J_0(b_k t)$ and $h_k(t) = J_0'(b_k t)$ ($1\le k\le r$) are
+algebraically independent over $\C(t)$. Equip the polynomial ring
+$\C(t)[g_1,h_1,\dots,g_r,h_r]$ with the $\Z_{\ge 0}^r$-grading in which
+$\deg(g_k) = \deg(h_k) = e_k$ and $\C(t)$ has degree $0$. Because
+$g_k' = b_k h_k$ and $h_k' = -b_k g_k - t^{-1}h_k$, the derivation
+$\frac{d}{dt}$ preserves every multidegree graded piece. Hence
+$\widetilde{P}_a(\mathcal{B}_t)(\Phi_a^{(2)}(t))$ is homogeneous of nonzero
+multidegree $\mathbf{m}(a) = (m_1(a),\dots,m_r(a))$, whereas $c$ has
+multidegree $0$. Since the multisets $a\in\mathcal{L}$ are pairwise distinct,
+the multidegrees $\mathbf{m}(a)$ are pairwise distinct and nonzero, so
+each homogeneous component of~\eqref{eq:bessel-op-rel} vanishes separately:
+$c = 0$ and $\widetilde{P}_a(\mathcal{B}_t)(\Phi_a^{(2)}(t)) = 0$ for every
+$a\in\mathcal{L}$. Extracting the $t^{2m}$ coefficients of
+$\int_0^{R_a^2} J_0(t\sqrt{x})\widetilde{P}_a(x)\,d\mu_a(x) = 0$ gives
+$\int_0^{R_a^2} x^m \widetilde{P}_a(x)\,d\mu_a(x) = 0$ for all $m\ge 0$, so
+$\widetilde{P}_a(x)\,d\mu_a(x) = 0$. Since $n_a \ge 2$ and every $a_j > 0$, the
+continuous map $(U_1,\dots,U_{n_a}) \mapsto \|\sum_{j=1}^{n_a} a_j U_j\|^2$ is
+nonconstant on the connected torus $(S^1)^{n_a}$ (whose normalized Haar measure
+has full support), so $\operatorname{supp}(\mu_a)$ is a nondegenerate closed
+interval. By continuity of $\widetilde{P}_a$, vanishing of
+$\widetilde{P}_a(x)\,d\mu_a(x)$ forces $\widetilde{P}_a$ to vanish on
+$\operatorname{supp}(\mu_a)$; as a nonzero polynomial has only finitely many
+roots, $\widetilde{P}_a \equiv 0$, hence $P_a \equiv 0$ for all
+$a\in\mathcal{L}$, and finally $P_0 \equiv 0$.
+
+To verify the $G$-function axioms, note that the moments
+\[
+ M_m(a) = \sum_{m_1+\cdots+m_{n_a}=m}
+ \binom{m}{m_1,\dots,m_{n_a}}^2 \prod_{j=1}^{n_a} (a_j^2)^{m_j}
+ \in \Q_{>0}
+\]
+satisfy $M_m(a) \le R_a^{2m}$, and if $D_0 \in \Z_{>0}$ is a common
+denominator of $\{a_j^2 : a\in\mathcal{L},\, 1\le j\le n_a\}$, then
+$D_0^m M_m(a) \in \Z$ for all $m\ge 0$. Moreover, each $J_0(a_j z)$
+satisfies~\eqref{eq:bessel-ode} over $\Q(z)$ since $a_j^2 \in \Q$, so
+$F_a(z) = \prod_{j=1}^{n_a} J_0(a_j z)$ is holonomic over $\Q(z)$; its even
+Taylor coefficients $(-1)^m M_m(a)/(4^m (m!)^2)$ are therefore P-recursive
+over $\Q[m]$, hence $M_m(a)$ is P-recursive over $\Q[m]$ and $H_a(s)$ satisfies
+a nonzero linear differential equation over $\Q(s)$. Thus each $H_a(s)$ is a
+$G$-function over $\Q$.
+
+\emph{Part~(ii).}
+Let $V \subset \Q((s))$ be the finite-dimensional $\Q(s)$-vector space spanned
+by $\{1\}$ and all derivatives $\{H_a^{(j)}(s) : a\in\mathcal{L},\, j\ge 0\}$.
+By part~(i), we may extend $\{1\} \cup \{H_a(s) : a\in\mathcal{L}\}$ using
+derivatives $H_a^{(j)}(s)$ to a $\Q(s)$-basis $y_1(s),\dots,y_\mu(s)$ of $V$
+whose entries are $G$-functions over $\Q$ (and automatically $\C(s)$-linearly
+independent, since $y_i\in\Q[[s]]$). The column vector
+$Y(s) = (y_1(s),\dots,y_\mu(s))^\top$ satisfies a first-order linear
+differential system $Y'(s) = A(s)Y(s)$ with $A(s) \in M_\mu(\Q(s))$. By
+Chudnovsky's $G$-function theorem~\cite[Theorem~I]{Chudnovsky84} (see
+also~\cite[Ch.~VI--VII]{Andre89}), there exists an effective constant
+$S_0(\mathcal{L}) \ge 1$ such that for every integer $S \ge S_0(\mathcal{L})$
+(with $1/S < R^{-2}$ and $1/S$ away from the finite singular locus of $A(s)$),
+the values $y_1(1/S),\dots,y_\mu(1/S)$ are $\Q$-linearly independent.
+Restricting to the basis elements $\{1\} \cup \{H_a(s) : a\in\mathcal{L}\}$
+yields part~(ii).
+\end{proof}
+
+Notice the stark Galois and arithmetic contrast across~\eqref{eq:laplace-bridge}:
+for $r$ distinct step lengths, the $E$-function $F(z)$ has differential Galois
+group $\SL_2(\C)^r$ (dimension $3r$, linear in $r$), whereas in \emph{Integral
 Monodromy of the Two-Dimensional Sunset Pencil}~\cite{RuddSunsetMono} the
 complex Zariski closure of the monodromy of $H(s)$ is the full symplectic or
-orthogonal group (dimension exponential in $n$). Yet single-point rigidity is
-completely solved on the $E$-function side, while on the $G$-function side it
-runs into Grothendieck's period conjecture.
+orthogonal group (dimension exponential in $n$). On the $E$-function side,
+Theorem~\ref{thm:planar-mixtures} delivers \emph{uniform} single-point
+$\Qbar$-linear independence at one fixed frequency $t\in\Qbar^\times$ for all
+walks simultaneously. On the $G$-function side, the hypothesis $n_a \ge 2$ in
+Proposition~\ref{prop:stieltjes-g-function} is sharp (a one-step walk gives
+the rational function $H_{\{a_1\}}(s) = (1 - a_1^2 s)^{-1}\in\Q(s)$), and
+while Chudnovsky's theorem yields unconditional $\Q$-linear independence on any
+fixed finite library $\mathcal{L}$ at $s = 1/S$ for $S \ge S_0(\mathcal{L})$
+(with Andr\'e's theorem~\cite[Ch.~VII]{Andre89} analogously ruling out global
+$K$-linear relations for general algebraic $a_j^2 \in K$), the threshold
+$S_0(\mathcal{L})$ grows with the library $\mathcal{L}$. Removing this
+library dependence to obtain single-point rigidity at one fixed $s$ runs into
+Grothendieck's period conjecture.
 
 \section{Conclusions and open problems}\label{sec:conclusions}
 
@@ -1013,6 +1145,10 @@ C. R. Math. Acad. Sci. Paris 362 (2024), 1215--1241.
 \emph{The Siegel--Shidlovskii method revisited},
 \href{https://arxiv.org/abs/2611.02907}{arXiv:2611.02907} (2026).
 
+\bibitem{Andre89} Y. Andr\'e,
+\emph{G-Functions and Geometry},
+Aspects of Mathematics, Vol. E13, Friedr. Vieweg \& Sohn, Braunschweig/Wiesbaden, 1989.
+
 \bibitem{Andre00} Y. Andr\'e,
 \emph{S\'eries Gevrey de type arithm\'etique I. Th\'eor\`emes de puret\'e et de dualit\'e},
 Ann. of Math. (2) 151 (2000), 705--740.
@@ -1044,6 +1180,10 @@ Exp. Math. 22 (2013), 1--14.
 \bibitem{Burchnall51} J. L. Burchnall,
 \emph{The Bessel polynomials},
 Canad. J. Math. 3 (1951), 62--68.
+
+\bibitem{Chudnovsky84} G. V. Chudnovsky,
+\emph{On applications of diophantine approximations},
+Proc. Natl. Acad. Sci. USA 81 (1984), no. 22, 7261--7265.
 
 \bibitem{FR23} S. Fischler and T. Rivoal,
 \emph{Effective algebraic independence of values of $E$-functions},

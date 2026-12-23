@@ -32,7 +32,13 @@ algebraic (or rational) inputs; on fixed finite libraries, effective
 $E$-function separation bounds face exponential Dirichlet pigeonhole upper
 bounds and non-collapsing single-frequency empirical sample complexity; and
 decoding rational libraries is NP-hard via Subset Sum (with fixed-library
-decoding reducing to fixed-dimension integer programming).
+decoding reducing to fixed-dimension integer programming). Finally, on the dual
+sunset-period ($G$-function) side of the two-fold Laplace transform,
+Chudnovsky's $G$-function theorem yields unconditional single-reading Stieltjes
+identification on any fixed finite library of multi-step walks ($n_a \ge 2$)
+with rational squared lengths at all sufficiently large integer parameters
+$S \ge S_0(\mathcal{L})$, sharpening the contrast with the uniform fixed-frequency rigidity on the
+$E$-function side.
 
 ## Contents
 

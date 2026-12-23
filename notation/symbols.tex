@@ -10,8 +10,8 @@
   {}
   {eq:cf-d}
 \ReaderSymbol{paper-start}{\mathbf{R}}
-  {Real numbers}{Ordered field}
-  {Field of real numbers $\mathbb{R}$.}
+  {Real numbers}{Ordered field, or a subset marked by a subscript}
+  {Field $\mathbb{R}$ of real numbers. The subscripted forms $\R_{>0}$ and $\R_{\ge 0}$ denote its subsets of positive and of nonnegative numbers.}
   {}
   {sec:intro}
 \ReaderAlias{paper-start}{\mathbf{R}}{\R,\mathbb{R},\R_{>0},\R_{\ge 0}}
@@ -27,8 +27,8 @@
   {}
   {sec:even}
 \ReaderSymbol{paper-start}{D}
-  {Multiplicity bound}{Positive integer}
-  {Upper bound on the total step count $\sum_{j=1}^k u_j$ of a walk drawn from a fixed $k$-length library.}
+  {Total step count}{Positive integer}
+  {Total number $\sum_j u_j$ of steps of a walk drawn from a fixed $k$-length library: the exact value on a slice $\sum_j u_j = D$, and an upper bound where the condition is $\sum_j u_j \le D$.}
   {}
   {thm:complexity-dichotomy}
 
@@ -47,13 +47,13 @@
   {eq:cf-d}
 \ReaderSymbol{sec:intro}{n}
   {Step or term count}{Nonnegative integer}
-  {Number of steps in the random walk, or number of exponential terms in Prony's problem.}
+  {Number of steps in the random walk, number of exponential terms in Prony's problem, or number of atoms of the distribution $p$ in Corollary~\ref{cor:distribution-fingerprint}.}
   {}
   {eq:cf-d}
 \ReaderAlias{sec:intro}{n}{n',n_s}
 \ReaderSymbol{sec:intro}{a}
-  {Step-length multiset}{Finite multiset in $\overline{\mathbb{Q}}\cap\mathbb{R}_{>0}$}
-  {Finite multiset $a = \{a_1,\dots,a_n\}$ of positive step lengths.}
+  {Step lengths}{Finite multiset or tuple of positive real numbers, or one such number}
+  {Step lengths $a = \{a_1,\dots,a_n\}$ of a walk, in general positive real numbers. Each statement says where they are assumed algebraic. A superscript or first index $s$ marks the step lengths $a^{(s)} = \{a_{s,j}\}_j$ of the $s$th mixture component. For a fixed library, $a_1,\dots,a_k$ are its $k$ distinct lengths. Without an index $a$ can also denote a single length, as in a factor with argument $at$. The numbers $a_1^*,\dots,a_R^*$ are the distinct points in the union of the supports of the step-length laws.}
   {}
   {eq:cf-d}
 \ReaderAlias{sec:intro}{a}{a_j,a_1,a_2,a_n,a^{(s)},a_{s,j},a_k,a_1^*,a_r^*,a_R^*}
@@ -86,30 +86,46 @@
   {eq:cf-noisy}
 \ReaderAlias{sec:intro}{\lambda}{\lambda_1,\lambda_2,\lambda^{(s)},\lambda_{1,s},\lambda_{2,s},\lambda_j}
 \ReaderSymbol{sec:intro}{t}
-  {Probe frequency}{Complex algebraic number}
-  {Frequency at which the radial characteristic function is evaluated.}
+  {Frequency variable}{Complex number}
+  {Frequency at which the radial characteristic function is evaluated. It is a complex variable where functions of $t$ are studied, and a fixed nonzero algebraic number in the single-observation theorems. In Theorem~\ref{thm:complexity-dichotomy} and Section~\ref{sec:complexity} the fixed frequency is a nonzero real algebraic number, unless another value is given. In Prony's sum $\sum_{j=1}^n w_je^{\lambda_jt}$ it is instead the real sampling variable.}
   {}
   {eq:cf-d}
 \ReaderSymbol{sec:intro}{\Phi_a^{(d)}}
   {Radial characteristic function}{Entire function of $t$}
-  {Expectation $\mathbb{E}[e^{it\langle X,e_1\rangle}] = \prod_{j=1}^n \widetilde{J}_\nu(a_j t)$ for a $d$-dimensional walk.}
+  {Expectation $\mathbb{E}[e^{it\langle X,e_1\rangle}] = \prod_{j=1}^n \widetilde{J}_\nu(a_j t)$ for a $d$-dimensional walk with step lengths $a$. For a fixed library $a_1,\dots,a_k$ and a count vector $u\in\Z_{\ge 0}^k$, where $u_j$ is the number of steps of length $a_j$, $\Phi_u(t) = \prod_{j=1}^k J_0(a_jt)^{u_j}$ in the plane and $\Phi_u^{(d)}(t) = \prod_{j=1}^k \widetilde{J}_\nu(a_jt)^{u_j}$ in dimension $d$. In the equation $\Phi(i) = e I_0(1)$ of Proposition~\ref{prop:collisions}, $\Phi$ without a subscript is instead the noisy planar function~\eqref{eq:cf-noisy}, whose values for the two colliding walks agree at $t=i$.}
   {}
   {eq:cf-d}
-\ReaderAlias{sec:intro}{\Phi_a^{(d)}}{\Phi_b^{(d)},\Phi_{a,\lambda}^{(2)},\Phi_{\sigma_s}^{(2)},\Phi_{\sigma'_{s'}}^{(2)},\Phi_u,\Phi_v,\Phi,\hat{\Phi},\hat{\Phi}_N}
+\ReaderAlias{sec:intro}{\Phi_a^{(d)}}{\Phi_b^{(d)},\Phi_u,\Phi_v,\Phi}
+\ReaderSymbol{sec:intro}{\Phi_{a,\lambda}^{(2)}}
+  {Noisy planar characteristic function}{Entire function of $t$}
+  {Radial characteristic function of a planar walk plus independent centered Gaussian noise with covariance eigenvalues $\lambda_1,\lambda_2$, given by~\eqref{eq:cf-noisy}. The subscripts $\sigma_s$ and $\sigma'_{s'}$ name components of a mixture.}
+  {}
+  {eq:cf-noisy}
+\ReaderAlias{sec:intro}{\Phi_{a,\lambda}^{(2)}}{\Phi_{\sigma_s}^{(2)},\Phi_{\sigma'_{s'}}^{(2)}}
+\ReaderSymbol{sec:intro}{\hat{\Phi}_N}
+  {Empirical characteristic function}{Real random variable}
+  {Sample average $\hat{\Phi}_N(t) = \frac1N\sum_{i=1}^N J_0(tR_i)$ over $N$ independent radial draws $R_i$.}
+  {}
+  {thm:complexity-dichotomy}
+\ReaderSymbol{sec:intro}{\hat{\Phi}}
+  {Certified approximation}{Real number}
+  {Approximation to the exact value $\Phi_u(t)$ with certified relative error at most $\varepsilon$.}
+  {}
+  {thm:complexity-dichotomy}
 \ReaderSymbol{sec:intro}{\nu}
-  {Bessel order parameter}{Half-integer $(d-2)/2$}
-  {Order $\nu = (d-2)/2$ of the spherical Bessel function in $\mathbb{R}^d$.}
+  {Bessel order parameter}{Number $(d-2)/2$ in $\frac12\mathbb{Z}_{\ge 0}$}
+  {Order $\nu = (d-2)/2$ of the normalized Bessel function in dimension $d$: a nonnegative integer for even $d$ and a half-integer for odd $d$. It is $0$ in the plane.}
   {}
   {eq:cf-d}
 \ReaderSymbol{sec:intro}{\Jtilde_\nu}
   {Normalized Bessel function}{Entire function}
-  {Normalized Bessel function $\widetilde{J}_\nu(w) = \Gamma(\nu+1)(w/2)^{-\nu}J_\nu(w) = {}_0F_1(;\nu+1;-w^2/4)$.}
+  {Normalized Bessel function $\widetilde{J}_\nu(w) = \Gamma(\nu+1)(w/2)^{-\nu}J_\nu(w) = {}_0F_1(;\nu+1;-w^2/4)$. A prime denotes its derivative with respect to the argument $w$.}
   {}
   {eq:cf-d}
 \ReaderAlias{sec:intro}{\Jtilde_\nu}{\widetilde{J}_\nu,\Jtilde_0,\Jtilde_1,\Jtilde_2,\Jtilde_3,\Jtilde_{\nu+1},\Jtilde_{\nu-1},\Jtilde_{\ell+1/2},\widetilde{J}_0,\widetilde{J}_1,\widetilde{J}_2,\widetilde{J}_3,\widetilde{J}_{\nu+1},\widetilde{J}_{\nu-1},\widetilde{J}_{\ell+1/2}}
 \ReaderSymbol{sec:intro}{J_0}
-  {Bessel function of the first kind}{Special function (entire $E$-function for integer $\nu\ge 0$)}
-  {Classical Bessel function $J_\nu(w)$ of order $\nu = (d-2)/2$ (in particular $J_0$, $J_1$, and $J_0'$; entire $E$-function when $\nu\in\mathbb{Z}_{\ge 0}$).}
+  {Bessel functions of the first kind}{Special function}
+  {Classical Bessel function $J_\nu(w)$ of order $\nu$, with $\nu = (d-2)/2$ in dimension $d$. $J_0$ and $J_1$ are the functions of order $0$ and $1$, whatever the dimension, and $J_0' = -J_1$ is the derivative of $J_0$. For integer $\nu\ge 0$ they are entire $E$-functions.}
   {}
   {eq:cf-noisy}
 \ReaderAlias{sec:intro}{J_0}{J_\nu,J_1,J_0'}
@@ -176,8 +192,8 @@
   {}
   {thm:complexity-dichotomy}
 \ReaderSymbol{sec:intro}{u}
-  {Multiplicity vector}{Tuple in $\mathbb{Z}_{\ge 0}^k$}
-  {Vector $u=(u_1,\dots,u_k)$ recording the multiplicity of each library length $a_j$.}
+  {Multiplicity vectors}{Tuples in $\mathbb{Z}_{\ge 0}^k$}
+  {Vector $u=(u_1,\dots,u_k)$ in which $u_j$ is the number of steps of the library length $a_j$. The second vector $v=(v_1,\dots,v_k)$ describes a competing walk from the same library.}
   {}
   {thm:complexity-dichotomy}
 \ReaderAlias{sec:intro}{u}{u_j,u_1,u_k,v,v_j}
@@ -188,7 +204,7 @@
   {thm:complexity-dichotomy}
 \ReaderSymbol{sec:intro}{C_3}
   {Effective Gorelov constant}{Positive real constant}
-  {Effectively computable constant in Gorelov's algebraic independence measure.}
+  {Effectively computable constant in the separation bound~\eqref{eq:gorelov-sep}. It depends only on the lengths $a_1,\dots,a_k$, the frequency $t$ and the degree $h$ of the number field, and not on $u$, $v$ or $D$.}
   {}
   {eq:gorelov-sep}
 \ReaderSymbol{sec:intro}{N}
@@ -202,13 +218,13 @@
   {}
   {thm:complexity-dichotomy}
 \ReaderSymbol{sec:intro}{H}
-  {Algebraic height bound}{Positive real number}
-  {Upper bound on the height of unknown algebraic step lengths (or polynomial height $H(P)$).}
+  {Naive height bound}{Positive real number}
+  {Upper bound on the naive height of the unknown algebraic step lengths, that is, on the largest absolute value of a coefficient of the primitive integer minimal polynomial. For a polynomial $P$, $H(P)$ is the largest absolute value of its coefficients.}
   {}
   {thm:complexity-dichotomy}
 \ReaderSymbol{sec:intro}{\varepsilon}
   {Relative precision tolerance}{Positive real number}
-  {Certified relative error bound $|\hat{\Phi}/\Phi_u(t)-1|\le\varepsilon$ for finite-precision decoding.}
+  {Certified bound on the relative error $|\hat{\Phi}/\Phi_u(t)-1|\le\varepsilon$ in finite-precision decoding. In the Subset Sum reduction $\varepsilon_{\mathrm{rel}} = \eta/3$ is the relative tolerance for matching the target $\tilde{\Phi}$.}
   {}
   {thm:complexity-dichotomy}
 \ReaderAlias{sec:intro}{\varepsilon}{\varepsilon_{\mathrm{rel}}}
@@ -218,14 +234,14 @@
   {}
   {sec:intro}
 \ReaderSymbol{sec:intro}{\Q}
-  {Rational numbers}{Field}
-  {Field of rational numbers $\mathbb{Q}$.}
+  {Rational numbers}{Field, or a subset marked by a subscript}
+  {Field $\mathbb{Q}$ of rational numbers. The subscripted form $\Q_{>0}$ denotes its subset of positive numbers.}
   {}
   {sec:intro}
 \ReaderAlias{sec:intro}{\Q}{\Q_{>0}}
 \ReaderSymbol{sec:intro}{\Z}
-  {Integers}{Ring}
-  {Ring of integers $\mathbb{Z}$.}
+  {Integers}{Ring, or a subset marked by a subscript}
+  {Ring $\mathbb{Z}$ of integers. The subscripted form $\Z_{\ge 0}$ denotes the nonnegative integers, and an exponent denotes tuples: $\Z_{\ge 0}^k$ is the set of $k$-tuples of nonnegative integers.}
   {}
   {sec:intro}
 \ReaderAlias{sec:intro}{\Z}{\Z_{\ge 0},\Z_{\ge 0}^k}
@@ -325,7 +341,19 @@
 \ReaderUse{sec:collisions}{sec:intro}{I_0}
 \ReaderUse{sec:collisions}{sec:intro}{J_0}
 \ReaderUse{sec:collisions}{sec:intro}{\Phi_a^{(d)}}
-\ReaderAlias{sec:collisions}{\Phi_a^{(d)}}{\Phi_{\{4\}}^{(3)},\Phi_{\{1,2,3\}}^{(3)},\Phi_{\{6\}}^{(3)},\Phi_{\{8\}}^{(3)},\Phi_{\{2,4,6\}}^{(3)},\Phi_{\{12\}}^{(3)},\Phi_{\{2\}}^{(3)},\Phi_A,\Phi_B,\Phi_{M_+}^{(d)},\Phi_{M_-}^{(d)}}
+\ReaderAlias{sec:collisions}{\Phi_a^{(d)}}{\Phi_{\{4\}}^{(3)},\Phi_{\{1,2,3\}}^{(3)},\Phi_{\{6\}}^{(3)},\Phi_{\{8\}}^{(3)},\Phi_{\{2,4,6\}}^{(3)},\Phi_{\{12\}}^{(3)},\Phi_{\{2\}}^{(3)}}
+\ReaderSymbol{sec:collisions}{\Phi_A}
+  {Noisy planar characteristic function}{Entire function of $t$}
+  {Characteristic function~\eqref{eq:cf-noisy}, including the Gaussian and $I_0$ factors, of the walk $A$ with no steps and noise eigenvalues $(4,0)$. $\Phi_B$ is that of the walk $B$ with one step of length $1$ and noise eigenvalues $(2,2)$.}
+  {}
+  {prop:collisions}
+\ReaderAlias{sec:collisions}{\Phi_A}{\Phi_B}
+\ReaderSymbol{sec:collisions}{\Phi_{M_+}^{(d)}}
+  {Mixture characteristic function}{Entire function of $t$}
+  {Weighted sum $\sum_s w_s\Phi_{a^{(s)}}^{(d)}(t)$ over the components of a probability mixture. $M_+$ and $M_-$ are the mixtures on the left and right sides of~\eqref{eq:d3-collision}, here evaluated in dimension $d$.}
+  {}
+  {prop:collisions}
+\ReaderAlias{sec:collisions}{\Phi_{M_+}^{(d)}}{\Phi_{M_-}^{(d)}}
 \ReaderUse{sec:collisions}{sec:intro}{\Jtilde_\nu}
 \ReaderSymbol{sec:collisions}{w}
   {Bessel argument}{Positive real algebraic number}
@@ -348,6 +376,12 @@
 \ReaderUse{sec:even}{sec:intro}{K}
 \ReaderUse{sec:even}{sec:intro}{t}
 \ReaderUse{sec:even}{sec:intro}{a}
+\ReaderSymbol{sec:even}{a_k^*}
+  {Distinct step lengths of two walks}{Positive real algebraic numbers}
+  {The distinct step lengths that occur in the walks $a$ and $b$ being compared, indexed by $j$ or $k$.}
+  {}
+  {sec:even}
+\ReaderAlias{sec:even}{a_k^*}{a_j^*}
 \ReaderUse{sec:even}{sec:intro}{b}
 \ReaderUse{sec:even}{sec:intro}{\tau}
 \ReaderUse{sec:even}{sec:intro}{\delta}
@@ -405,14 +439,14 @@
   {lem:galois}
 \ReaderAlias{sec:even}{f_\ell}{f_1,f_q}
 \ReaderSymbol{sec:even}{g_k}
-  {Auxiliary Bessel function}{Strict $E$-function}
-  {Function $g_k(z) = \widetilde{J}_\nu(c_k z)$.}
+  {Auxiliary Bessel function}{Entire function; a strict $E$-function for algebraic $c_k$}
+  {Function $g_k(z) = \widetilde{J}_\nu(c_k z)$, where $c_1,\dots,c_m$ are nonzero complex numbers with pairwise distinct squares. In Section~\ref{sec:consequences}, $\nu=0$ and $c_k=b_k$ are the distinct step lengths of the library, so $g_k(t) = J_0(b_k t)$.}
   {}
   {lem:galois}
 \ReaderAlias{sec:even}{g_k}{g_1,g_m}
 \ReaderSymbol{sec:even}{h_k}
-  {Auxiliary Bessel derivative}{Strict $E$-function}
-  {Derivative $h_k(z) = \widetilde{J}_\nu'(c_k z)$.}
+  {Auxiliary Bessel derivative}{Entire function; a strict $E$-function for algebraic $c_k$}
+  {Function $h_k(z) = \widetilde{J}_\nu'(c_k z)$, where $c_1,\dots,c_m$ are nonzero complex numbers with pairwise distinct squares and the prime is the derivative in the Bessel argument, not $d/dz$. In Section~\ref{sec:consequences}, $\nu=0$ and $c_k=b_k$, so $h_k(t) = J_0'(b_k t)$.}
   {}
   {lem:galois}
 \ReaderAlias{sec:even}{h_k}{h_1,h_m}
@@ -548,7 +582,7 @@
 \ReaderAlias{sec:odd}{\tilde{c}_r}{\tilde{c}_1,\tilde{c}_s}
 \ReaderSymbol{sec:odd}{Y_r}
   {Exponential indeterminate}{Transcendental number}
-  {Generator $Y_r = e^{i\tilde{c}_r t}$ algebraically independent over $\overline{\mathbb{Q}}$ by Lindemann--Weierstrass.}
+  {Generator $Y_r = e^{i\tilde{c}_r t}$, for a $\Z$-basis $\tilde c_1,\dots,\tilde c_s$ of the lattice spanned by the lengths; $Y_1,\dots,Y_s$ are algebraically independent over $\overline{\mathbb{Q}}$ by Lindemann--Weierstrass. For $c$ in that lattice, $Y^c$ is the Laurent monomial in $Y_1,\dots,Y_s$ equal to $e^{ict}$.}
   {}
   {sec:odd}
 \ReaderAlias{sec:odd}{Y_r}{Y_1,Y_s,Y^c}
@@ -573,8 +607,8 @@
   {}
   {eq:tau-peel}
 \ReaderSymbol{sec:odd}{a_0}
-  {Non-degenerate step sub-multiset}{Sub-multiset of $a$}
-  {Elements of $a$ with $\theta_\ell(\pm ict)\neq 0$; equals $a$ for all real $t$.}
+  {Non-degenerate step sub-multiset}{Sub-multisets of $a$ and $b$}
+  {Elements $c$ of $a$ with $\theta_\ell(\pm ict)\neq 0$; $b_0$ is the corresponding sub-multiset of $b$. They equal $a$ and $b$ for all real $t$.}
   {}
   {eq:tau-peel}
 \ReaderAlias{sec:odd}{a_0}{b_0}
@@ -591,7 +625,7 @@
 \ReaderAlias{sec:odd}{A_0}{B_0}
 \ReaderSymbol{sec:odd}{\zeta_j}
   {Reverse-Bessel root ratio}{Nonzero algebraic number}
-  {Ratio $\zeta_j = \theta_\ell(ia_j t)/\theta_\ell(-ia_j t)$ (so $\zeta_j^{-1} = \theta_\ell(-ia_j t)/\theta_\ell(ia_j t)$ appears in~\eqref{eq:tau-peel}).}
+  {Ratio $\zeta_j = \theta_\ell(ia_j t)/\theta_\ell(-ia_j t)$ for a length $a_j$ in $a_0$, and $\eta_k = \theta_\ell(ib_k t)/\theta_\ell(-ib_k t)$ for a length $b_k$ in $b_0$, where neither value of $\theta_\ell$ vanishes. The inverse ratios appear in~\eqref{eq:tau-peel}.}
   {}
   {eq:tau-peel}
 \ReaderAlias{sec:odd}{\zeta_j}{\zeta_j^{-1},\eta_k,\eta_k^{-1},\zeta_{\alpha_{\min}}^{-1}}
@@ -693,9 +727,21 @@
 \ReaderUse{sec:complexity}{sec:intro}{\varepsilon}
 \ReaderUse{sec:complexity}{sec:intro}{n}
 \ReaderUse{sec:complexity}{sec:intro}{d}
+\ReaderSymbol{sec:complexity}{d\theta}
+  {Integration element}{Differential}
+  {Lebesgue measure in the angle $\theta\in[0,2\pi)$.}
+  {}
+  {thm:complexity-dichotomy}
 \ReaderUse{sec:complexity}{sec:intro}{J_0}
 \ReaderUse{sec:complexity}{sec:intro}{I_0}
 \ReaderUse{sec:complexity}{sec:intro}{\Phi_a^{(d)}}
+\ReaderSymbol{sec:complexity}{\Phi^{(d)}}
+  {Forward map}{Function of the step-length tuple}
+  {Map $a\mapsto\Phi_a^{(d)}(t)$ from step-length tuples to characteristic values, at a fixed frequency $t$.}
+  {}
+  {sec:complexity}
+\ReaderUse{sec:complexity}{sec:intro}{\hat{\Phi}_N}
+\ReaderUse{sec:complexity}{sec:intro}{\hat{\Phi}}
 \ReaderUse{sec:complexity}{sec:intro}{\Q}
 \ReaderUse{sec:complexity}{sec:intro}{\overline{\mathbf{Q}}}
 \ReaderUse{sec:complexity}{sec:intro}{\mathbf{R}}
@@ -714,8 +760,8 @@
   {sec:complexity}
 \ReaderUse{sec:complexity}{sec:odd}{\Delta_D}
 \ReaderSymbol{sec:complexity}{M}
-  {Acceptance-region interval count or module rank}{Positive integer}
-  {Number $M$ of disjoint intervals forming a decoder's acceptance region, or rank of the differential module $\mathcal{M}_{u,v}$.}
+  {Acceptance-region interval count}{Positive integer}
+  {Number of disjoint intervals forming a decoder acceptance region.}
   {}
   {thm:complexity-dichotomy}
 \ReaderSymbol{sec:complexity}{p}
@@ -734,8 +780,8 @@
   {}
   {sec:complexity}
 \ReaderSymbol{sec:complexity}{\mathcal{M}_{u,v}}
-  {Minimal tensor-product module}{Differential module of rank $O_k(D^{k-1})$}
-  {Direct sum $\bigotimes_{j\in S_u}\mathrm{Sym}^{u_j}(M_j) \oplus \bigotimes_{j\in S_v}\mathrm{Sym}^{v_j}(M_j)$ containing $1\cdot\Phi_u - 1\cdot\Phi_v$.}
+  {Minimal tensor-product module}{Differential module of dimension $O_k(D^{k-1})$ for $k\ge 2$}
+  {Direct sum $\bigotimes_{j\in S_u}\mathrm{Sym}^{u_j}(M_j) \oplus \bigotimes_{j\in S_v}\mathrm{Sym}^{v_j}(M_j)$ containing $\Phi_u - \Phi_v$. Here $k\ge 2$, $u$ and $v$ are nonzero with common parts $\min(u_j,v_j)$ cancelled, $S_u$ and $S_v$ are their disjoint nonempty supports, and $M_j$ is the two-dimensional module of $J_0(a_j t z)$.}
   {}
   {sec:complexity}
 \ReaderSymbol{sec:complexity}{S_u}
@@ -777,8 +823,8 @@
 \ReaderAlias{sec:complexity}{\Phi_a^{(d)}}{\Phi_{b^{(m)}}^{(d)}}
 \ReaderUse{sec:complexity}{sec:intro}{r}
 \ReaderSymbol{sec:complexity}{x}
-  {Real step-length argument}{Real number in $(0,1)$}
-  {Argument of the strictly increasing negative log-Bessel map $g(x) = -\log J_0(x)$, or coordinate $x_j$.}
+  {Real argument}{Nonzero real number}
+  {Argument of $J_0$. In the Subset Sum reduction $x\in(0,1)$ is the argument of $g(x) = -\log J_0(x)$, and $x_j\in(0,1)$ is the unique root of $g(x_j) = \eta w_j$.}
   {}
   {thm:complexity-dichotomy}
 \ReaderAlias{sec:complexity}{x}{x_j}
@@ -847,12 +893,16 @@
 \ReaderUse{sec:consequences}{sec:intro}{\C}
 \ReaderUse{sec:consequences}{sec:intro}{\E}
 \ReaderUse{sec:consequences}{sec:intro}{\SL}
-\ReaderUse{sec:consequences}{sec:intro}{d}
+\ReaderSymbol{sec:consequences}{d}
+  {Differential}{Operator symbol}
+  {The $d$ of an integration element or a derivative, as in $d\theta$ or $d/dt$.}
+  {}
+  {prop:laplace-bridge}
 \ReaderUse{sec:consequences}{sec:intro}{E}
 \ReaderUse{sec:consequences}{sec:intro}{U_j}
 \ReaderSymbol{sec:consequences}{G}
-  {Siegel G-function class}{Class of Fuchsian power series}
-  {Power series $\sum M_m s^m$ with algebraic coefficients, geometric growth, and Picard--Fuchs differential equation.}
+  {Siegel G-function class}{Class of power series}
+  {Power series $\sum c_m s^m$ with algebraic coefficients that satisfy a nonzero linear differential equation over $\overline{\mathbb{Q}}(s)$, such that all conjugates of $c_m$ and the common denominators of $c_0,\dots,c_m$ grow at most geometrically in $m$.}
   {}
   {prop:laplace-bridge}
 \ReaderSymbol{sec:consequences}{\theta_j}
@@ -868,7 +918,7 @@
   {prop:laplace-bridge}
 \ReaderSymbol{sec:consequences}{m}
   {Moment order or batch size}{Nonnegative integer}
-  {Batch size in $p_{\mathrm{coll}}(m)$ and even moment index in $M_m$, with multinomial exponent tuple $(m_1,\dots,m_n)$ summing to $m$.}
+  {Batch size in $p_{\mathrm{coll}}(m)$ and moment index in $M_m$, with multinomial exponents $(m_1,\dots,m_n)$ summing to $m$. In the proof of Proposition~\ref{prop:stieltjes-g-function}, $m_k(a)$ is instead the multiplicity of the distinct length $b_k$ in $a$.}
   {}
   {cor:distribution-fingerprint}
 \ReaderAlias{sec:consequences}{m}{m_1,m_n}
@@ -910,10 +960,64 @@
   {}
   {eq:laplace-bridge}
 \ReaderSymbol{sec:consequences}{r}
-  {Radial integration variable or distinct-length count}{Positive real or integer}
-  {Integration variable in the $K_0$ transform~\eqref{eq:laplace-bridge}, and count of distinct step lengths in $\mathrm{SL}_2(\mathbb{C})^r$.}
+  {Integration variable, length count or exponent}{Positive real or nonnegative integer}
+  {Integration variable in the $K_0$ transform~\eqref{eq:laplace-bridge}; number of distinct step lengths, as in $\mathrm{SL}_2(\mathbb{C})^r$; or exponent of $x$ in the moments of a compactly supported measure.}
   {}
   {eq:laplace-bridge}
+\ReaderUse{sec:consequences}{sec:intro}{\Q}
+\ReaderUse{sec:consequences}{sec:intro}{\Z}
+\ReaderUse{sec:consequences}{sec:intro}{\Phi_a^{(d)}}
+\ReaderAlias{sec:consequences}{\Phi_a^{(d)}}{\Phi_a^{(2)}}
+\ReaderUse{sec:consequences}{sec:even}{g_k}
+\ReaderUse{sec:consequences}{sec:even}{h_k}
+\ReaderSymbol{sec:consequences}{\mathcal{L}}
+  {Finite walk library}{Finite set of step-length multisets}
+  {Finite library of pairwise distinct planar walk multisets $a$ with $n_a \ge 2$ and $a_j^2 \in \mathbb{Q}_{>0}$.}
+  {}
+  {prop:stieltjes-g-function}
+\ReaderSymbol{sec:consequences}{H_a}
+  {Walk radial Stieltjes G-function}{Fuchsian power series}
+  {Radial Stieltjes generating series $H_a(s) = \sum_{m=0}^\infty M_m(a)\,s^m$ attached to a walk $a \in \mathcal{L}$.}
+  {}
+  {prop:stieltjes-g-function}
+\ReaderSymbol{sec:consequences}{S}
+  {Reciprocal Stieltjes parameter}{Positive integer}
+  {Large integer $S \ge S_0(\mathcal{L})$ at which the Stieltjes $G$-functions $H_a(1/S)$ are evaluated.}
+  {}
+  {prop:stieltjes-g-function}
+\ReaderAlias{sec:consequences}{S}{S_0}
+\ReaderSymbol{sec:consequences}{\mathcal{B}_t}
+  {Radial Bessel differential operator}{Second-order linear operator}
+  {Operator $-\bigl(\frac{d^2}{dt^2} + \frac{1}{t}\frac{d}{dt}\bigr)$ satisfying $\mathcal{B}_t[J_0(t\sqrt{x})] = x\,J_0(t\sqrt{x})$.}
+  {}
+  {eq:bessel-op-rel}
+\ReaderSymbol{sec:consequences}{\mu_a}
+  {Squared-radius probability law}{Compactly supported Borel measure}
+  {Law of $\|\sum_{j=1}^{n_a} a_j U_j\|^2$ on $[0, R_a^2]$, where $R_a = \sum_{j=1}^{n_a} a_j$.}
+  {}
+  {prop:stieltjes-g-function}
+\ReaderSymbol{sec:consequences}{R_a}
+  {Maximum walk radius}{Positive real number}
+  {Sum of step lengths $R_a = \sum_{j=1}^{n_a} a_j$, with $R = \max_{a \in \mathcal{L}} R_a$.}
+  {}
+  {prop:stieltjes-g-function}
+\ReaderAlias{sec:consequences}{R_a}{R}
+\ReaderSymbol{sec:consequences}{V}
+  {G-function differential module}{Finite-dimensional $\mathbb{Q}(s)$-vector space}
+  {Span of $1$ and all derivatives $H_a^{(j)}(s)$ with $a \in \mathcal{L}$ and $j \ge 0$ over $\mathbb{Q}(s)$.}
+  {}
+  {prop:stieltjes-g-function}
+\ReaderSymbol{sec:consequences}{Y}
+  {Basis vector}{Column of $\mu$ power series}
+  {Column $Y(s) = (y_1(s),\dots,y_\mu(s))^\top$ of a $\Q(s)$-basis of $V$ made of $G$-functions, where $\mu = \dim_{\Q(s)} V$.}
+  {}
+  {prop:stieltjes-g-function}
+\ReaderAlias{sec:consequences}{Y}{y_1,y_\mu}
+\ReaderSymbol{sec:consequences}{A}
+  {System matrix}{Element of $M_\mu(\Q(s))$}
+  {Matrix of the first-order system $Y'(s) = A(s)Y(s)$.}
+  {}
+  {prop:stieltjes-g-function}
 
 % ============================================================================
 % Section 7: Conclusions and open problems
